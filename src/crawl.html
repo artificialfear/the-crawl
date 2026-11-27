@@ -513,6 +513,26 @@ details summary::-webkit-details-marker{display:none}
 .rules{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:6px;margin-top:10px}
 .rules b{color:var(--fg)}
 
+/* First-run tour (v3.26.0): a ring that dims everything else, and a card beside it. The page under the ring stays
+   tappable so "do it" steps (Add, ✓) work for real. */
+.tour{position:fixed;inset:0;z-index:28;pointer-events:none}
+.tour[hidden]{display:none}
+.tour.away{visibility:hidden}
+.tour-ring{position:fixed;border-radius:14px;border:2px solid var(--gold);box-shadow:0 0 0 9999px rgba(6,3,12,.62),0 0 24px rgba(255,210,63,.45);transition:top .25s,left .25s,width .25s,height .25s}
+.tour.center .tour-ring{display:none}
+.tour.center{background:rgba(6,3,12,.62)}
+.tour-card{position:fixed;pointer-events:auto;background:var(--panel-2);border:1px solid var(--gold);border-radius:var(--r);box-shadow:0 14px 40px #000c;padding:14px 16px 12px;color:var(--fg);max-width:calc(100vw - 24px);box-sizing:border-box}
+.tour.center .tour-card{top:50%!important;left:50%!important;transform:translate(-50%,-50%);width:min(380px,calc(100vw - 32px))!important}
+.tour-card h3{font-family:var(--display);font-weight:400;font-size:22px;margin:2px 0 6px;line-height:1.1;color:var(--gold)}
+.tour-card p{margin:0 0 12px;font-size:15px;line-height:1.45}
+.tour-n{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tour-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.tour-acts .btn{min-height:40px}
+.tour-wait{font-size:13px;color:var(--muted);margin-right:auto;font-style:italic}
+.tour-skip{display:block;margin:8px 0 0 auto;background:none;border:0;color:var(--faint);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:6px 0;min-height:32px}
+.tour-skip:hover{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.tour-ring{transition:none}}
+.guide-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 /* Toasts */
 .holdpill{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:30;display:flex;align-items:stretch;
   background:var(--panel-2);border:1px solid var(--gold);border-radius:999px;box-shadow:0 0 0 1px rgba(0,0,0,.4),0 8px 24px #000a;animation:rise .25s ease;max-width:calc(100% - 32px)}
@@ -2058,7 +2078,7 @@ html[data-theme]:not([data-theme=""]) .panel>h2{text-shadow:0 0 14px var(--th-gl
           <div><b>Crafting</b> (needs a Crafting Studio in your quarters, or a hallmate's at half strength): salvage gear you aren't wearing into ⚙ Scrap, ✨ Essence and 💠 Starshards (mobs, chests, rivals, bosses and boxes drop them too); craft a chosen slot at Magic, Rare, Legendary or top-tier Legendary ✦; masterwork your gear up to ★★★ (+20% to its bonus per star). Crafting levels unlock Rare (level 2), Legendary (4) and Legendary ✦ (6) recipes and cut gold costs 5% a level. Clockwork Golems and Chore Druids gain crafting XP 50% faster. Unique gear can't be crafted, salvaged or fused.</div>
           <div><b>Grind time</b>: once every boss on a floor is down, the floor stays dangerous until the stairwell opens. Mobs jump you on about 40% of quests (a third of them packs) and pay +50% XP, and rival crawlers turn up twice as often (up to 5 a floor).</div>
           <div><b>Raid boss cap</b>: only two Raid boss quests open at once.</div>
-          <div><b>Party raid</b>: each week your party shares a maze with the raid boss's lair at the center, and every quest walks you one room toward it. Raid damage only lands in the lair, and from the week of Oct 19 quests on the way don't count at all (no Charge). Each crewmate in the lair with you adds 10% (up to +50%). The raid boss's HP is sized to your party's floor damage the week before (55% of it, at least 3,000 per active crewmate), so keeping last week's pace takes it down around Saturday.</div>
+          <div><b>Party raid</b>: each week your party shares a maze with the raid boss's lair at the center, and every quest walks you one room toward it. Raid damage only lands in the lair, and from the week of Oct 19 quests on the way don't count at all (no Charge). Each crewmate in the lair with you adds 10% (up to +50%). The raid boss's HP is sized to your party's floor damage the week before (at least 3,000 per active crewmate) and tunes itself each week: if last week's fell early it's tougher, if it fell late or survived it's easier, aiming for a Saturday kill.</div>
           <div><b>Routines</b> (repeating chores) pay full XP each time, then rest until their next turn. <b>Steps</b> pay up to 60% of a quest's base XP as you check them off.</div>
           <div><b>Pets</b>: pick one of seven starters; three more hatch from Mystery Eggs (8% of Gold Boxes, 20% of Platinum Boxes). Your active pet gives a passive bonus that grows with bond level (1–10) plus a special ability. Every quest you finish builds bond, faster with Charisma. Go three days without finishing a quest and your pet sulks: its bonuses pause until you finish one.</div>
           <div><b>Recap episodes</b>: every boss kill gets a short recap and every floor gets a full finale, whether you clear it or the stairwell closes on you. They wait for you in the banner above the boss and the Episode guide, which keeps the last 10.</div>
@@ -8170,6 +8190,7 @@ function render(){
   try{entrWatch();}catch(e){console.warn("entr",e);}
   try{rpTick();}catch(e){}
   try{guideTick();}catch(e){}
+  tourTick();
   try{pushTouch();}catch(e){}
 }
 /* ---------- Feedback FX (batch 1) ----------
@@ -10970,7 +10991,7 @@ function renderBoss(){
   if(!loadedP){el.innerHTML=`<div class="label">Floor boss</div>`;return;}
   if(!playerExists){
     el.innerHTML=`<div class="boss-main"><div class="label">Floor 1 · Neighborhood boss</div><div class="bname">A boss is coming</div>
-      <div class="muted" style="font-size:14px">Add or complete your first quest and the Floor 1 ladder opens. Six bosses stand between you and the stairwell. Every XP you earn hits the one in front of you.</div></div>`;return;
+      <div class="muted" style="font-size:14px">Add or complete your first quest and the Floor 1 ladder opens. Up to six bosses hide between you and the stairwell. Every XP you earn hits the one in front of you.</div></div>`;return;
   }
   if(!player.boss||player.boss.tier==null||player.boss.week!==weekStart(today())){if(ensureBoss())store.savePlayer(player).catch(writeFailed);}
   // On the Party tab (desktop shows the quest column alongside), the boss window shows your party's raid boss instead
@@ -11650,6 +11671,10 @@ function renderTabs(){
    new features bump the minor, fixes and balance tweaks bump the patch. Newest first. Add an entry
    with every deploy that players would notice. */
 const CHANGELOG=[
+  {v:"3.26.0",d:"2026-11-27",t:"Tutorial",items:["New crawlers get a short guided tour the first time they open the app: it waits while they add and finish a real quest, then points out the boss, the Floor map, their crawler, their pet, the Safe room, the show and their party. Friends arriving from an invite link are walked through joining the party first.",
+    "Replay it any time: Settings → Field guide → ▶ Replay the tour. Existing crawlers don't get it automatically.",
+    "The Field guide grows from 13 to 36 cards: overdue damage, accuracy, streaks, stats, gear, the belt, lairs, floor themes, rankings, episodes, routines, steps, achievements, race and class, quarters, crafting, knockouts, grind time, the 3 a.m. day and voice. New crawlers get each one the first time it matters; veterans can read them all in the Field guide.",
+    "Help's raid rules now describe the self-tuning raid boss, and the empty Floor 1 card no longer promises exactly six bosses."]},
   {v:"3.25.0",d:"2026-11-01",t:"Faster in, faster done",items:["Long-press The Crawl's icon on your home screen for two shortcuts: New quest (opens straight to the quest box) and What's due (today's board). Reinstall the app if they don't show up.",
     "Share text or a link from any app to The Crawl: it opens with that text in the quest box, ready to tidy up and add.",
     "Finish quests by voice: tap 🎤 and say \"done with the dishes\", \"I called the dentist\" or \"mark taxes done\". A clear match finishes like tapping ✓ (same undo bar); if two quests could match, it asks which. \"Finish X\" still adds a new quest.",
@@ -11961,12 +11986,62 @@ const GUIDE=[
     more:"The Party tab shows your crew's cards, chat and the shared raid floor. Every quest walks you a room toward the raid boss's lair; damage only lands once you're in the lair, so head there early. The raid boss grows with how hard your party played the week before. You can help a crewmate with a rival who's hunting them."},
   {id:"pet",t:"Pets",when:p=>!!p.pet,line:"Your pet gives a bonus that grows as your bond does. Every quest builds bond; go a few days without finishing one and it sulks (no bonus) until you do.",
     more:"Pick one of seven starters; three more hatch from Mystery Eggs. Only your active pet's bonuses count, and only it gains bond (levels 1 to 10)."},
+  /* v3.26.0: the rest of the rules, each shown the first time it matters. */
+  {id:"xp",t:"Threat, time and XP",v:2,when:p=>(p.doneCount||0)>=1,line:"A quest's XP comes from its threat level (Trash mob 10 up to Raid boss 150) plus a third of its time estimate in minutes. Gold is a quarter of the XP.",
+    more:"Pick the threat by how much you'd rather not do it, and the time by how long it really takes (up to 4 hours). Only two Raid boss quests can be open at once. Finishing a quest also trains the stat you gave it."},
+  {id:"late",t:"Overdue quests hurt",v:2,when:p=>tasks.some(t=>!t.done&&!t.habit&&isLate(t)),line:"A quest is overdue. Every morning at 3 a.m., each overdue quest hits you for twice its threat, a bit more each extra day. Finish it, push the date, or drop it.",
+    more:"Armor and other damage cuts count fully up to 30%, then at half value, capped at 60%. At 0 HP you're knocked out: you drop a fifth of your gold and lose your streak. A Scroll of Extension (⋯ menu) pushes a due date back 2 days, and sheltering in the Safe room blocks one morning's damage once per floor."},
+  {id:"safe",t:"The Safe room",v:2,when:p=>(p.doneCount||0)>=1,line:"Stop by the Safe room once a day: rest for HP, take one bounty that must be finished today, and read your fan mail. The shop and box opening live there too.",
+    more:"Once per floor you can shelter for a day: the next morning's overdue damage (and boss healing) is blocked, but your quests earn no viewers that day. Loot boxes only open somewhere safe: the Safe room, your quarters or the Communal Hall."},
+  {id:"show",t:"Viewers and sponsors",v:2,when:p=>(p.doneCount||0)>=2,line:"Viewers rise when you get things done and fall when quests rot. Each viewer milestone brings a sponsor offer: a box now, plus a 3-day contract.",
+    more:"Finish the contract for a gold bonus; miss it and it costs you gold. Charisma brings in more viewers."},
+  {id:"acc",t:"Accurate estimates",v:2,when:p=>(p.doneCount||0)>=3,line:"Tapping ✓ claims a quest at its estimate. For a +15% bonus, use ⋯ → Complete with time taken and enter the real minutes: it pays when you land within 20% under or 25% over.",
+    more:"Your accuracy history on the Show tab learns how long your quests really take, and Dexterity widens the bonus window."},
+  {id:"streak",t:"Streaks",v:2,when:p=>(p.streak||0)>=2,line:"You're on a streak: +5% XP for each day in a row you finish a quest, up to +25%. Miss a day (it ends at 3 a.m.) and it resets.",
+    more:"Getting knocked out also ends your streak. Habits keep their own chains, separate from this one."},
+  {id:"stats",t:"Stats",v:2,when:p=>Object.keys(STATS).some(k=>lvlOf(p,k)>=2),line:"A stat levelled up. Each level above 1 adds a bonus: Strength boss damage, Intelligence XP, Constitution max HP, Dexterity a wider accuracy window, Charisma gold and viewers.",
+    more:"Stats grow from the quests you assign them: chores and errands are Strength, work and study Intelligence, health Constitution, practice and crafts Dexterity, people Charisma. Bonuses cap at 30% damage, 15% XP, +75 HP, 20% window and 30% gold."},
+  {id:"gear",t:"Gear",v:2,when:p=>(p.owned||[]).length>0,line:"You own gear. Your best item in each slot counts, whatever your crawler wears: weapons, helmets and capes raise XP, gloves add boss damage, boots add HP and speed, armor cuts overdue damage.",
+    more:"Rings are different: only the one you wear counts, and each has its own perk. Pet trinkets boost your pet. Unique items are very rare, glow, and carry an extra effect. Gear comes from boxes, bosses, rivals, merchants and the shop."},
+  {id:"belt",t:"Potions and the belt",v:2,when:p=>(p.potions||0)>0||Object.values(p.bag||{}).some(n=>n>0),line:"You're carrying consumables. The belt bar at the bottom holds them for one-tap use: Potions of Focus double your next quest's XP, Scrolls of Extension push a due date 2 days, Smoke Bombs skip one turn of a routine or habit.",
+    more:"Your best belt sets how many slots you get (1 with no belt, up to 6). Tap the belt icon to choose what goes where. Drinking potions close together makes you potion-sick; drink while sick and you're poisoned."},
+  {id:"lair",t:"Lairs",v:2,when:p=>!!(p.boss&&lairMode(p.boss)&&(p.boss.lairs||[]).some(l=>l.found)),line:"You found a lair. Fight now, or mark it and come back later. While you're not in a fight, each quest's damage is stored as Charge and lands when you walk in.",
+    more:"Each floor hides 3 to 6 bosses, small ones usually near the entrance, and the Floor boss guards the stairwell. Nobody tells you how many there are. Each boss you beat drops a loot box."},
+  {id:"theme",t:"Floor themes",v:2,when:p=>{const th=themeOf(p);return !!(th&&th.id!=="lobby");},line:"This floor has a theme with a boon and a bane (say, half-price shopping that pays less gold). It lasts the week, and themes never repeat back to back.",
+    more:"The theme card above the boss lists exactly what it changes. The finale episode at the end of each floor teases the next one."},
+  {id:"ranks",t:"Crawler rankings",v:2,when:p=>(p.doneCount||0)>=5,line:"The rankings on the Show tab score you against invented rival crawlers by boss damage this floor. Their pace scales with yours. Top 10 (from day 3) and #1 (from midweek) each pay out once per floor.",
+    more:"Crawlers from the rankings are also where rival crawlers come from."},
+  {id:"episode",t:"Recap episodes",v:2,when:p=>(p.episodes||[]).length>0,line:"An episode is ready. Every boss kill gets a short recap and every floor a full finale. Watch them in the banner above the boss or the Episode guide on the Show tab.",
+    more:"The Episode guide keeps the last 10."},
+  {id:"routine",t:"Routines",v:2,when:p=>tasks.some(t=>t.rec&&!t.habit),line:"You have a routine: a chore on a schedule. It pays full XP each time, then rests until its next turn. Skip it and it goes overdue like any quest.",
+    more:"Smoke Bombs skip one turn without breaking anything. If you want something forgiving that never goes overdue, make it a Habit instead (edit → repeat → Habit)."},
+  {id:"steps",t:"Steps",v:2,when:p=>tasks.some(t=>(t.steps||[]).length>0),line:"Your quest has steps. Checking them off pays up to 60% of the quest's base XP as you go; the rest comes when you finish it.",
+    more:"Add steps from a quest's ⋯ menu. Five or more steps on one quest counts toward an achievement."},
+  {id:"ach",t:"Achievements",v:2,when:p=>Object.keys(p.ach||{}).length>0,line:"You earned an achievement. Most pay gold or a loot box. If you tap Later, they wait under 🏆; the Show tab lists every one, with secret ones hidden until you earn them.",
+    more:"Rewards are paid the moment you earn them, so putting the card away never costs you anything."},
+  {id:"booth",t:"Race and class",v:2,when:p=>{try{return rcUnlocked()&&!rcDone();}catch(e){return false;}},line:"Floor 3 is open: choose a race and a class on the Hero tab. It's permanent, and your race changes how you look.",
+    more:"You're offered 3 races and 3 classes, tilted toward how you play, with one reroll each. A race shifts your stat levels and adds a quirk; a class is a perk that rewards how you work, shown as a sash. You can also stay human: no penalties, +1 to two stats you pick, and +10% XP on quests in a stat you've neglected for a week."},
+  {id:"quarters",t:"Personal quarters",v:2,when:p=>(p.gold||0)>=1500&&!(p.quarters&&p.quarters.at),line:"You can afford your own quarters: 1,500 gold through the portal in the Safe room. Upgrades add a bed that heals each morning, a kitchen buff, a crafting studio and more.",
+    more:"A Deed Coupon from a Gold or Celestial box (or the weekly #1 prize) also gets you in. Loot boxes open there too, and crewmates can visit."},
+  {id:"craft",t:"Crafting",v:2,when:p=>!!(p.quarters&&(p.quarters.up||{}).craft),line:"Your Crafting Studio is ready. Salvage gear you aren't wearing into Scrap, Essence and Starshards, craft gear for a chosen slot, and masterwork pieces up to ★★★.",
+    more:"Crafting levels unlock Rare (level 2), Legendary (4) and Legendary ✦ (6) recipes and cut gold costs 5% a level. Mobs, chests, rivals, bosses and boxes drop materials too. A hallmate's studio works at half strength."},
+  {id:"ko",t:"Knocked out",v:2,when:p=>C(p,"kos")>=1,line:"You were knocked out: you dropped a fifth of your gold and your streak reset. You're back on your feet; finish a quest to get going again.",
+    more:"Rest in the Safe room, a Bed in your quarters, health potions and Constitution all help. If a rival crawler knocks you out, they also steal something from your backpack (an unopened box first)."},
+  {id:"grind",t:"Grind time",v:2,when:p=>!!(p.boss&&lairMode(p.boss)&&lairsLeft(p.boss).length===0),line:"Every boss on this floor is down, but it stays dangerous until the stairwell opens: mobs jump you on about 40% of quests (paying +50% XP), and rivals turn up twice as often.",
+    more:"A good week to clear out your list. The new floor arrives Monday at 3 a.m."},
+  {id:"dayend",t:"The day ends at 3 a.m.",v:2,when:p=>new Date().getHours()<DAY_END_H&&(p.doneCount||0)>=1,line:"It's after midnight, but your day doesn't end until 3 a.m. Anything you finish now still counts for today: due dates, streaks, routines and habits.",
+    more:"Overdue damage, the daily boards and a new floor all arrive after 3 a.m."},
+  {id:"voice",t:"Voice and shortcuts",v:2,when:p=>(p.doneCount||0)>=8&&!!SpeechRec,line:"Tap 🎤 by Add to say a quest, say “done with …” to finish one, or ask “what's due today?”. Long-press the app icon for New quest and What's due shortcuts.",
+    more:"Share text or a link from any app to The Crawl and it lands in the quest box. Voice listens once per tap, never in the background."},
 ];
 function guideSeen(){try{return prefs.guide||(prefs.guide={});}catch(e){return {};}}
 let guideAt=0;
 function guideTick(){
-  if(!playerExists||!loadedP)return;const seen=guideSeen(),p=player;
+  if(!playerExists||!loadedP||TOUR.on)return;
+  {const st=tourState();if(st&&!st.done&&!TOUR.dismissed)return;} // a new crawler mid-tour: cards wait for it
+  const seen=guideSeen(),p=player;
   if(!prefs.guideInit){prefs.guideInit=1;if((p.doneCount||0)>=25)GUIDE.forEach(g=>seen[g.id]=1);savePrefs();}
+  if((prefs.guideV||1)<2){prefs.guideV=2;if((p.doneCount||0)>=25)GUIDE.filter(g=>g.v===2).forEach(g=>seen[g.id]=1);savePrefs();} // v3.26.0 cards: new crawlers only
   const g=GUIDE.find(x=>!seen[x.id]&&(()=>{try{return x.when(p);}catch(e){return false;}})());if(!g)return;
   // busy (a quest's show, a popup, Settings open): try again shortly rather than waiting for the next redraw
   const busy=Date.now()-guideAt<20000||REP.el||SHOWQ.busy||staged()||ENTR.going||ENTR.wait.size
@@ -11976,11 +12051,109 @@ function guideTick(){
   setTimeout(()=>toastH(`<b class="guide-t">📖 Field guide: ${esc(g.t)}</b>${esc(g.line)}`,"quest guide",()=>openGuide(g.id),"More"),1500);
 }
 function openGuide(id){openGear();renderGuide();setTimeout(()=>{const e=$("guide-"+id);if(e){e.open=true;e.scrollIntoView({behavior:"smooth",block:"center"});fxPulse(e,"guide-hi",1600);}},150);}
+/* ---------- First-run tour (v3.26.0) ----------
+   A spotlight walkthrough for brand-new crawlers (typically a friend arriving from a party invite): it waits for them
+   to add and finish a real quest, then points at the boss, the map, their crawler, the safe room, the show and the
+   party. Progress lives in prefs.tour until the save exists, then in player.tour too, so it survives a reload and
+   another device knows it's done. Existing crawlers never get it automatically; Settings → Field guide → Replay the
+   tour runs it any time (in replay, the "do it" steps just explain). While it runs, Field guide cards wait. */
+const TOUR={on:false,i:0,replay:false,base:0,el:null,raf:0,hidden:false};
+const TOUR_STEPS=[
+  {id:"hi",t:"Welcome to The Crawl",b:"Your to-do list is now a dungeon, and you're the show. Every task is a quest, and finishing one is an attack: it pays XP and gold and hits whatever you're fighting. Two minutes, and you'll know the basics."},
+  // From an invite link: join the crew first (the code is already filled in), or carry on and join later.
+  {id:"join",tab:"party",sel:"#ptJoinForm",need:()=>!!(window.CRAWL_FB&&TOUR.invite),t:"Join your friend's party",
+    b:"You came from a party invite, so the code is already filled in. Tap Join to team up: you'll share a weekly raid and can help each other out. Rather do it later? Tap Next, and it'll be waiting on the Party tab.",
+    wait:()=>!!(party&&party.doc),skipOk:true},
+  {id:"add",tab:"quests",sel:"#addForm",t:"Add your first quest",b:"Type something you actually need to do and tap Add. Write it like a note to yourself: “call mom tomorrow 15m” sets the due date and the time for you.",
+    wait:()=>tasks.filter(t=>!t.done).length>TOUR.base,helper:["Add one for me",()=>{const i=$("q-title");i.value="Drink a glass of water 5m";i.dispatchEvent(new Event("input",{bubbles:true}));$("addForm").requestSubmit();}]},
+  {id:"card",tab:"quests",sel:()=>document.querySelector(`#board .quest[data-id="${ui.lastAdded}"]`)||document.querySelector("#board .quest"),t:"Threat, time and due dates",
+    b:"Each quest has a threat level (Trash mob up to Raid boss) and a time estimate. Together they set its XP. Give it a due date and it can hurt you: every overdue quest hits you each morning. The ⋯ menu edits it, adds steps or makes it repeat."},
+  {id:"done",tab:"quests",sel:()=>{const q=document.querySelector(`#board .quest[data-id="${ui.lastAdded}"]`)||document.querySelector("#board .quest");return q&&(q.querySelector("[data-done]")||q);},
+    t:"Finish it",b:"Done it? Tap ✓. That's your attack. A report shows what it earned; read it, then tap Continue.",wait:()=>(player.doneCount||0)>TOUR.base},
+  {id:"boss",tab:"quests",sel:"#bossPanel",t:"The boss",b:"Every quest you finish hits the boss in front of you. Each week is a new floor with up to six bosses hiding in lairs. Beat them for loot boxes, and reach the stairwell before the week ends. Bosses never hit you; overdue quests do."},
+  {id:"map",tab:"quests",sel:".mappanel",t:"The Floor map",b:"Each finished quest walks you one room. Rooms hold lairs, chests, merchants, traps and the odd ambush. When you find a lair you choose: fight now, or mark it and come back."},
+  {id:"hero",tab:"hero",sel:"#sheet",t:"Your crawler",b:"Your HP, level and stats. Each stat levels up from the quests you assign it and gives a small bonus. Tap your name to rename yourself, and Create your look to build your crawler. At 0 HP you're knocked out: you drop some gold and lose your streak."},
+  {id:"pet",tab:"hero",sel:"#petPanel",t:"Pick a pet",b:"Choose one of seven starters. Your pet gives a bonus that grows as your bond does, and every quest builds bond. Go three days without finishing a quest and it sulks."},
+  {id:"safe",tab:"safe",sel:"#safe",t:"The Safe room",b:"Stop here once a day: rest for HP, take a bounty (a quest that must be done today) and read your fan mail. The shop sells gear and potions, and loot boxes only open here."},
+  {id:"show",tab:"show",sel:"#ranks",t:"The show",b:"Viewers rise when you get things done and fall when quests rot, and viewer milestones bring sponsor offers. The rankings pit you against invented rival crawlers. Sometimes one comes for your loot."},
+  {id:"party",tab:"party",sel:"#party",need:()=>!!(window.CRAWL_FB&&party&&party.doc),t:"Your party",b:"Your crew. Everyone's quests walk them through a shared weekly maze toward the raid boss's lair, and damage lands once you're inside. The raid boss sizes itself to how hard the party played. Chat, cheer, and help a crewmate fight off a rival."},
+  {id:"end",tab:"quests",t:"That's the basics",b:"Your day ends at 3 a.m., not midnight. New things (mobs, spells, race and class on Floor 3, raids) get a 📖 Field guide card the first time they show up. Replay this tour from Settings → Field guide."}];
+function tourState(){return (playerExists&&player.tour)||prefs.tour||null;}
+function tourSave(st){prefs.tour=st;savePrefs();if(playerExists){player.tour=st;store.savePlayer(player).catch(writeFailed);}}
+/* Brand-new crawlers only: no quests finished, nothing on the board, no tour record. */
+function tourShouldStart(){
+  if(TOUR.on||!loadedP||!loadedT||$("signinGate")||document.querySelector(".signin"))return false;
+  const st=tourState();if(st)return !st.done&&st.i!=null&&!TOUR.dismissed; // resume where they left off
+  return !(player.doneCount>0)&&!tasks.length&&!(playerExists&&player.boss&&player.bossCount>0);
+}
+function tourTick(){
+  try{
+    if(TOUR.on){tourPlace();return;}
+    if(tourShouldStart()){const st=tourState();tourStart(false,st&&st.i||0);}
+    else{const st=tourState();if(st&&st.done&&playerExists&&!player.tour){player.tour=st;store.savePlayer(player).catch(writeFailed);}}
+  }catch(e){console.warn("tour",e);}
+}
+function tourSteps(){return TOUR_STEPS.filter(s=>!s.need||s.need());}
+function tourStart(replay,at){
+  if(!replay&&!at&&ui.ptCode&&!(party&&party.doc))TOUR.invite=true; // arrived from ?join=: the code is waiting on the Party tab
+  if(!replay&&(tourState()||{}).inv)TOUR.invite=true;                // resuming after a reload: keep the same step list
+  TOUR.on=true;TOUR.replay=!!replay;TOUR.i=Math.max(0,Math.min(at||0,tourSteps().length-1));
+  if(!TOUR.el){const w=document.createElement("div");w.id="tourWrap";w.className="tour";w.innerHTML=`<div class="tour-ring" aria-hidden="true"></div><div class="tour-card" role="dialog" aria-modal="false" aria-labelledby="tourT"></div>`;
+    document.body.appendChild(w);TOUR.el=w;
+    w.addEventListener("click",e=>{const b=e.target.closest("[data-tour]");if(!b)return;const a=b.dataset.tour;
+      if(a==="next")tourGo(TOUR.i+1);else if(a==="back")tourGo(TOUR.i-1);else if(a==="skip")tourEnd(true);else if(a==="help"){const s=tourSteps()[TOUR.i];try{s.helper[1]();}catch(err){console.warn(err);}}});
+    document.addEventListener("keydown",e=>{if(TOUR.on&&e.key==="Escape"&&!document.querySelector(".hbwrap,.victory")&&!REP.el)tourEnd(true);});
+    window.addEventListener("resize",()=>{if(TOUR.on)tourPlace(true);});}
+  TOUR.el.hidden=false;tourGo(TOUR.i,true);
+}
+function tourGo(i,first){
+  const steps=tourSteps();if(i<0)i=0;if(i>=steps.length){tourEnd(false);return;}
+  TOUR.i=i;const s=steps[i];
+  if(s.tab&&ui.tab!==s.tab&&TABS.some(x=>x[0]===s.tab)){setTab(s.tab);render();}
+  TOUR.base=s.id==="add"?tasks.filter(t=>!t.done).length:s.id==="done"?(player.doneCount||0):0;
+  if(!TOUR.replay)tourSave({i,done:0,inv:TOUR.invite?1:0});
+  const c=TOUR.el.querySelector(".tour-card"),waiting=!!(s.wait&&!TOUR.replay);
+  c.innerHTML=`<div class="tour-n">${i+1} / ${steps.length}</div><h3 id="tourT">${esc(s.t)}</h3><p>${esc(s.b)}</p>
+    <div class="tour-acts">${i>0?`<button class="btn ghost sm" type="button" data-tour="back">Back</button>`:""}
+      ${waiting?`<span class="tour-wait" aria-live="polite">${s.id==="add"?"Waiting for your quest…":s.id==="join"?"Waiting for you to join…":"Waiting for ✓…"}</span>${s.helper?`<button class="btn ghost sm" type="button" data-tour="help">${esc(s.helper[0])}</button>`:""}${s.skipOk?`<button class="btn ghost sm" type="button" data-tour="next">Next</button>`:""}`
+        :`<button class="btn gold sm" type="button" data-tour="next">${i===steps.length-1?"Let's go":i===0?"Show me":"Next"}</button>`}</div>
+    ${i<steps.length-1?`<button class="tour-skip" type="button" data-tour="skip">${TOUR.replay?"End tour":"Skip the tour"}</button>`:""}`;
+  const tgt=tourTarget(s);if(tgt)tgt.scrollIntoView({block:tgt.getBoundingClientRect().height>innerHeight*.6?"start":"center",behavior:first?"auto":"smooth"});
+  cancelAnimationFrame(TOUR.raf);const loop=()=>{if(!TOUR.on)return;tourPlace();TOUR.raf=requestAnimationFrame(loop);};TOUR.raf=requestAnimationFrame(loop);
+  if(!waiting){const n=c.querySelector('[data-tour="next"]');if(n)setTimeout(()=>{try{n.focus({preventScroll:true});}catch(e){}},50);}
+}
+function tourTarget(s){try{const e=typeof s.sel==="function"?s.sel():s.sel?document.querySelector(s.sel):null;return e&&e.offsetParent!==null?e:null;}catch(e){return null;}}
+/* Keep the ring on its target and the card next to it; step aside for the quest report, a victory, or a sheet. */
+function tourPlace(){
+  if(!TOUR.on||!TOUR.el)return;const s=tourSteps()[TOUR.i];if(!s)return;
+  const busy=!!(REP.el||document.querySelector(".victory,.hbwrap,#zoomWrap,#toasts .toast.ach")||(SHOWQ&&SHOWQ.busy)||(typeof staged==="function"&&staged()));
+  TOUR.el.classList.toggle("away",busy);if(busy)return;
+  if(s.wait&&!TOUR.replay&&s.wait()){tourGo(TOUR.i+1);return;}
+  const ring=TOUR.el.querySelector(".tour-ring"),card=TOUR.el.querySelector(".tour-card"),t=tourTarget(s),vw=innerWidth,vh=innerHeight;
+  const tb=$("tabbar"),bottomGap=tb&&getComputedStyle(tb).position==="fixed"?tb.getBoundingClientRect().height+8:12;
+  if(!t){ring.hidden=true;TOUR.el.classList.add("center");card.style.top=card.style.left="";return;}
+  TOUR.el.classList.remove("center");ring.hidden=false;
+  const r=t.getBoundingClientRect(),pad=6;
+  ring.style.cssText=`top:${r.top-pad}px;left:${r.left-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px`;
+  const cw=Math.min(360,vw-24),ch=card.offsetHeight||180;card.style.width=cw+"px";
+  // below the target, else above it, else (a target taller than the screen) pinned to the bottom of the screen
+  let top=r.bottom+14;if(top+ch>vh-bottomGap)top=r.top-14-ch;if(top<10)top=vh-bottomGap-ch;
+  card.style.top=Math.round(top)+"px";card.style.left=Math.round(Math.max(12,Math.min(vw-cw-12,r.left+r.width/2-cw/2)))+"px";
+}
+function tourEnd(skipped){
+  TOUR.on=false;cancelAnimationFrame(TOUR.raf);if(TOUR.el)TOUR.el.hidden=true;
+  if(!TOUR.replay){tourSave({i:null,done:Date.now(),skipped:skipped?1:0});
+    const seen=guideSeen();["quest","boss","pet","safe","show","xp"].concat(tourSteps().some(s=>s.id==="party")?["party"]:[]).forEach(k=>seen[k]=1);savePrefs();}
+  else TOUR.dismissed=true;
+  if(skipped&&!TOUR.replay)toast("Tour skipped. Replay it any time from Settings → Field guide.");
+  guideAt=Date.now();
+}
 function renderGuide(){
   const el=$("guideBox");if(!el)return;const q=(ui.guideQ||"").trim().toLowerCase();
   if(!el.dataset.wired){el.dataset.wired="1";
-    el.innerHTML=`<input class="guide-q" id="guideQ" type="text" inputmode="search" placeholder="Search: mana, rivals, poison…" aria-label="Search the field guide"><div class="guide-list" id="guideList"></div>
-      <button class="btn ghost sm" type="button" id="guideReset">Show the cards again</button>`;
+    el.innerHTML=`<div class="guide-btns" style="margin:0 0 10px"><button class="btn gold sm" type="button" id="guideTour">▶ Replay the tour</button><button class="btn ghost sm" type="button" id="guideReset">Show the cards again</button></div>
+      <input class="guide-q" id="guideQ" type="text" inputmode="search" placeholder="Search: mana, rivals, poison…" aria-label="Search the field guide"><div class="guide-list" id="guideList"></div>`;
+    $("guideTour").onclick=()=>{closeGear&&closeGear();setTimeout(()=>tourStart(true,0),200);};
     $("guideQ").oninput=e=>{ui.guideQ=e.target.value;renderGuide();};
     $("guideReset").onclick=()=>{prefs.guide={};prefs.guideInit=1;savePrefs();guideAt=0;toast("Field guide cards will show again as you meet each system.");};}
   const list=GUIDE.filter(g=>!q||(g.t+" "+g.line+" "+g.more).toLowerCase().includes(q));

@@ -2,8 +2,8 @@
 
 Read this first. Everything needed to keep building lives in this repo.
 
-## Latest session (2026-11-01, v3.25.0)
-- **State:** v3.25.0 live (+ a no-changelog fix: victory screens scroll on phones), smoke 109/0. One older check, "ordinary quest: no stray popups", fails now and then when the finished quest's random viewers cross a sponsor milestone; rerun if it's the only failure. Nothing half-finished.
+## Latest session (2026-11-27, v3.26.0)
+- **State:** v3.26.0 live (tutorial: first-run tour + 36-card Field guide), smoke 114/0. One older check, "ordinary quest: no stray popups", fails now and then when the finished quest's random viewers cross a sponsor milestone; rerun if it's the only failure. Nothing half-finished.
 - **Built:** race looks, class sashes, the Human option, habit default 5 min, rival crawlers with seeded races (v3.21.1), the day ends at 3 a.m. (v3.22.0), quiet start (v3.23.0), voice (v3.24.0), v3.25.0: real card damage number, raid auto-tune, home-screen shortcuts + share target, voice finish, quieter big moments (details under "Race and class looks" below).
 - **Decisions:** full race transformation (skin range + features; hair, face style, outfit and gear stay the player's); class = one sash + medallion (not a full outfit); Human = always-on 4th card, +1 to two chosen stats, Adaptable quirk, keeps the built look.
 - **Rules:** ask about the changelog before every change; nothing from Dungeon Crawler Carl; browser test + `python3 tests/smoke.py` (0 failed) before every push; after deploys tell Mat to tap Refresh or reopen the app; never ask for the FIREBASE_SA key; no reused player.* names, register side-tab renderers in PANE_FNS, unique animation names.
@@ -279,3 +279,9 @@ GitHub Pages serves https://artificialfear.github.io/the-crawl/ . Open clients s
 
 ## Victory layer scrolls (fix after v3.25.0, no changelog)
 - `.victory` is a scrolling flex column (`overflow-y:auto`, children `margin:auto`), not a centred grid: a boss kill with a map drop and a box was taller than a phone screen, and the centred grid clipped both ends with no scroll, hiding Collect loot. Covers every `.victory` screen (boss kills, box openings, race/class reveal, knock-outs). Smoke: "victory card taller than the screen scrolls to its button".
+
+## Tutorial (v3.26.0)
+- First-run tour: `TOUR`, `TOUR_STEPS` (id, tab, sel, t, b, optional wait/helper/need/skipOk), `tourTick` (called at the end of render), `tourStart(replay,at)`, `tourGo`, `tourPlace` (ring + card; steps aside while REP, .victory, .hbwrap, #zoomWrap, an achievement toast, SHOWQ.busy or staged() are up), `tourEnd`.
+- Starts only for brand-new crawlers (no finished quests, empty board, no tour record). State: `prefs.tour` until the save exists, then also `player.tour` ({i, done, skipped, inv}). Arriving with ?join= (ui.ptCode) adds the "join" step first (waits for party.doc, Next defers). Replay from Settings → Field guide (`#guideTour`); in replay the wait steps just explain and nothing is saved.
+- Field guide: 36 cards. The 23 new ones have `v:2`; `prefs.guideV` < 2 marks them seen for crawlers with 25+ quests, so veterans aren't flooded. While a new crawler's tour is unfinished, `guideTick` waits. Ending the tour marks quest, boss, pet, safe, show, xp (and party) as seen.
+- Copy to keep in sync with the rules: the tour steps, the GUIDE cards and the Help "How the show works" list all describe the same systems.

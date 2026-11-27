@@ -442,6 +442,39 @@ def main():
             check("victory card taller than the screen scrolls to its button", vs == "auto,true,true", vs)
             pg.close()
 
+            # ---- first-run tour: new crawlers only; it waits for a real quest and a real ✓; veterans don't get it or the new cards ----
+            pg, errs = page(412, 860)
+            pg.evaluate(SETUP.split('window.__P=')[0] + 'E("store.savePlayer=()=>{playerExists=true;return Promise.resolve()};prefs.tour=null;player=normPlayer({});playerExists=false;loadedP=true;loadedT=true;tasks=[];");E("initPanelFolds()");E("render()");E("HOLD.until=0;HOLD.q=[];holdPill()");}')
+            pg.wait_for_timeout(400)
+            t1 = E(pg, "[TOUR.on,(tourSteps()[TOUR.i]||{}).id].join()")
+            pg.click('[data-tour="next"]'); pg.wait_for_timeout(300)
+            pg.click('[data-tour="help"]'); pg.wait_for_timeout(800)
+            t2 = E(pg, "[(tourSteps()[TOUR.i]||{}).id,tasks.length].join()")
+            check("tour: starts for a new crawler and waits for a real quest", t1 == "true,hi" and t2 == "card,1", f"{t1} / {t2}")
+            pg.click('[data-tour="next"]'); pg.wait_for_timeout(300)
+            pg.locator('#board .quest [data-done]').first.click(); pg.wait_for_timeout(1200)
+            away = E(pg, "TOUR.el.classList.contains('away')")
+            for _ in range(30):   # like a player: Continue on the report, Got it on each achievement, until the tour is back
+                if E(pg, "!!REP.el"): E(pg, "closeReport()")
+                ach = pg.locator('#toasts .toast.ach button').last
+                if ach.count():
+                    try: ach.click(timeout=2000)
+                    except Exception: pass
+                if not E(pg, "TOUR.el.classList.contains('away')"): break
+                pg.wait_for_timeout(500)
+            t3 = E(pg, "(tourSteps()[TOUR.i]||{}).id")
+            check("tour: steps aside for the quest report, then moves on after ✓", away and t3 == "boss", f"{away} {t3}")
+            pg.click('[data-tour="skip"]'); pg.wait_for_timeout(200)
+            t4 = E(pg, "(s=>[!TOUR.on,!!s.done,s.skipped,!!guideSeen().quest].join())(tourState())")
+            check("tour: skipping ends it for good and marks what it taught", t4 == "true,true,1,true", t4)
+            check("tour: no page errors", not errs, "; ".join(errs[:2]))
+            pg.close()
+            pg, errs = page()
+            pg.evaluate(SETUP)
+            vt = E(pg, "prefs.tour=null;prefs.guide={};prefs.guideInit=0;prefs.guideV=0;guideAt=0;guideTick();[tourShouldStart(),GUIDE.filter(g=>g.v===2&&!guideSeen()[g.id]).length,GUIDE.every(g=>{try{g.when(player);return true}catch(e){return false}})].join()")
+            check("tour/guide: a veteran gets no tour and none of the new cards; every card's trigger runs", vt == "false,0,true", vt)
+            pg.close()
+
             # ---- quiet start: popups on open and while typing a quest wait in one pill; ✕ files achievements for later ----
             pg, errs = page()
             pg.evaluate(SETUP)
