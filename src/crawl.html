@@ -8106,9 +8106,11 @@ function buy(itemId){
   SFX.play("coin");
   const it=SHOP.find(i=>i.id===itemId);if(!it||player.owned.includes(it.id)||player.gold<priceOf(it.price))return;
   player.gold-=priceOf(it.price);player.owned=player.owned.concat(it.id);bump("bought");
-  player.equipped=Object.assign({},wearing(player),{[it.slot]:it.id});setTimeout(()=>equipSound(it.slot),250);
+  // v3.26.1: bought gear goes into the backpack; it isn't put on unless you tap Wear it. (Its bonus still counts if
+  // it's your best in the slot; rings only count while worn.)
   pushEvent(`Bought ${it.n}`);
-  store.savePlayer(player).catch(writeFailed);render();toast(`Bought and equipped ${it.n}.`);checkAch();
+  store.savePlayer(player).catch(writeFailed);render();
+  toast(`Bought ${it.n}. It's in your Inventory.${it.slot==="ring"?" Rings only work while you wear them.":""}`,"",()=>equip(it.slot,it.id),"Wear it");checkAch();
 }
 /* Each gear slot has its own equip sound (sfx/equip-<slot>.mp3); anywhere the clips can't play uses the synth. */
 const EQUIP_SND={belt:.9,weapon:.85,armor:.9,head:.9,gloves:1,boots:.9,cape:.9,ring:.85,trinket:.85};
@@ -11671,6 +11673,7 @@ function renderTabs(){
    new features bump the minor, fixes and balance tweaks bump the patch. Newest first. Add an entry
    with every deploy that players would notice. */
 const CHANGELOG=[
+  {v:"3.26.1",d:"2026-12-13",t:"Shop stays in the bag",items:["Gear you buy in the shop goes into your Inventory instead of being put on straight away. Tap Wear it on the purchase popup if you do want it on. Bonuses still count from your best item in each slot whatever you wear; rings only work while worn."]},
   {v:"3.26.0",d:"2026-11-27",t:"Tutorial",items:["New crawlers get a short guided tour the first time they open the app: it waits while they add and finish a real quest, then points out the boss, the Floor map, their crawler, their pet, the Safe room, the show and their party. Friends arriving from an invite link are walked through joining the party first.",
     "Replay it any time: Settings → Field guide → ▶ Replay the tour. Existing crawlers don't get it automatically.",
     "The Field guide grows from 13 to 36 cards: overdue damage, accuracy, streaks, stats, gear, the belt, lairs, floor themes, rankings, episodes, routines, steps, achievements, race and class, quarters, crafting, knockouts, grind time, the 3 a.m. day and voice. New crawlers get each one the first time it matters; veterans can read them all in the Field guide.",

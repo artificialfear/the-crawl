@@ -475,6 +475,17 @@ def main():
             check("tour/guide: a veteran gets no tour and none of the new cards; every card's trigger runs", vt == "false,0,true", vt)
             pg.close()
 
+            # ---- shop: buying gear doesn't put it on; Wear it does ----
+            pg, errs = page()
+            pg.evaluate(SETUP)
+            sb = E(pg, """(()=>{$('toasts').style.display='';const it=SHOP.find(i=>!player.owned.includes(i.id));player.gold=99999;const before=wearing(player)[it.slot]||null;
+              buy(it.id);const r=[player.owned.includes(it.id),(wearing(player)[it.slot]||null)===before];
+              const tb=[...document.querySelectorAll('#toasts .toast')].find(x=>x.textContent.includes('Bought'));if(tb)tb.querySelector('button').click();
+              r.push(wearing(player)[it.slot]===it.id);return r.join(',')})()""")
+            check("shop: bought gear goes to the bag, Wear it puts it on", sb == "true,true,true", sb)
+            check("shop: no page errors", not errs, "; ".join(errs[:2]))
+            pg.close()
+
             # ---- quiet start: popups on open and while typing a quest wait in one pill; ✕ files achievements for later ----
             pg, errs = page()
             pg.evaluate(SETUP)
