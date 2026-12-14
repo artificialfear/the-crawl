@@ -1,10 +1,18 @@
-// Network first, falling back to the last copy, so the app opens with no signal
-// and always picks up a new version when online. Saves sync through Firestore's own offline cache.
+// The app page opens from the stored copy straight away and refreshes that copy in the background (v3.27.0); the
+// in-app update pop-up says when a newer version has arrived, and its Refresh button loads ./?v=<build>, which goes
+// to the network first. With nothing stored yet (first visit) it's the network, of course. Saves sync through
+// Firestore's own offline cache.
+// Other files (scripts, icons, manifest) are network first with a 4 s fallback to the stored copy.
+// version.json is never stored (it's polled with ?t= and would pile up). Pages are stored under their bare path,
+// so ?open=, ?go= and share links don't each keep their own 1.5 MB copy.
 // Sounds and voice clips (sfx/, vo/) are served from the cache once stored, so they play instantly and offline;
 // each one is re-checked in the background once per service-worker lifetime, so a replaced sound still arrives.
-const CACHE="crawl-shell-v1",MEDIA="crawl-media-v1";
+const CACHE="crawl-shell-v2",MEDIA="crawl-media-v1";
 self.addEventListener("install",e=>self.skipWaiting());
-self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
+// Drop old caches (crawl-shell-v1 had a copy per query string) and keep the sounds.
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==MEDIA).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+const store=(key,res)=>{if(res&&res.status===200){const c=res.clone();caches.open(CACHE).then(k=>k.put(key,c)).catch(()=>{});}return res;};
+const timeout=(p,ms)=>new Promise((ok,no)=>{const t=setTimeout(()=>no(new Error("slow")),ms);p.then(v=>{clearTimeout(t);ok(v);},e=>{clearTimeout(t);no(e);});});
 const fresh=new Set();
 // Audio elements ask for byte ranges; answer from the stored whole file so iPhone and Android both accept it.
 function ranged(req,res){
@@ -28,8 +36,16 @@ self.addEventListener("fetch",e=>{
   const r=e.request;if(r.method!=="GET")return;
   const u=new URL(r.url);if(u.origin!==location.origin)return;
   if(/\/(sfx|vo)\/[^/]+\.mp3$/.test(u.pathname)){e.respondWith(media(r,u.origin+u.pathname));return;}
-  e.respondWith(fetch(r).then(res=>{if(res.status===200){const c=res.clone();caches.open(CACHE).then(k=>k.put(r,c)).catch(()=>{});}return res;})
-    .catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match("index.html"))));
+  if(/\/version\.json$/.test(u.pathname))return; // straight to the network, never stored
+  if(r.mode==="navigate"){
+    const key=new URL("./",self.registration.scope).href; // one stored copy of the app page
+    const net=fetch(r).then(res=>store(key,res));
+    if(u.searchParams.has("v")){e.respondWith(net.catch(()=>caches.match(key).then(m=>m||Response.error())));return;} // Refresh: newest first
+    e.respondWith(caches.match(key).then(m=>{if(m){e.waitUntil(net.catch(()=>{}));return m;}return net.catch(()=>caches.match("index.html"));}));
+    return;
+  }
+  const net=fetch(r).then(res=>store(u.origin+u.pathname,res));
+  e.respondWith(timeout(net,4000).catch(()=>caches.match(u.origin+u.pathname).then(m=>m||net)));
 });
 // The app sends the sound list once per version: store any that aren't cached yet, a few at a time.
 self.addEventListener("message",e=>{

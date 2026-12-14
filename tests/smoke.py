@@ -122,6 +122,13 @@ def main():
             ws = json.loads(w)
             chain = bool(ws) and ws[0]["b"] == 41 and all(ws[i]["b"] == ws[i-1]["r"] for i in range(1, len(ws)))
             check("each save names the revision it was built on", chain and any(x["g"] >= 5000 for x in ws), w)
+            tk = E(pg, "JSON.stringify(F.writes.map(w=>({t:w._tok,bt:w.bt})))")
+            tks = json.loads(tk)
+            tchain = len(tks) >= 1 and all(x["t"] for x in tks) and all(tks[i]["bt"] == tks[i-1]["t"] for i in range(1, len(tks)))
+            check("each save carries a fingerprint and names the one it was built on", tchain, tk)
+            E(pg, "F.writes.length=0;fire('data/users/u1/player',{name:'Mat',_rev:90,_tok:'other-device',gold:1},false)"); pg.wait_for_timeout(200)
+            E(pg, "player.gold=2;store.savePlayer(player)"); pg.wait_for_timeout(250)
+            check("after another device's save, the next save builds on its fingerprint", E(pg, "F.writes.length&&F.writes[0].bt") == "other-device", E(pg, "JSON.stringify(F.writes[0]||{})")[:200])
             check("save loop: no page errors", not errs, "; ".join(errs[:2]))
             pg.close()
 
@@ -486,6 +493,20 @@ def main():
             check("shop: no page errors", not errs, "; ".join(errs[:2]))
             pg.close()
 
+            # ---- v3.27.0: crewmates' cards are cleaned; party sync runs from any tab; timers sleep when hidden ----
+            pg, errs = page()
+            pg.evaluate(SETUP)
+            cc = E(pg, """JSON.stringify(cleanCard({lvl:'<img src=x onerror=window.__pwn=1>',floor:'3',rpos:'<b>',name:{x:1},rvl:{hp:'9',n:'<i>Rex</i>'}}))""")
+            ccj = json.loads(cc)
+            check("crewmate cards: numbers forced to numbers, text to short strings", ccj["lvl"] == 0 and ccj["floor"] == 3 and ccj["rpos"] == 0 and ccj["name"] == "[object Object]" and ccj["rvl"]["hp"] == 9, cc)
+            ps = E(pg, "(()=>{let n=0;const o=partySync;partySync=()=>{n++;};setTab('quests');render();partySync=o;return n;})()")
+            check("party sync runs on the Quests tab too", ps >= 1, str(ps))
+            lv = E(pg, """(()=>{let n=0;liveEvery(()=>n++,20);return new Promise(r=>setTimeout(()=>{const a=n;Object.defineProperty(document,'visibilityState',{value:'hidden',configurable:true});document.dispatchEvent(new Event('visibilitychange'));
+              setTimeout(()=>{const b=n;setTimeout(()=>{r([a>0,n===b].join());delete document.visibilityState;},120);},10);},120));})()""")
+            check("background timers sleep while the app is hidden", lv == "true,true", lv)
+            check("v3.27.0 checks: no page errors", not errs, "; ".join(errs[:2]))
+            pg.close()
+
             # ---- quiet start: popups on open and while typing a quest wait in one pill; ✕ files achievements for later ----
             pg, errs = page()
             pg.evaluate(SETUP)
@@ -538,7 +559,7 @@ def main():
             E(pg, "__shift(24);render()"); pg.wait_for_timeout(200)
             h3 = E(pg, "(()=>{const n=tasks.find(x=>x.title==='Brush teeth');return [n.chain,n.habit.slip].join(',')})()")
             check("habit: one miss forgiven, two in a row break the chain", h2 == "1,true,true" and h3 == "0,false", f"{h2} | {h3}")
-            h4 = E(pg, "(()=>{const t=tasks.find(x=>x.title==='Brush teeth');t.chain=2;const b0=(player.boxes||[]).length;completeQuest(t.id);return [(player.boxes||[]).length-b0,tasks.find(x=>x.id===t.id).habit.paid,!!document.querySelector('.habit .habit-dots')].join(',')})()")
+            h4 = E(pg, "(()=>{const t=tasks.find(x=>x.title==='Brush teeth');t.chain=2;const hb=()=>(player.boxes||[]).filter(b=>/^Habit:/.test(b.from||'')).length,b0=hb();completeQuest(t.id);return [hb()-b0,tasks.find(x=>x.id===t.id).habit.paid,!!document.querySelector('.habit .habit-dots')].join(',')})()")
             check("habit: 3 in a row pays a box once, card shows the dots", h4 == "1,3,true", h4)
             sec = E(pg, "addQuest({title:'Take out trash',effort:2,est:10,stat:'STR',rec:{type:'daily'}});setTab('quests');render();[...document.querySelectorAll('#board summary .label')].map(x=>x.textContent.split(' ·')[0]).join('|')")
             check("board: separate Habits and Routines sections", "🥚 Habits" in sec and "🔁 Routines" in sec, sec)

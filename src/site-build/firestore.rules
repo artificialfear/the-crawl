@@ -9,7 +9,10 @@ service cloud.firestore {
     function owner(uid) { return request.auth != null && request.auth.uid == uid; }
     match /data/users/{uid}/player {
       allow read, create, delete: if owner(uid);
-      allow update: if owner(uid) && request.resource.data.get('b', -1) == resource.data.get('_rev', 0);
+      // Since v3.27.0 a save also names the fingerprint (bt) of the save it was built on; revision numbers can collide
+      // between devices, fingerprints can't. Docs saved before that have no _tok, so the check is skipped for them.
+      allow update: if owner(uid) && request.resource.data.get('b', -1) == resource.data.get('_rev', 0)
+        && (resource.data.get('_tok', null) == null || request.resource.data.get('bt', null) == resource.data.get('_tok', null));
       // Quests: one doc each, no revision guard.
       match /tasks/{taskId} {
         allow read, write: if owner(uid);
@@ -67,7 +70,13 @@ service cloud.firestore {
       // Each member's public card: readable by the party, written only by its owner.
       match /cards/{uid} {
         allow read: if isMember(code);
-        allow create, update: if request.auth.uid == uid && isMember(code);
+        // Cards are drawn in crewmates' apps: keep them small and the drawn numbers numeric (v3.27.0).
+        allow create, update: if request.auth.uid == uid && isMember(code)
+          && request.resource.data.size() <= 80
+          && request.resource.data.get('lvl', 0) is number
+          && request.resource.data.get('floor', 0) is number
+          && (request.resource.data.get('rpos', 0) == null || request.resource.data.get('rpos', 0) is number)
+          && request.resource.data.get('name', '') is string && request.resource.data.get('name', '').size() <= 60;
         allow delete: if signedIn() && request.auth.uid == uid;
       }
 
