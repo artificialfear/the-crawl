@@ -2,7 +2,15 @@
 
 Read this first. Everything needed to keep building lives in this repo.
 
-## Latest session (2026-12-14, v3.27.0: audit fixes)
+## Latest session (2026-12-14, v3.28.0: tarot table + one beat)
+- **State:** v3.28.0 live, smoke 137/0. Mat picked "Tarot table" from three mockups (design canvas "The Crawl redesign"; the others were Live broadcast and Crawler's grimoire).
+- **Look:** tokens in `:root` now ink/bone/gold leaf/blood; fonts Cinzel (`--display`, `--sc`, `--comic`) + EB Garamond (`--body`, 17px). Old neon hexes were remapped file-wide (pink→blood #d6455b, yellow→gold #d4ad55, cyan→#8fb8c8, green→#9cc27a, purple→#ab8fd6). Component overrides live in the "Tarot table (v3.28.0)" CSS block just above the tap-area block (keep the tap-area block last). THEME_LOOK grounds are blended 50% toward the table.
+- **One beat** (`prefs.showMode` "quiet", the new default; `prefs.showV=1` migrated anyone on "big"): `completeQuest` skips stageOn/beats/report/undo bar. `RCPT` holds receipts: `RCPT.cap` catches toasts during (and 1.5 s after) a quest into the card's lines; `offerUndo` stores `RCPT.undo` instead of the bar; `questCard` returns `receiptCard` while `RCPT.m[id]` lives (RCPT_MS 14 s, paused while "more" is open); renderBoard keeps done-with-receipt quests in `open` and not resting. Lair finds become a line with a "Look" button (lairPrompt). Boss kills still get lootToast; its follow-up "defeated" toast is skipped in quiet mode.
+- **Recap:** `player.recap` counts today (q, dmg, xp, gold, lv, ach, kills); `recapTick()` (in renderBoard and completeQuest) moves a finished day to `player.recapShow`; `recapCard()` draws "Previously on The Crawl" at the top of the board; Got it clears it and its trophies from `achLater`. In quiet mode `achToast` routes to `recapAch()` (also adds to 🏆 achLater and a line on a fresh receipt).
+- **Tests:** smoke tests that need the old show set `prefs.showMode='big'`. The raid auto-tune test now uses weeks relative to today (it broke once Nov 2 fell more than 5 weeks back).
+- **Screenshots with real fonts:** the sandbox can't reach Google Fonts; `npm pack @fontsource/cinzel @fontsource/eb-garamond` and route fonts.googleapis.com to a local CSS in Playwright.
+
+## Previous session (2026-12-14, v3.27.0: audit fixes)
 - **State:** v3.27.0 live, smoke 128/0 (now includes `node tools/push/send.test.mjs`). The two timing-flaky checks were fixed with proper waits.
 - **What the audit changed** (details in "Audit fixes (v3.27.0)" at the bottom): party sync from any tab, cleaned crewmate cards, save fingerprints, safe sign-out, real Firestore error codes, sleeping timers, service worker rework, push job reads a reminder summary, panels skip unchanged rewrites, idle animation sleep, dead code removed, `persist()` helper, popup manners, bigger tap areas.
 - **Mat must paste `firestore.rules` into the Firebase console** (project `the-crawl-4a1d6`) for the save-fingerprint check and the party-card checks to be enforced. Everything works before that; it's just not enforced.

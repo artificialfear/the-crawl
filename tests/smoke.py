@@ -243,7 +243,7 @@ def main():
             # ---- an ordinary quest in the default mode: no glide, slim card, folds popups in, tucks itself away ----
             pg, errs = page()
             pg.evaluate(SETUP)
-            E(pg, "ensureBoss();player.boss.maxHp=99999;player.mobs=[];player.rival=null;player.hp=80;setTab('quests');render()")
+            E(pg, "prefs.showMode='big';ensureBoss();player.boss.maxHp=99999;player.mobs=[];player.rival=null;player.hp=80;setTab('quests');render()")
             E(pg, "document.querySelectorAll('#board .quest')[document.querySelectorAll('#board .quest').length-1].scrollIntoView({block:'center'})")
             pg.wait_for_timeout(300); y0 = E(pg, "scrollY")
             pg.wait_for_timeout(500); E(pg, "document.querySelectorAll('#toasts .toast').forEach(n=>n.remove())")  # the floor note from loading
@@ -383,7 +383,7 @@ def main():
                const r1=raidState('2026-10-19');C.a.rb={};C.b.rb={};const r2=raidState('2026-10-19');C.a.rwin=['2026-10-19'];const r3=raidState('2026-10-19');const old=raidState('2026-10-12');
                partyMembers=pm;cardOf=co;return [r1.hp,r2.hp,r3.dead,old.hp].join(',')})()""")
             check("raid rework: sized from last week, minimum, win sticks, old weeks unchanged", rs == "6600,6000,true,2400", rs)
-            tn = E(pg, """(()=>{const W='2026-11-02',N='2026-11-09';
+            tn = E(pg, """(()=>{const N=weekOf(today()),W=addDays(N,-7); // relative to now: weeks over 5 back are ignored on purpose
                const C={a:{days:{[W]:2,[N]:1},wk:N,wkDmg:0,pwk:W,pwkDmg:4000,rb:{[W]:7000,[N]:8000}},b:{days:{[W]:1,[N]:1},wk:N,wkDmg:0,pwk:W,pwkDmg:3000,rb:{[W]:5000,[N]:6000}}};
                const pm=partyMembers,co=cardOf;partyMembers=()=>Object.keys(C);cardOf=u=>C[u];C.a.rmul={[W]:.55};
                C.a.rft={[W]:dayStartMs(W)+2*864e5};const early=raidMul(N);            // fell Wednesday: tougher, capped at +20%
@@ -538,10 +538,41 @@ def main():
             check("speed checks: no page errors", not errs, "; ".join(errs[:2]))
             pg.close()
 
+            # ---- one beat (the default since v3.28.0): the card turns over, nothing else pops up ----
+            pg, errs = page()
+            pg.evaluate(SETUP)
+            check("one beat: the default after a quest", E(pg, "showMode()==='quiet'&&prefs.showV===1"))
+            E(pg, "ensureBoss();player.mobs=[];player.rival=null;player.hp=80;setTab('quests');render();document.querySelectorAll('#toasts .toast').forEach(n=>n.remove())")
+            E(pg, "document.querySelector('.quest[data-id=\"t6\"]').scrollIntoView({block:'center'})")
+            pg.wait_for_timeout(300); y0 = E(pg, "scrollY"); pos0 = E(pg, "[...document.querySelectorAll('#board .quest')].findIndex(c=>c.dataset.id==='t6')")
+            pg.click('.quest[data-id="t6"] [data-done]'); pg.wait_for_timeout(900)
+            st = E(pg, """(()=>{const c=document.querySelector('#board .quest[data-id="t6"]');return JSON.stringify({rc:!!c&&c.classList.contains('receipt'),
+              idx:[...document.querySelectorAll('#board .quest')].findIndex(x=>x.dataset.id==='t6'),undo:!!(c&&c.querySelector('[data-rcundo]')),
+              strike:!!(c&&/Email the band boosters/.test(c.textContent)),xp:!!(c&&/XP/.test(c.textContent)),rep:!!document.getElementById('repWrap'),
+              bar:!!document.querySelector('.undobar'),toasts:[...document.querySelectorAll('#toasts .toast:not(.ach)')].map(t=>t.textContent.slice(0,50)),
+              vic:!!document.querySelector('.victory'),done:tasks.find(t=>t.id==='t6').done})})()""")
+            j = json.loads(st)
+            check("one beat: the quest's own card turns over in place, with Undo and what it earned", j["rc"] and j["idx"] == pos0 and j["undo"] and j["strike"] and j["xp"] and j["done"], st)
+            check("one beat: no report, undo bar or popups", not j["rep"] and not j["bar"] and not j["toasts"], st)
+            check("one beat: the page doesn't move", abs(E(pg, "scrollY") - y0) < 30, f"{E(pg, 'scrollY')} vs {y0}")
+            pg.click('.quest[data-id="t6"] [data-rcundo]'); pg.wait_for_timeout(300)
+            check("one beat: Undo on the card brings the quest back", E(pg, "!tasks.find(t=>t.id==='t6').done&&!document.querySelector('#board .quest.receipt')&&!!document.querySelector('.quest[data-id=\"t6\"] [data-done]')"))
+            ra = E(pg, """(()=>{const a0=(player.achLater||[]).length;toast('x');document.querySelectorAll('#toasts .toast').forEach(n=>n.remove());
+              achToast('<b>Quiet trophy</b>',['first'],false);return [document.querySelectorAll('#toasts .toast.ach').length,(player.recap.ach||[]).includes('first'),(player.achLater||[]).length-a0].join(',')})()""")
+            check("one beat: trophies wait for the recap (and the 🏆 pile), no popup", ra == "0,true,1", ra)
+            E(pg, "RCPT_MS=600"); pg.click('.quest[data-id="t2"] [data-done]'); pg.wait_for_timeout(1600)
+            check("one beat: the receipt tucks itself away", E(pg, "!document.querySelector('#board .quest.receipt')&&!document.querySelector('.quest[data-id=\"t2\"]')"))
+            rc = E(pg, """(()=>{player.recap.d=addDays(today(),-1);render();const c=document.querySelector('#board .recap');const r=[!!c,c&&/Previously on The Crawl/i.test(c.textContent),player.recap.d===today(),!!player.recapShow];
+              c.querySelector('[data-recapok]').click();r.push(!document.querySelector('#board .recap'),!player.recapShow,!(player.achLater||[]).includes('first'));return r.join(',')})()""")
+            check("recap: a new crawl day shows yesterday once at the top of the board; Got it clears it and its trophies", rc == "true,true,true,true,true,true,true", rc)
+            E(pg, "prefs.showMode='big'")
+            check("one beat: no page errors", not errs, "; ".join(errs[:2]))
+            pg.close()
+
             # ---- quiet start: popups on open and while typing a quest wait in one pill; ✕ files achievements for later ----
             pg, errs = page()
             pg.evaluate(SETUP)
-            qs = E(pg, """(()=>{holdFor(9000);toast('Opening news','lvl',()=>setTab('hero'),'Go');achToast('<b>Held one</b>',['first'],false);
+            qs = E(pg, """(()=>{prefs.showMode='big';holdFor(9000);toast('Opening news','lvl',()=>setTab('hero'),'Go');achToast('<b>Held one</b>',['first'],false);
               const r=[document.querySelectorAll('#toasts .toast').length,HOLD.q.length,!!document.getElementById('holdPill')];
               openHoldSheet();r.push(document.querySelectorAll('#holdWrap .hist-item').length,!!document.querySelector('#holdWrap [data-hact]'),!document.getElementById('holdPill'));
               document.getElementById('holdWrap').remove();return r.join(',')})()""")
@@ -682,10 +713,10 @@ def main():
             E(pg, "setTab('quests');render()")
             pg.locator("#board .quest [data-done]").last.click()
             try:
-                pg.wait_for_selector("#repWrap", timeout=4000); rep = True
+                pg.wait_for_selector("#board .quest.receipt", timeout=4000); rep = True
             except Exception:
                 rep = False
-            check("reduced motion: report opens", rep and not errs, "; ".join(errs[:2]))
+            check("reduced motion: the finished quest shows its receipt", rep and not errs, "; ".join(errs[:2]))
             pg.close()
             b.close()
     finally:
