@@ -255,13 +255,16 @@ def main():
             why = E(pg, "JSON.stringify(ui.lastShow)")
             big = E(pg, "!!(ui.lastShow.lv||ui.lastShow.loot||ui.lastShow.rv||ui.lastShow.box||ui.lastShow.lair)")  # the map can still roll a mob or a rival: that's a big moment
             if big:
+                try: pg.wait_for_function("()=>__ev('!!REP.el&&!REP.mini')", timeout=8000)  # the glide up to the fight takes ~4 s first
+                except Exception: pass
                 check("quest with a random big moment: full show", E(pg, "!!REP.el&&!REP.mini"), why)
             else:
                 check("ordinary quest: slim summary, no glide or cam", ok and not E(pg, "!!$('crawlCam')") and not E(pg, "STAGE.to!=null"), why)
             stray = E(pg, "[...document.querySelectorAll('#toasts .toast:not(.ach)')].map(t=>t.textContent.slice(0,60)).join(' / ')")
             check("ordinary quest: no stray popups over the board", not stray, stray)
             if not big:
-                pg.wait_for_timeout(7000)
+                try: pg.wait_for_function("()=>!__ev('!!REP.el')", timeout=12000)  # it tucks away after ~6 s; slow runs need longer
+                except Exception: pass
                 check("ordinary quest: summary tucks itself away", not E(pg, "!!REP.el"))
             check("ordinary quest: no page errors", not errs, "; ".join(errs[:2]))
             pg.close()
@@ -519,6 +522,20 @@ def main():
             rsum = E(pg, """(()=>{const s=reminderSummary();return JSON.stringify({od:Object.keys(s.dues).length>0,v:s.v,hab:Array.isArray(s.hab),len:JSON.stringify(s).length})})()""")
             rj = json.loads(rsum)
             check("reminder summary: due dates, habits, small", rj["v"] == 1 and rj["od"] and rj["hab"] and rj["len"] < 3000, rsum)
+            pg.close()
+
+            # ---- speed: a render with nothing changed keeps panels as they are; Settings' changelog is built on open ----
+            pg, errs = page(412, 860)
+            pg.evaluate(SETUP)
+            sp = E(pg, """(()=>{const ids=['sheet','shop','pet','hotbar','board'];const keep=()=>ids.map(i=>{const e=$(i);return e&&e.firstElementChild;});
+              setTab('hero');render();render();const a=keep();render();const b=keep();
+              setTab('loot');render();render();const s1=$('shop').firstElementChild;render();const shopKept=!!s1&&s1===$('shop').firstElementChild;setTab('hero');render();
+              return ids.filter(i=>i!=='shop').map(i=>{const n=ids.indexOf(i);return i+':'+(a[n]&&a[n]===b[n]);}).join(',')+',shop:'+shopKept+'|clog:'+document.querySelectorAll('#changelog details').length})()""")
+            check("speed: unchanged panels aren't rewritten (sheet, shop, pet, belt, board)", sp.split("|")[0].count(":true") == 5, sp)
+            check("speed: changelog waits for Settings", sp.endswith("clog:0"), sp)
+            E(pg, "openGear()"); pg.wait_for_timeout(200)
+            check("speed: changelog built when Settings opens", E(pg, "document.querySelectorAll('#changelog details').length") > 10)
+            check("speed checks: no page errors", not errs, "; ".join(errs[:2]))
             pg.close()
 
             # ---- quiet start: popups on open and while typing a quest wait in one pill; ✕ files achievements for later ----

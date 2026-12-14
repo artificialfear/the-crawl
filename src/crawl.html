@@ -533,6 +533,10 @@ details summary::-webkit-details-marker{display:none}
 .tour-skip:hover{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.tour-ring{transition:none}}
 .guide-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+/* Ambient art animation (breathing, swaying capes, floating theme bits) sleeps when it's off-screen or after 45 s
+   without a touch, and wakes on the next one (v3.27.0). It repainted whole avatars every frame, keeping a phone's
+   processor 40-60% busy while you just looked at the app. */
+.anim-off .print svg *,.anim-off .print svg,body.anim-idle main *,body.anim-idle main *::before,body.anim-idle main *::after,body.anim-idle header *,body.anim-idle .ticker *,body.anim-idle #floorBanner,body.anim-idle #floorBanner *,body.anim-idle [class^="tf-"],body.anim-idle [class*=" tf-"]{animation-play-state:paused!important}
 /* Toasts */
 .holdpill{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:30;display:flex;align-items:stretch;
   background:var(--panel-2);border:1px solid var(--gold);border-radius:999px;box-shadow:0 0 0 1px rgba(0,0,0,.4),0 8px 24px #000a;animation:rise .25s ease;max-width:calc(100% - 32px)}
@@ -1023,10 +1027,11 @@ s.was{color:var(--muted);font-size:12px;margin-right:4px}
 .bagrow.focused b{color:var(--mana)}
 .baghint{font-size:11px;color:var(--faint);max-width:90px;text-align:right}
 .focusline{font-size:12px;font-weight:700;color:var(--mana);margin-top:2px}
-.finalday{margin-top:10px;padding:8px 12px;border-radius:var(--r);background:rgba(255,46,110,.14);border:1px solid var(--blood);font-size:13px;animation:fdpulse 2s ease-in-out infinite}
+.finalday{position:relative;margin-top:10px;padding:8px 12px;border-radius:var(--r);background:rgba(255,46,110,.14);border:1px solid var(--blood);font-size:13px}
+.finalday::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;box-shadow:0 0 18px rgba(255,46,110,.45);opacity:0;animation:fdpulse 2s ease-in-out infinite} /* opacity, not box-shadow: no repaint per frame */
 .finalday b{color:#fff}
 .fd-k{font-family:var(--display);color:#fff;background:var(--blood);padding:1px 7px;border-radius:4px;margin-right:6px;white-space:nowrap}
-@keyframes fdpulse{50%{box-shadow:0 0 18px rgba(255,46,110,.45)}}
+@keyframes fdpulse{50%{opacity:1}}
 body.finalday-on .ticker{border-top-color:var(--blood);background:linear-gradient(90deg,rgba(255,46,110,.25),var(--bg))}
 .death .vcard{text-align:center;max-width:380px;border-color:var(--blood)}
 .death .tomb{width:110px;height:110px;margin:6px auto 0;display:block}
@@ -1282,7 +1287,7 @@ body.finalday-on .ticker{border-top-color:var(--blood);background:linear-gradien
 .idea-next{all:unset;cursor:pointer;flex:none;width:24px;height:24px;border-radius:50%;text-align:center;line-height:24px;color:var(--muted);border:1px solid var(--line-2)}
 .idea-next:hover,.idea-next:focus-visible{color:var(--fg);border-color:var(--gold)}
 /* Motion: slow and small. Everything stops for viewers who ask for reduced motion. */
-body::before{content:"";position:fixed;inset:-24px;z-index:-1;pointer-events:none;background-image:var(--hatch);animation:drift 8s linear infinite}
+body::before{content:"";position:fixed;inset:-24px;z-index:-1;pointer-events:none;background-image:var(--hatch)} /* the 4px drift repainted the whole screen every frame (v3.27.0) */
 body{position:relative;z-index:0} /* lets the drifting hatch sit between the page colour and the content */
 @keyframes drift{to{transform:translate(0,4px)}}
 .print svg .cape{transform-box:fill-box;transform-origin:50% 0;animation:sway 5s ease-in-out infinite;animation-delay:var(--ph)}
@@ -3240,8 +3245,23 @@ function onDbError(e){
   toast("Couldn't reach your save ("+(code||"error")+"). Reload to try again.","bad");
 }
 let onStaleSave=null;
+/* Skip rewriting a panel whose content hasn't changed (v3.27.0). Inline SVGs get fresh internal ids on every draw
+   (gradients, clip paths), so they're left out of the comparison; anything else that differs means a real change.
+   Rewriting a panel throws its DOM away and forces the whole page to lay out again, 30-100 ms on a phone. */
+const HTML_IDS=/ id="[^"]*"|url\(#[^)]*\)|href="#[^"]*"| style="--ph:[^"]*"| begin="-[^"]*"/g; // --ph / begin: animation phases taken from the clock
+function sameHtml(el,h){const k=h.replace(HTML_IDS,"");if(el.__hk===k&&el.isConnected&&el.firstChild)return true;el.__hk=k;return false;}
 /* setInterval that sleeps while the app is in the background (v3.27.0), so a 1-second tick doesn't wake the phone
    all night. onHide runs when it goes to sleep. */
+/* Ambient animation sleep (see .anim-off / body.anim-idle in the CSS). */
+(function animSleep(){
+  let t=null;const wake=()=>{document.body&&document.body.classList.remove("anim-idle");clearTimeout(t);t=setTimeout(()=>document.body&&document.body.classList.add("anim-idle"),45000);};
+  ["pointerdown","keydown","wheel","touchstart","scroll"].forEach(ev=>addEventListener(ev,wake,{passive:true,capture:true}));
+  if(document.body)wake();else addEventListener("DOMContentLoaded",wake);
+  if(typeof IntersectionObserver!=="function")return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("anim-off",!e.isIntersecting)));
+  const watch=()=>document.querySelectorAll("main section.panel,#bossPanel,.side section,.mappanel").forEach(el=>{if(!el.__io){el.__io=1;io.observe(el);}});
+  addEventListener("load",()=>{watch();liveEvery(watch,5000);});
+})();
 function liveEvery(fn,ms,onHide){
   let id=null;const on=()=>{if(id==null&&document.visibilityState!=="hidden")id=setInterval(fn,ms);};
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){clearInterval(id);id=null;if(onHide)onHide();}else{on();try{fn();}catch(e){}}});
@@ -5916,7 +5936,7 @@ function renderHotbar(){
   if(!el){if(!show)return;el=document.createElement("div");el.id="hotbar";el.className="hotbar";el.setAttribute("role","toolbar");el.setAttribute("aria-label","Belt hotbar");document.body.appendChild(el);
     el.addEventListener("click",e=>{if(e.target.closest("[data-hbfold]")||(prefs.hbFold&&e.target.closest("[data-hbedit]"))){prefs.hbFold=!prefs.hbFold;savePrefs();ui.hbHtml=null;renderHotbar();return;}
       const sp=e.target.closest("[data-sp]");if(sp){castSpell(sp.dataset.sp);return;}const s=e.target.closest("[data-hb]");if(s){hbUse(+s.dataset.hb);return;}if(e.target.closest("[data-hbedit]")){equipSound("belt");openBelt(-1);}});
-    addEventListener("resize",()=>{ui.hbHtml=null;ui.tbhW=null;renderHotbar();});}
+    addEventListener("resize",()=>{ui.vw=innerWidth;ui.hbHtml=null;ui.tbhW=null;renderHotbar();});}
   el.hidden=!show;document.body.classList.toggle("has-hb",show);if(!show)return;
   const tb=$("tabbar");if(tb&&ui.tbhW!==innerWidth){ui.tbhW=innerWidth;if(getComputedStyle(tb).position==="fixed")document.documentElement.style.setProperty("--tbh",tb.offsetHeight+"px");}
   const row=beltRow(),b=bestBelt(),keys=typeof matchMedia==="function"&&matchMedia("(hover:hover)").matches;
@@ -5930,11 +5950,14 @@ function renderHotbar(){
       if(!k)return `<button type="button" class="hb-slot empty" data-hb="${i}" aria-label="Empty belt slot ${i+1}" title="Empty slot: tap to fill">+${key}</button>`;
       const n=consN(k),on=k==="focus"&&player.focused,sk=POTION_KINDS.has(k)&&sickLeft()>0;
       return `<button type="button" class="hb-slot${n<1?" out":""}${on?" on":""}${sk?" sick":""}" data-hb="${i}" aria-label="${esc(consName(k))}, ${n} left, slot ${i+1}" title="${esc(consName(k))} · ${n} left${keys?` · key ${i+1}`:""}">${tierIcon(k,"cons")}<span class="hb-n">${n}</span>${key}${sk?`<span class="hb-sick" aria-hidden="true">${Math.ceil(sickLeft()/6e4)}m</span>`:""}</button>`;}).join("")+`</div></div><button type="button" class="hb-fold" data-hbfold aria-expanded="${!fold}" aria-label="${fold?"Show the hotbar":"Fold the hotbar away"}" title="${fold?"Show the hotbar":"Fold the hotbar"}">${fold?"▸":"◂"}</button>`;
-  if(ui.hbHtml!==html){const fi=document.activeElement&&el.contains(document.activeElement)?document.activeElement.dataset.hb:undefined;
+  if(ui.hbHtml!==html.replace(HTML_IDS,"")){const fi=document.activeElement&&el.contains(document.activeElement)?document.activeElement.dataset.hb:undefined;
     const sx=el.querySelector(".hb-scroll"),keep=sx?sx.scrollLeft:0;
-    el.innerHTML=html;ui.hbHtml=html;ui.hbFitW=null;{const s2=el.querySelector(".hb-scroll");if(s2&&keep)s2.scrollLeft=keep;}if(fi!=null){const f=el.querySelector(`[data-hb="${fi}"]`);if(f)f.focus();}}
+    el.innerHTML=html;ui.hbHtml=html.replace(HTML_IDS,"");ui.hbFitW=null;{const s2=el.querySelector(".hb-scroll");if(s2&&keep)s2.scrollLeft=keep;}if(fi!=null){const f=el.querySelector(`[data-hb="${fi}"]`);if(f)f.focus();}}
   el.classList.toggle("folded",fold);
-  if(ui.hbFitW!==innerWidth){ui.hbFitW=innerWidth;hbFit(el,!!spl.length);}}
+  // ui.vw, not innerWidth: reading innerWidth here, right after other panels changed, forced a full-page layout on
+  // every render (v3.27.0). It's refreshed on resize.
+  const vw=ui.vw||(ui.vw=innerWidth);
+  if(ui.hbFitW!==vw){ui.hbFitW=vw;hbFit(el,!!spl.length);}}
 /* One row whenever spells and belt fit side by side; the spells stack on top only when they don't. */
 /* Always one row now: the belt, then a strip (spells │ belt slots) you swipe sideways when it's wider than the space
    left of the quest buttons. Soft fades on the strip's edges show there's more to either side. ▸/◂ folds it to just the belt. */
@@ -6788,13 +6811,17 @@ function currentIdea(){
 }
 /* Shrink the placeholder until it fits the box (17px down to 12px), then let it trail off with an ellipsis. */
 let phCanvas=null;
+const PH_FIT=new Map(); // placeholder text + box width → font size (v3.27.0: measuring text cost ~80 ms at startup on a phone)
 function fitPlaceholder(inp,bare){try{
+  const ck=inp.clientWidth+"|"+inp.placeholder+"|"+(bare||"");const hit=PH_FIT.get(ck);
+  if(hit){if(hit.ph)inp.placeholder=hit.ph;inp.style.setProperty("--phfs",hit.fs+"px");return;}
   const cs=getComputedStyle(inp),w=inp.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2;if(w<=0)return;
   phCanvas=phCanvas||document.createElement("canvas");const g=phCanvas.getContext("2d");let fs=17;
   const fits=(t,f)=>{g.font=`${cs.fontWeight} ${f}px ${cs.fontFamily}`;return g.measureText(t).width<=w;};
   // an idea that won't fit at full size drops its "e.g." first, then shrinks
   if(bare&&!fits(inp.placeholder,17))inp.placeholder=bare;
   for(;fs>12;fs-=.5)if(fits(inp.placeholder,fs))break;
+  PH_FIT.set(ck,{fs,ph:inp.placeholder});if(PH_FIT.size>60)PH_FIT.delete(PH_FIT.keys().next().value);
   inp.style.setProperty("--phfs",fs+"px");}catch(e){}}
 addEventListener("resize",()=>{const i=$("q-title"),d=i&&$("ideaRow")&&!$("ideaRow").hidden&&currentIdea();if(i){if(d)i.placeholder="e.g. "+d.t;fitPlaceholder(i,d?d.t:null);}});
 function renderIdeas(){
@@ -10661,7 +10688,7 @@ function renderPet(){
   const a=activePet(),k=a.key,L=bondLevel(a.bond),sulk=petSulking(),tf=trinketFx(player),EL=petLevel(player,a);
   const lo=40*(L-1)**2,hi=40*L*L,prog=L>=10?1:(a.bond-lo)/(hi-lo);
   const others=keys.filter(x=>x!==k);
-  el.innerHTML=`<div class="petcard"><div class="petpic zoomable${sulk?" sulk":""}" data-zpet="${k}" role="button" tabindex="0" aria-label="${esc(a.name)} up close">${petSVG(k,{trinket:wearing(player).trinket})}</div>
+  const petH=`<div class="petcard"><div class="petpic zoomable${sulk?" sulk":""}" data-zpet="${k}" role="button" tabindex="0" aria-label="${esc(a.name)} up close">${petSVG(k,{trinket:wearing(player).trinket})}</div>
     <div class="what">
       ${ui.renamingPet===k?`<input class="name" id="petName" maxlength="30" value="${esc(a.name)}" aria-label="Pet name">`:`<button class="petname" id="petNameBtn" title="Rename">${esc(a.name)}</button>`}
       <div class="muted" style="font-size:13px">${esc(PETS[k].n)} · <span class="chip ${sulk?"sulk":"happy"}">${sulk?"Sulking":"Happy"}</span></div>
@@ -10673,6 +10700,8 @@ function renderPet(){
       ${sulk?`<div class="err" style="font-weight:600">Sulking: no finished quests in 3 days. Bonuses are paused until you finish one.</div>`:""}</div>
     ${others.length?`<div class="label" style="margin-top:10px">Your other pets</div><div class="petlist">${others.map(x=>`<div class="petrow"><div class="petpic sm zoomable" data-zpet="${x}" role="button" tabindex="0" aria-label="${esc(player.pets[x].name)} up close">${petSVG(x)}</div><div class="what"><b>${esc(player.pets[x].name)}</b><span>${esc(PETS[x].n)} · bond ${bondLevel(player.pets[x].bond)}</span></div><button class="btn" type="button" data-setpet="${x}">Make active</button></div>`).join("")}</div>`:""}
     <div class="muted" style="font-size:12px;margin-top:8px">${keys.length} of ${Object.keys(PETS).length} pets found. Only your active pet's bonuses count, and only it gains bond.</div>`;
+  if(sameHtml(el,petH))return;
+  el.innerHTML=petH;
   el.querySelectorAll("[data-setpet]").forEach(b=>b.onclick=()=>setPet(b.dataset.setpet));wirePetZoom(el);
   const nb=$("petNameBtn");if(nb)nb.onclick=()=>{ui.renamingPet=k;render();const i=$("petName");if(i){i.focus();i.select();}};
   const ni=$("petName");if(ni){ni.onkeydown=e=>{if(e.key==="Enter")renamePet(k,ni.value);if(e.key==="Escape"){ui.renamingPet=null;render();}};ni.onblur=()=>renamePet(k,ni.value);}
@@ -10742,7 +10771,7 @@ function renderInv(){
   for(let k=cells.length;k<total;k++)cells.push(`<span class="invcell blank" aria-hidden="true"></span>`);
   const cnt=k=>k==="all"?items.length+cons.length:k==="cons"?cons.length:items.filter(i=>i.slot===k).length;
   const spares=Object.values(p.spare||{}).reduce((a,b)=>a+b,0);
-  el.innerHTML=`${doll}<div class="invtot">${tot.length?`Gear bonuses: ${tot.join(" · ")}`:"No gear bonuses yet. Loot boxes and the shop are where gear comes from."}</div>
+  const invH=`${doll}<div class="invtot">${tot.length?`Gear bonuses: ${tot.join(" · ")}`:"No gear bonuses yet. Loot boxes and the shop are where gear comes from."}</div>
     ${giftPanel()}
     <div class="backpack"><div class="label bp-head"><span>Backpack · ${items.length} item${items.length===1?"":"s"}${spares?` · ${spares} spare${spares===1?"":"s"}`:""}${cons.length?` · ${cons.reduce((s,c)=>s+c.n,0)} consumables`:""}</span>
       <label class="keepdupe" title="When on, duplicate gear goes in your backpack instead of being sold for gold"><input type="checkbox" id="keepDupes" ${p.keepDupes?"checked":""}> Keep duplicates</label></div>
@@ -10751,6 +10780,8 @@ function renderInv(){
     ${pages>1?`<div class="bp-pages"><button type="button" class="btn sm ghost" data-bppg="-1" ${pg?"":"disabled"} aria-label="Previous page">‹</button><span>Page ${pg+1} of ${pages}</span><button type="button" class="btn sm ghost" data-bppg="1" ${pg<pages-1?"":"disabled"} aria-label="Next page">›</button></div>`:""}
     <div class="tiers">${[["common","Common"],["uncommon","Magic"],["rare","Rare"],["legendary","Legendary"],["magical","Unique"],["cons","Consumable"]].map(([k,n])=>`<span><i style="background:${k==="magical"?UNIQUE_BG:RAR_BG[k]}"></i>${n}</span>`).join("")}</div><div class="invhint">${typeof matchMedia==="function"&&matchMedia("(hover:hover)").matches?"Hover an item for its stats; click to equip or use it.":"Tap an item for its stats and to equip or use it."}</div></div>
     <div class="invtip" id="invTip" role="dialog" aria-live="polite" hidden></div>`;
+  if(sameHtml(el,invH))return;
+  el.innerHTML=invH;
   wireInv(el);
   el.querySelectorAll("[data-bpcat]").forEach(b=>b.onclick=e=>{e.stopPropagation();ui.invCat=b.dataset.bpcat;ui.invPage=0;ui.invPin=null;renderInv();});
   el.querySelectorAll("[data-bppg]").forEach(b=>b.onclick=e=>{e.stopPropagation();ui.invPage=(ui.invPage||0)+(+b.dataset.bppg);ui.invPin=null;renderInv();});
@@ -10872,7 +10903,7 @@ function renderSheet(){
   const w=bestOwned(p,"weapon"),a=bestOwned(p,"armor");const wear=wearing(p);
   const streakLive=p.lastDoneDate===today()||p.lastDoneDate===addDays(today(),-1)?p.streak:0;
   const sb=Math.min(Math.max(streakLive,1)-1,5)*5;
-  $("sheet").innerHTML=`
+  const sheetEl=$("sheet");const sheetH=`
     <div class="who">
       <div class="avatar" id="avatarBox" role="button" tabindex="0" title="See your stats" aria-label="See your character up close"><span class="avedit" aria-hidden="true">⤢</span><div class="print" id="avatar" role="img" aria-label="${esc(avatarDesc(p))}${activePet(p)?`, with ${esc(activePet(p).name)} the ${esc(PETS[activePet(p).key].n)}${petSulking(p)?" sulking":""} at their feet`:""}">${avatarSVG(Object.assign({},wear,{look:p.look},rcLook(p),activePet(p)?{pet:activePet(p).key,petSulk:petSulking(p)}:{},myMood()))}</div><span class="camtag" aria-hidden="true"><i>●</i> Crawler cam</span><span class="lvl num" aria-hidden="true">${li.L}</span></div>
       <div style="min-width:0;flex:1">
@@ -10912,6 +10943,8 @@ function renderSheet(){
       ${(()=>{const act=["weapon","head","cape","armor"].map(s=>bestOwned(p,s)).filter(b=>b&&b.bonus);const rg=ITEMS.find(i=>i.id===wear.ring);if(rg)act.push(rg);
         return `<div class="bonus">${act.length?`Active bonuses: ${act.map(b=>`<span class="rar-${b.rar}">${esc(b.n)}</span> ${b.d.replace("Overdue","overdue")}`).join(" · ")}. Your best gear in each slot counts whatever you wear; a ring only counts while it's on.`:p.owned.length?"Your gear so far is cosmetic.":"Buy gear in the safe room shop or pull it from loot boxes."}</div>`;})()}
     </details>`;
+  if(sameHtml(sheetEl,sheetH))return; // nothing changed: keep the panel (and its handlers) as it is
+  sheetEl.innerHTML=sheetH;
   {const wb=$("wearBox");if(wb)wb.addEventListener("toggle",()=>{prefs.wearOpen=wb.open;savePrefs();});}
   const ti=$("toInv");if(ti)ti.onclick=()=>{setTab("loot");const ip=$("invPanel");if(ip&&ip.scrollIntoView)setTimeout(()=>ip.scrollIntoView({behavior:"smooth",block:"start"}),50);};
   const lb=$("lookBtn");if(lb)lb.onclick=openLook;
@@ -11151,6 +11184,7 @@ function renderShop(){
     h+=`<div class="item"><div class="what"><b class="rar-${it.rar}">${esc(it.n)}</b><span>${RARITY[it.rar].n} · ${it.d}</span></div>
       ${own?`<span class="muted" style="font-size:14px">Owned</span>`:`<button class="btn" data-buy="${it.id}" ${p.gold<priceOf(it.price)?"disabled":""}>${priceTag(it.price)}</button>`}</div>`;
   }
+  if(sameHtml($("shop"),h))return;
   $("shop").innerHTML=h;
   $("drink").onclick=drink;$("buyPot").onclick=buyPotion;
   $("shop").querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>buy(b.dataset.buy));
@@ -11281,13 +11315,14 @@ function renderBoard(){
     if(ones.length){const opn=prefs.oneOpen!==false;
       h+=`<details class="restbox qgroup" id="oneBox"${opn?" open":""}><summary class="sect"><span class="label">📜 One-off quests · ${ones.length}</span><span class="muted num" style="font-size:13px">${dueT(ones)?`${dueT(ones)} due today · `:""}${xpOf(ones)} XP</span></summary>`+ones.map(questCard).join("")+`</details>`;}
   }
-  board.innerHTML=h;
+  const boardSame=sameHtml(board,h);
+  if(!boardSame){board.innerHTML=h;
   const rm=$("restMore");if(rm)rm.addEventListener("toggle",e=>{e.stopPropagation();prefs.restOpen=rm.open;savePrefs();});
   const rb=$("repBox");if(rb)rb.addEventListener("toggle",e=>{if(e.target!==rb)return;prefs.repOpen=rb.open;savePrefs();});
   const ob=$("oneBox");if(ob)ob.addEventListener("toggle",()=>{prefs.oneOpen=ob.open;savePrefs();});
   const hb=$("habBox");if(hb)hb.addEventListener("toggle",e=>{if(e.target!==hb)return;prefs.habOpen=hb.open;savePrefs();});
   const ex=$("examples");if(ex)ex.onclick=loadExamples;
-  const iq=$("importQL");if(iq)iq.onclick=()=>{const f=$("restoreFile");f.value="";f.click();};
+  const iq=$("importQL");if(iq)iq.onclick=()=>{const f=$("restoreFile");f.value="";f.click();};}
   board.querySelectorAll(".quest").forEach(card=>{
     const id=card.dataset.id;const t=tasks.find(x=>x.id===id);
     const on=(sel,fn)=>{const b=card.querySelector(sel);if(b)b.onclick=fn;};
@@ -11926,12 +11961,13 @@ const CHANGELOG=[
     "Party mode: crew roster, the daily party buff, a weekly raid boss, and a feed with cheers and nudges."]}];
 const APP_VERSION=CHANGELOG[0].v;
 const verNum=v=>String(v||"0").split(".").reduce((a,x)=>a*1000+(+x||0),0);
-function renderChangelog(){
+function renderChangelog(full){
   const el=$("changelog"),vt=$("verTag");if(vt)vt.textContent="v"+APP_VERSION;if(!el)return;
   const seen=prefs.seenVer||null;
-  const fmtD=d=>new Date(d+"T12:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"});
-  el.innerHTML=CHANGELOG.map((c,i)=>`<details class="clog"${i===0?" open":""}><summary><span class="cl-v">v${c.v}</span> <b>${esc(c.t)}</b> <span class="cl-d">${fmtD(c.d)}</span>${seen&&verNum(c.v)>verNum(seen)?` <span class="cl-new">New</span>`:""}</summary>
-    <ul>${c.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`).join("");
+  // The full list (80-odd entries, ~700 nodes) is only built when Settings opens (v3.27.0); at startup just the badge.
+  const fmt=new Intl.DateTimeFormat(undefined,{month:"short",day:"numeric"}),fmtD=d=>fmt.format(new Date(d+"T12:00:00"));
+  if(full&&!el.dataset.built){el.dataset.built="1";el.innerHTML=CHANGELOG.map((c,i)=>`<details class="clog"${i===0?" open":""}><summary><span class="cl-v">v${c.v}</span> <b>${esc(c.t)}</b> <span class="cl-d">${fmtD(c.d)}</span>${seen&&verNum(c.v)>verNum(seen)?` <span class="cl-new">New</span>`:""}</summary>
+    <ul>${c.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`).join("");}
   const hasNew=!!seen&&verNum(APP_VERSION)>verNum(seen);
   const g=$("gearBtn");if(g)g.classList.toggle("hasnew",hasNew);
   // The whole list folds up so Settings isn't a long scroll; the choice is remembered, and it opens itself when there's news.
@@ -12316,7 +12352,7 @@ function changelogCheck(){
   if(verNum(APP_VERSION)>verNum(prefs.seenVer)&&!ui.verToasted){ui.verToasted=true;const c=CHANGELOG[0];
     setTimeout(()=>toast(`<b>Updated to v${c.v}: ${esc(c.t)}.</b> See what changed in Settings.`,"quest",()=>openGear(),"What's new"),1800);}
 }
-function openGear(){const g=$("gearWrap");if(!g)return;renderChangelog();for(const f of [renderShowCtl,renderInstallCtl,renderGuide,renderPushCtl])try{f();}catch(e){console.error("settings",f.name,e);}try{if(playerExists){if(!RP.list&&!RP.loading)rpLoad();else renderBackup();}}catch(e){}g.hidden=false;const c=$("gearClose");if(c)c.focus();
+function openGear(){const g=$("gearWrap");if(!g)return;renderChangelog(true);for(const f of [renderShowCtl,renderInstallCtl,renderGuide,renderPushCtl])try{f();}catch(e){console.error("settings",f.name,e);}try{if(playerExists){if(!RP.list&&!RP.loading)rpLoad();else renderBackup();}}catch(e){}g.hidden=false;const c=$("gearClose");if(c)c.focus();
   if(prefs.seenVer!==APP_VERSION){setTimeout(()=>{prefs.seenVer=APP_VERSION;savePrefs();const b=$("gearBtn");if(b)b.classList.remove("hasnew");},400);}}
 function closeGear(){const g=$("gearWrap");if(g)g.hidden=true;const b=$("gearBtn");if(b)b.focus();}
 
