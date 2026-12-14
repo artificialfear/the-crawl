@@ -68,6 +68,12 @@ def main():
     from playwright.sync_api import sync_playwright
     html = build()
     if FAILS: return finish()
+    # The push sender (tools/push/send.mjs) against a fake Firestore: summaries, read counts, retries, party pings.
+    try:
+        pr = subprocess.run(["node", os.path.join(ROOT, "tools/push/send.test.mjs")], capture_output=True, text=True, timeout=60)
+        check("push sender tests", pr.returncode == 0, (pr.stdout + pr.stderr).strip()[-300:])
+    except FileNotFoundError:
+        print("  skip push sender tests (no node)")
     # Two @keyframes with one name: the later silently replaces the earlier (the floating cape, the frozen boss fog).
     kf = re.findall(r"@keyframes\s+([A-Za-z0-9_-]+)", html)
     dup = sorted({k for k in kf if kf.count(k) > 1})
@@ -505,6 +511,14 @@ def main():
               setTimeout(()=>{const b=n;setTimeout(()=>{r([a>0,n===b].join());delete document.visibilityState;},120);},10);},120));})()""")
             check("background timers sleep while the app is hidden", lv == "true,true", lv)
             check("v3.27.0 checks: no page errors", not errs, "; ".join(errs[:2]))
+            pg.close()
+
+            # ---- reminder summary: the app keeps a small summary on its push record for the push job ----
+            pg, errs = page()
+            pg.evaluate(SETUP)
+            rsum = E(pg, """(()=>{const s=reminderSummary();return JSON.stringify({od:Object.keys(s.dues).length>0,v:s.v,hab:Array.isArray(s.hab),len:JSON.stringify(s).length})})()""")
+            rj = json.loads(rsum)
+            check("reminder summary: due dates, habits, small", rj["v"] == 1 and rj["od"] and rj["hab"] and rj["len"] < 3000, rsum)
             pg.close()
 
             # ---- quiet start: popups on open and while typing a quest wait in one pill; ✕ files achievements for later ----

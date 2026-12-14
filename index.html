@@ -14,8 +14,8 @@
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js?v=45b234043d"></script>
-<script>window.CRAWL_BUILD="45b234043d";</script>
+<script src="firebase-config.js?v=01dde50fe8"></script>
+<script>window.CRAWL_BUILD="01dde50fe8";</script>
 
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head><body>
@@ -8228,6 +8228,7 @@ function render(){
   try{guideTick();}catch(e){}
   tourTick();
   try{pushTouch();}catch(e){}
+  try{pushSummary();}catch(e){}
 }
 /* ---------- Feedback FX (batch 1) ----------
    After every render, compare with the last one: damage to the boss, the mobs on you or your rival floats up off
@@ -12225,6 +12226,26 @@ async function pushOn(){
   }catch(e){console.warn("push",e);toast("Couldn't turn notifications on here. "+(isIOS()&&!isInstalled()?"On iPhone, install The Crawl to your home screen first.":"Try again in a moment."),"bad");}
   finally{PUSH.busy=false;renderPushCtl();}
 }
+/* Self-heal, once per session (v3.27.0): the push job drops a device whose subscription stopped working (gone, or made
+   with an old key). If notifications are on here but the record has no subscription, or ours was made with another
+   key, quietly subscribe again. Needs the permission already granted; never prompts. */
+let pushHealed=false;
+async function pushHeal(){
+  if(pushHealed||!prefs.push||!pushOk()||Notification.permission!=="granted"||!fb||!fb.user)return;pushHealed=true;
+  try{
+    const key=await pushKey();if(!key)return;const r=pushRef();const snap=await r.get();
+    const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+    const own=sub&&sub.options&&sub.options.applicationServerKey?btoa(String.fromCharCode(...new Uint8Array(sub.options.applicationServerKey))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""):null;
+    const stale=sub&&own&&own!==key;
+    if(snap.exists&&snap.data().sub&&sub&&!stale)return;
+    if(stale){try{await sub.unsubscribe();}catch(e){}sub=null;}
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uBytes(key)});
+    const pp=prefs.push;
+    await r.set({sub:JSON.stringify(sub),tz:Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC",hour:pp.hour||19,evening:pp.evening!==false,party:pp.party!==false,habits:pp.habits!==false,
+      partyCode:player.party&&player.party.code||null,active:Date.now(),at:Date.now()},{merge:true});
+    pushSumKey=""; // write the reminder summary to the fresh record too
+  }catch(e){console.warn("pushHeal",e);}
+}
 async function pushOff(){
   try{const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();if(sub)await sub.unsubscribe();}catch(e){}
   try{const r=pushRef();if(r)await r.delete();}catch(e){}
@@ -12234,8 +12255,29 @@ function pushSet(o){prefs.push=Object.assign({},prefs.push,o);savePrefs();const 
 // Keeps the server's copy current: time zone, party, and when you last had the app open (so it doesn't ping you about
 // messages you've already seen). At most every 2 minutes, only while the app is on screen.
 let pushSeenAt=0;
+/* Reminder summary (v3.27.0). The push job used to read every crawler's whole save and quest list every 15 minutes,
+   which on Firebase's free plan could use up the day's reads. Now each device keeps a small summary on its own push
+   record (field rs) and the job reads only that: overdue/due-today counts by date, open habits with reminder times,
+   streak and rival. Written when it changes (a few seconds after the change settles) and when you leave the app. */
+let pushSumKey="",pushSumTimer=null;
+function reminderSummary(){
+  const dues={};for(const t of tasks)if(!t.done&&!t.habit&&t.due)dues[t.due]=(dues[t.due]||0)+1;
+  const hab=tasks.filter(t=>!t.done&&t.habit&&t.rec&&t.habit.at&&t.due).slice(0,20)
+    .map(t=>({id:t.id,t:String(t.title||"").slice(0,60),at:t.habit.at,due:t.due,ch:t.chain||0}));
+  return {v:1,dues,hab,streak:player.streak||0,last:player.lastDoneDate||null,rival:player.rival&&player.rival.n?String(player.rival.n).slice(0,40):null};
+}
+function pushSummary(now){
+  if(!prefs.push||!fb||!fb.user||!loadedP||!loadedT||!playerExists)return;
+  let sum;try{sum=reminderSummary();}catch(e){return;}
+  const k=JSON.stringify(sum);if(k===pushSumKey)return;
+  clearTimeout(pushSumTimer);
+  const write=()=>{pushSumTimer=null;const r=pushRef();if(!r)return;pushSumKey=k;r.set({rs:Object.assign(sum,{at:Date.now()})},{merge:true}).catch(()=>{pushSumKey="";});};
+  if(now)write();else pushSumTimer=setTimeout(write,4000);
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")try{pushSummary(true);}catch(e){}});
 function pushTouch(){
   if(!prefs.push||!fb||!fb.user||document.visibilityState!=="visible"||Date.now()-pushSeenAt<12e4)return;pushSeenAt=Date.now();
+  if(!pushHealed&&loadedP)pushHeal();
   const r=pushRef();if(r)r.set({active:Date.now(),tz:Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC",partyCode:player.party&&player.party.code||null},{merge:true}).catch(()=>{});
 }
 function renderPushCtl(){

@@ -9,6 +9,11 @@
 //   - Party: new chat messages and feed posts aimed at you (help requests, gifts) since you last had the app open.
 //   - Habit reminders: a habit quest with a reminder time (task.habit.at, "HH:MM") that's still open today, once a day
 //     each, once that time has passed (device field lastHabit: {d: "YYYY-MM-DD", ids: [...]}; off when habits === false).
+//
+// Reads (v3.27.0): the app keeps a small reminder summary on each push record (field rs: {dues:{date:count},
+// hab:[{id,t,at,due,ch}], streak, last, rival}), so normally this job reads only the push records plus party chat/feed
+// newer than each device's last ping. A record without rs (an app that hasn't updated yet) falls back to reading the
+// player's save and quests. A reminder only counts as sent once it was delivered; 403/404/410 drop the device.
 // The VAPID key pair (which signs the pushes) is derived from the service-account key, so there's no second secret;
 // its public half is published to config/push for the app to subscribe with.
 import crypto from "node:crypto";
@@ -43,14 +48,23 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 // What tonight's reminder says, or null when there's nothing worth a buzz.
 export function eveningMessage(player, tasks, today) {
   const open = (tasks || []).filter(t => t && !t.done && t.title && !t.habit); // habits never go overdue; they have their own reminder
-  const overdue = open.filter(t => t.due && t.due < today);
-  const dueToday = open.filter(t => t.due === today);
+  return eveningText({ rival: player && player.rival && player.rival.n, overdue: open.filter(t => t.due && t.due < today).length,
+    dueToday: open.filter(t => t.due === today).length, streak: player && player.streak || 0, last: player && player.lastDoneDate }, today);
+}
+// The same, from the app's reminder summary (rs) instead of the whole save.
+export function eveningFromSummary(rs, today) {
+  const dues = (rs && rs.dues) || {};
+  let overdue = 0; for (const [d, n] of Object.entries(dues)) if (d < today) overdue += +n || 0;
+  return eveningText({ rival: rs && rs.rival, overdue, dueToday: +dues[today] || 0, streak: rs && rs.streak || 0, last: rs && rs.last }, today);
+}
+// The app's habit summary as the task shape habitMessages expects.
+export const summaryHabits = rs => ((rs && rs.hab) || []).map(h => ({ id: h.id, title: h.t, habit: { at: h.at }, rec: 1, due: h.due, chain: h.ch || 0 }));
+function eveningText({ rival, overdue, dueToday, streak, last }, today) {
   const bits = [];
-  if (player && player.rival && player.rival.n) bits.push(`${player.rival.n} hits you overnight`);
-  if (overdue.length) bits.push(`${plural(overdue.length, "overdue quest")} will hit you in the morning`);
-  if (dueToday.length) bits.push(`${plural(dueToday.length, "quest")} due today`);
-  const streak = player && player.streak || 0;
-  if (streak >= 2 && player.lastDoneDate && player.lastDoneDate < today) bits.push(`your ${streak}-day streak ends at ${DAY_END_H} in the morning`);
+  if (rival) bits.push(`${rival} hits you overnight`);
+  if (overdue) bits.push(`${plural(overdue, "overdue quest")} will hit you in the morning`);
+  if (dueToday) bits.push(`${plural(dueToday, "quest")} due today`);
+  if (streak >= 2 && last && last < today) bits.push(`your ${streak}-day streak ends at ${DAY_END_H} in the morning`);
   if (!bits.length) return null;
   const first = bits[0][0].toUpperCase() + bits[0].slice(1);
   return { title: "The Crawl", body: [first].concat(bits.slice(1)).join(" · ") + ". One quest fights back.", open: "quests", tag: "crawl-evening" };
@@ -101,6 +115,7 @@ export async function run({ db, webpush, now = new Date(), log = console.log }) 
   const sent = [], gone = [];
   const devs = await db.collectionGroup("push").get();
   const playerCache = new Map(), partyCache = new Map();
+  // Only for devices without a reminder summary (an app that hasn't updated yet): the old, read-heavy path.
   const loadPlayer = async uid => {
     if (!playerCache.has(uid)) {
       const pRef = db.doc(`data/users/${uid}/player`);
@@ -109,50 +124,55 @@ export async function run({ db, webpush, now = new Date(), log = console.log }) 
     }
     return playerCache.get(uid);
   };
+  // The party doc and cards once per party per run; chat and feed per device, only what's newer than its last ping.
   const loadParty = async code => {
     if (!partyCache.has(code)) {
       const base = db.doc(`parties/${code}`);
-      const [doc, chat, feed, cards] = await Promise.all([base.get(), base.collection("chat").orderBy("at", "desc").limit(15).get(), base.collection("feed").orderBy("at", "desc").limit(15).get(), base.collection("cards").get()]);
-      partyCache.set(code, { name: doc.exists && doc.data().name, members: doc.exists && doc.data().members || [], chat: chat.docs.map(d => d.data()), feed: feed.docs.map(d => d.data()),
-        cards: Object.fromEntries(cards.docs.map(d => [d.id, d.data()])) });
+      const [doc, cards] = await Promise.all([base.get(), base.collection("cards").get()]);
+      partyCache.set(code, { base, name: doc.exists && doc.data().name, members: doc.exists && doc.data().members || [], cards: Object.fromEntries(cards.docs.map(d => [d.id, d.data()])) });
     }
     return partyCache.get(code);
   };
+  const newer = async (base, coll, since) => (await base.collection(coll).where("at", ">", since).orderBy("at", "desc").limit(15).get()).docs.map(d => d.data());
   for (const dev of devs.docs) {
     const d = dev.data(), uid = dev.ref.parent.parent.parent.id; // data/users/<uid>/player/push/<dev>
     let sub; try { sub = JSON.parse(d.sub); } catch (e) { continue; }
-    const upd = {}, out = [];
+    const upd = {}, out = []; // out: [message, what to record once it's delivered]
     try {
-      const { hour, minute } = localNow(d.tz, now), date = crawlDate(d.tz, now);
+      const { hour, minute } = localNow(d.tz, now), date = crawlDate(d.tz, now), rs = d.rs && d.rs.v ? d.rs : null;
       if (d.evening !== false && dayMin(hour * 60) >= dayMin((d.hour ?? 19) * 60) && d.lastEvening !== date) {
-        upd.lastEvening = date;
-        const { player, tasks } = await loadPlayer(uid);
-        const m = player && eveningMessage(player, tasks, date);
-        if (m) out.push(m);
+        let m;
+        if (rs) m = eveningFromSummary(rs, date);
+        else { const { player, tasks } = await loadPlayer(uid); m = player && eveningMessage(player, tasks, date); }
+        if (m) out.push([m, () => { upd.lastEvening = date; }]);
+        else upd.lastEvening = date; // nothing to warn about today
       }
       if (d.habits !== false) {
-        const { tasks } = await loadPlayer(uid);
-        const hs = habitMessages(tasks, date, hour, minute, d.lastHabit);
-        if (hs.length) {
-          const ids = d.lastHabit && d.lastHabit.d === date ? (d.lastHabit.ids || []).slice() : [];
-          for (const h of hs) { out.push(h.msg); ids.push(h.id); }
-          upd.lastHabit = { d: date, ids };
-        }
+        const tasks = rs ? summaryHabits(rs) : (await loadPlayer(uid)).tasks;
+        const ids = d.lastHabit && d.lastHabit.d === date ? (d.lastHabit.ids || []).slice() : [];
+        for (const h of habitMessages(tasks, date, hour, minute, d.lastHabit))
+          out.push([h.msg, () => { ids.push(h.id); upd.lastHabit = { d: date, ids }; }]);
       }
-      if (d.party !== false && d.partyCode) {
+      // Party pings, skipped while the app was open in the last 15 minutes (they'd see it there).
+      if (d.party !== false && d.partyCode && now.getTime() - (d.active || 0) > 15 * 6e4) {
         const pt = await loadParty(d.partyCode);
         if (pt.members.includes(uid)) {
           const since = Math.max(d.lastParty || 0, d.active || 0, now.getTime() - 6 * 3600e3); // nothing older than 6 hours
-          const m = partyMessage(pt.chat, pt.feed, uid, since, pt.name);
-          if (m) out.push(m);
-          upd.lastParty = now.getTime();
+          const [chat, feed] = await Promise.all([newer(pt.base, "chat", since), newer(pt.base, "feed", since)]);
+          const m = partyMessage(chat, feed, uid, since, pt.name);
+          if (m) out.push([m, () => { upd.lastParty = now.getTime(); }]);
           const h = huntedMessage(pt.cards, uid, d.hunts);
-          if (h) { out.push(h.msg); upd.hunts = (d.hunts || []).concat(h.ids).slice(-30); }
+          if (h) out.push([h.msg, () => { upd.hunts = (d.hunts || []).concat(h.ids).slice(-30); }]);
         }
       }
-      for (const m of out) {
-        try { await webpush.sendNotification(sub, JSON.stringify(m), { TTL: 6 * 3600 }); sent.push([uid, m.tag]); }
-        catch (e) { if (e.statusCode === 404 || e.statusCode === 410) { gone.push(dev.ref.path); await dev.ref.delete(); break; } log("push failed", e.statusCode || e.message); }
+      for (const [m, record] of out) {
+        try { await webpush.sendNotification(sub, JSON.stringify(m), { TTL: 6 * 3600 }); sent.push([uid, m.tag]); record(); }
+        catch (e) {
+          // 404/410: the subscription is gone; 403: it was made with another key (say, after a key change). Either way
+          // this device can't be reached any more; the app makes a fresh one when notifications are turned on again.
+          if ([403, 404, 410].includes(e.statusCode)) { gone.push(dev.ref.path); await dev.ref.delete(); break; }
+          log("push failed", e.statusCode || e.message); // not recorded, so it's tried again next run
+        }
       }
       if (Object.keys(upd).length && !gone.includes(dev.ref.path)) await dev.ref.set(upd, { merge: true });
     } catch (e) { log("device", dev.ref.path, e.message); }

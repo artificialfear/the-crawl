@@ -22,9 +22,11 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: tools/push/package-lock.json
       - name: Install
         working-directory: tools/push
-        run: npm install --no-audit --no-fund --omit=dev
+        run: npm ci --no-audit --no-fund --omit=dev
       - name: Send
         working-directory: tools/push
         env:
