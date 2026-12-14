@@ -538,23 +538,59 @@ def main():
             check("speed checks: no page errors", not errs, "; ".join(errs[:2]))
             pg.close()
 
+            # ---- v3.29.0 art overhaul: card draw, workbench patterns, character card, weekly reading ----
+            pg, errs = page()
+            pg.evaluate(SETUP)
+            E(pg, "document.querySelectorAll('#toasts .toast').forEach(n=>n.remove());giveBox('gold','test');setTab('safe');render()")
+            E(pg, "openBox(player.boxes.find(b=>b.tier==='gold').id)")
+            pg.wait_for_timeout(400)
+            st0 = E(pg, "(()=>{const s=document.querySelector('.drawstage');return !!s&&!s.classList.contains('s3')&&!!s.querySelector('.tbox')&&!!s.querySelector('.db-back svg')})()")
+            pg.wait_for_timeout(3000)
+            st1 = E(pg, "(()=>{const s=document.querySelector('.drawstage');return !!s&&s.classList.contains('s3')&&document.querySelector('.boxdraw .reveal').classList.contains('show')})()")
+            check("card draw: the box opens as a face-down card that turns over", st0 and st1, f"{st0},{st1}")
+            nt = E(pg, "[...document.querySelectorAll('#toasts .toast')].map(t=>t.textContent).filter(t=>!/^(Floor \\d|Sponsor offer)/.test(t)&&/Egg|Wedged|Starshard|Deed|Celestial|tome|Tome|box|Box/.test(t)).join(' / ')")
+            check("card draw: nothing from the box pops up over it (extras are drawn on the card)", not nt, nt[:200])
+            E(pg, "document.querySelectorAll('.victory').forEach(n=>n.remove())")
+            pa = E(pg, """(()=>{const ok=[];for(let i=0;i<400;i++){for(const t of ['bronze','silver','gold','legendary']){const r=rollBox(t);if(r.kind==='item'&&itemOf(r.id).craft)ok.push(r.id);}}
+              const ro=['common','uncommon','rare','epic','legendary','magical'].every(r=>ITEMS.some(i=>i.craft&&i.rar===r));
+              const shop=SHOP.some(i=>i.craft);return [ok.length,ro,shop].join(',')})()""")
+            check("patterns: workbench-only gear never drops or sells, and every rarity has some", pa == "0,true,false", pa)
+            mk = E(pg, """(()=>{player.quarters=Object.assign({},player.quarters||{},{up:{craft:1}});player.mats={scrap:50,ess:0,star:0};const g0=player.gold;player.gold=g0+500;
+              const had=player.owned.includes('k1');craftPattern('k1');const r=[!had&&player.owned.includes('k1'),(player.mats.scrap)<50,(player.cnt||{}).patterns===1];
+              document.querySelectorAll('.victory,.zoomwrap').forEach(n=>n.remove());openBench();r.push(!!document.querySelector('#benchWrap [data-bpat]'));closeBench();
+              craftPattern('k16');r.push(!player.owned.includes('k16'));return r.join(',')})()""")
+            check("patterns: making one gives exactly that item and costs materials; Uniques wait for level 8", mk == "true,true,true,true,true", mk)
+            E(pg, "document.querySelectorAll('.victory,#toasts .toast').forEach(n=>n.remove());player.race=null;player.cls=null;setTab('hero');render()")
+            cc = E(pg, "(()=>{const l=document.querySelector('#sheet .avatar .lvl'),n=document.querySelector('#sheet .avatar .tc-name');return [l&&l.textContent===roman(levelInfo(player.xp).L),n&&/^The /.test(n.textContent),roman(14)==='XIV'].join(',')})()")
+            check("character card: level as a numeral, named card", cc == "true,true,true", cc)
+            ic = E(pg, "(()=>{const bad=[];for(const it of ITEMS){try{const s=lootIconSVG(it.id);if(!s||s.length<150)bad.push(it.id);}catch(e){bad.push(it.id+':'+e.message)}}return bad.join(' ')})()")
+            check("art: every item draws an icon", not ic, ic[:200])
+            av = E(pg, "(()=>{const bad=[];for(const it of ITEMS.filter(i=>i.id.match(/^(k\\d+|w2[5-9]|a(1[89]|2[01])|h1[678]|c1[345]|g1[3-6]|b1[3-6]|r2[123]|bt10)$/))){try{const eq=Object.assign({},wearing(player));eq[it.slot]=it.id;if(avatarSVG(eq).length<500)bad.push(it.id)}catch(e){bad.push(it.id+':'+e.message)}}return bad.join(' ')})()")
+            check("art: every new piece of gear can be worn on the avatar", not av, av[:200])
+            rd = E(pg, "(async()=>{const c=await drawReading();return c.width+'x'+c.height})()")
+            check("weekly reading: draws a 1080x1350 picture", rd == "1080x1350", str(rd))
+            check("art overhaul: no page errors", not errs, "; ".join(errs[:2]))
+            pg.close()
+
             # ---- one beat (the default since v3.28.0): the card turns over, nothing else pops up ----
             pg, errs = page()
             pg.evaluate(SETUP)
             check("one beat: the default after a quest", E(pg, "showMode()==='quiet'&&prefs.showV===1"))
             E(pg, "ensureBoss();player.mobs=[];player.rival=null;player.hp=80;setTab('quests');render();document.querySelectorAll('#toasts .toast').forEach(n=>n.remove())")
             E(pg, "document.querySelector('.quest[data-id=\"t6\"]').scrollIntoView({block:'center'})")
-            pg.wait_for_timeout(300); y0 = E(pg, "scrollY"); pos0 = E(pg, "[...document.querySelectorAll('#board .quest')].findIndex(c=>c.dataset.id==='t6')")
+            pg.wait_for_timeout(300); y0 = E(pg, "Math.round(document.querySelector('.quest[data-id=\"t6\"]').getBoundingClientRect().top)"); pos0 = E(pg, "[...document.querySelectorAll('#board .quest')].findIndex(c=>c.dataset.id==='t6')")
             pg.click('.quest[data-id="t6"] [data-done]'); pg.wait_for_timeout(900)
             st = E(pg, """(()=>{const c=document.querySelector('#board .quest[data-id="t6"]');return JSON.stringify({rc:!!c&&c.classList.contains('receipt'),
               idx:[...document.querySelectorAll('#board .quest')].findIndex(x=>x.dataset.id==='t6'),undo:!!(c&&c.querySelector('[data-rcundo]')),
               strike:!!(c&&/Email the band boosters/.test(c.textContent)),xp:!!(c&&/XP/.test(c.textContent)),rep:!!document.getElementById('repWrap'),
-              bar:!!document.querySelector('.undobar'),toasts:[...document.querySelectorAll('#toasts .toast:not(.ach)')].map(t=>t.textContent.slice(0,50)),
+              bar:!!document.querySelector('.undobar'),toasts:[...document.querySelectorAll('#toasts .toast:not(.ach)')].map(t=>t.textContent.slice(0,50)).filter(t=>!/^(Floor \\d|Sponsor offer)/.test(t)), // the opening notes (floor intro, sponsor) can land late
               vic:!!document.querySelector('.victory'),done:tasks.find(t=>t.id==='t6').done})})()""")
             j = json.loads(st)
             check("one beat: the quest's own card turns over in place, with Undo and what it earned", j["rc"] and j["idx"] == pos0 and j["undo"] and j["strike"] and j["xp"] and j["done"], st)
             check("one beat: no report, undo bar or popups", not j["rep"] and not j["bar"] and not j["toasts"], st)
-            check("one beat: the page doesn't move", abs(E(pg, "scrollY") - y0) < 30, f"{E(pg, 'scrollY')} vs {y0}")
+            # where the card sits on screen, not scrollY: a mob card appearing above can grow the page, and scroll anchoring keeps the card put
+            y1 = E(pg, "Math.round(document.querySelector('.quest[data-id=\"t6\"]').getBoundingClientRect().top)")
+            check("one beat: the card stays where it was on screen", abs(y1 - y0) < 30, f"{y1} vs {y0}")
             pg.click('.quest[data-id="t6"] [data-rcundo]'); pg.wait_for_timeout(300)
             check("one beat: Undo on the card brings the quest back", E(pg, "!tasks.find(t=>t.id==='t6').done&&!document.querySelector('#board .quest.receipt')&&!!document.querySelector('.quest[data-id=\"t6\"] [data-done]')"))
             ra = E(pg, """(()=>{const a0=(player.achLater||[]).length;toast('x');document.querySelectorAll('#toasts .toast').forEach(n=>n.remove());
