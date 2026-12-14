@@ -2,15 +2,15 @@
 
 Read this first. Everything needed to keep building lives in this repo.
 
-## Latest session (2026-11-27, v3.26.0)
-- **State:** v3.26.1 live (shop gear no longer auto-equips), smoke 116/0. Timing-sensitive checks that can fail on a slow run: "ordinary quest: summary tucks itself away" and "ordinary quest: no stray popups"; rerun before chasing them. One older check, "ordinary quest: no stray popups", fails now and then when the finished quest's random viewers cross a sponsor milestone; rerun if it's the only failure. Nothing half-finished.
-- **Built:** race looks, class sashes, the Human option, habit default 5 min, rival crawlers with seeded races (v3.21.1), the day ends at 3 a.m. (v3.22.0), quiet start (v3.23.0), voice (v3.24.0), v3.25.0: real card damage number, raid auto-tune, home-screen shortcuts + share target, voice finish, quieter big moments (details under "Race and class looks" below).
-- **Decisions:** full race transformation (skin range + features; hair, face style, outfit and gear stay the player's); class = one sash + medallion (not a full outfit); Human = always-on 4th card, +1 to two chosen stats, Adaptable quirk, keeps the built look.
-- **Rules:** ask about the changelog before every change; nothing from Dungeon Crawler Carl; browser test + `python3 tests/smoke.py` (0 failed) before every push; after deploys tell Mat to tap Refresh or reopen the app; never ask for the FIREBASE_SA key; no reused player.* names, register side-tab renderers in PANE_FNS, unique animation names.
+## Latest session (2026-12-14, v3.27.0: audit fixes)
+- **State:** v3.27.0 live, smoke 128/0 (now includes `node tools/push/send.test.mjs`). The two timing-flaky checks were fixed with proper waits.
+- **What the audit changed** (details in "Audit fixes (v3.27.0)" at the bottom): party sync from any tab, cleaned crewmate cards, save fingerprints, safe sign-out, real Firestore error codes, sleeping timers, service worker rework, push job reads a reminder summary, panels skip unchanged rewrites, idle animation sleep, dead code removed, `persist()` helper, popup manners, bigger tap areas.
+- **Mat must paste `firestore.rules` into the Firebase console** (project `the-crawl-4a1d6`) for the save-fingerprint check and the party-card checks to be enforced. Everything works before that; it's just not enforced.
+- **Rules:** ask about the changelog before every change; nothing from Dungeon Crawler Carl; browser test + `python3 tests/smoke.py` (0 failed) before every push; after deploys tell Mat to tap Refresh or reopen the app; never ask for the FIREBASE_SA key; no reused player.* names, register side-tab renderers in PANE_FNS, unique animation names. Firebase is on the free (Spark) plan: watch reads.
 - **Open items:**
-  1. Raid auto-tune starts the week of Nov 2 (RAID_TUNE.from). Watch the first couple of weeks; the step (±20%) and target (5.5 days) are in RAID_TUNE.
-  2. Suggested next (Mat's call): measure which systems Mat and Kevin actually use, then trim; redraw only what changed (render() ~115 ms at 4x CPU throttle); seasons.
-  3. Habit reminders need the push job's next green run.
+  1. Not done from the audit (judged risky or low value): one render per animation frame (many call sites read the DOM right after render()); moving the script to an external file for the code cache; self-hosting fonts (the sandbox can't reach Google Fonts); merging the 37 duplicated CSS selectors; fold headers are still `<h2 role=button>`; #tabbar is a nav with role=tablist; splitting `completeQuest` (161 lines) before adding systems.
+  2. Raid auto-tune (RAID_TUNE) has been live since Nov 2; check the raid close-up's note now and then.
+  3. Suggested next (Mat's call): measure which systems Mat and Kevin use, then trim; seasons.
   4. Note: the selection booth lives on the Hero tab on phones.
 
 ## Layout
@@ -67,12 +67,12 @@ GitHub Pages serves https://artificialfear.github.io/the-crawl/ . Open clients s
 - `MOB_KINDS` now has 13 families. The 3 base ones (`BASE_MOBS`) spawn anywhere; the other 10 each have `th` (a floor theme id) and spawn 40% of the time (`THEME_MOB`) on that theme's floors (`themeMobKind()`).
 - Twist keys live on each family (see the comment above `BASE_MOBS`). `mobFight` reads them: `mobHitMul` (noPhys/stat/offMul/quick), miss, kill rewards (xpMul/viewMul/box/stolen), survivor hooks (flee/regen/split), `mobNip` (nipMul/noNip) and steal.
 - Art: `MOB_ART[k](eye,K)`, called from `mobCreature`. Scene colors: `K.col = [glow, dark, eye glint, alert border]`.
-- Ghosts: `mb.exp` = next 6 a.m.; `mobUpkeep()` drops expired ones (in mobFight and on load). Firebolt/Chain call `mobFight(0,null,{spell:true,raw:dmg})` when `hasGhost()`. Ward banishes the first ghost. Charm skips ghosts.
+- Ghosts: `mb.exp` = next 6 a.m.; `mobUpkeep()` drops expired ones (in mobFight and on load). Firebolt/Chain hit mobs through `spellTargets` (`hasGhost` was removed in v3.27.0). Ward banishes the first ghost. Charm skips ghosts.
 - Arrival and poke sounds: `sfx/mob-<kind>.mp3` if present; ghosts fall back to the synth `SFX.wail`, the rest to `hurt`.
 
 ## Hotbar layout
 - One row by default: spells (`.hb-sp`), a divider, then the belt row (`.hb-bt`). `hbFit()` measures the unclamped width after each render and resize; if it's wider than the screen minus 16px, it adds `.two` to the hotbar (spells stack on top) and `has-sp` to the body (extra bottom padding).
-- With spells prepared, the belt button (`.hb-belt.mp`) is also the mana gauge: a conic ring via `--mp`, with the number in `.hb-mp`. The old `.hb-mana` circle is gone (its CSS is unused).
+- With spells prepared, the belt button (`.hb-belt.mp`) is also the mana gauge: a conic ring via `--mp`, with the number in `.hb-mp`. The old `.hb-mana` circle and its CSS are gone.
 
 ## INT mana refill and CHA haggling (v3.7.0)
 - `manaRate(p)` = 1 + INT level, per hour. `manaTick()` accrues from `player.mpAt` (time away counts, nothing banks while full or with no spells). It runs on load and every 60 s. No save per tick: mp and mpAt only change together, so whichever gets saved next is consistent.
@@ -288,3 +288,16 @@ GitHub Pages serves https://artificialfear.github.io/the-crawl/ . Open clients s
 
 ## Shop doesn't auto-equip (v3.26.1)
 - `buy()` adds the item to `player.owned` but leaves `player.equipped` alone; the purchase toast has a Wear it action (`equip(slot,id)`) and warns that rings only work while worn. Smoke: "shop: bought gear goes to the bag, Wear it puts it on".
+
+## Audit fixes (v3.27.0)
+- **Party:** `partySync()` (listen, publish) runs at the top of every `render()`, not inside `renderParty` (hidden tabs skip that on phones, so cards went stale). `cleanCard()` coerces crewmates' card fields as they arrive (`CARD_NUM`, `CARD_STR`, `rvl`). Rules: cards ≤80 keys, `lvl`/`floor`/`rpos` numeric, `name` ≤60.
+- **Saves:** each player save carries `_tok` (random) and `bt` (the `_tok` it was built on); `remoteStore` keeps `localTok` (from adopt / newer snapshots / own saves). Rules: update needs `b == _rev` and, once the doc has `_tok`, `bt == _tok`. Revisions alone could collide across devices. `persist()` = `store.savePlayer(player).catch(writeFailed)`.
+- **Sign-out** waits up to 8 s for `waitForPendingWrites()` and asks before throwing unsynced changes away. `writeFailed` knows Firestore's real codes (`resource-exhausted`, `invalid-argument`, `permission-denied`).
+- **Timers:** `liveEvery(fn,ms,onHide)` = setInterval that stops while the app is hidden (boss tick, music check, countdowns, ideas, the animation observer).
+- **Service worker** (`crawl-shell-v2`; activate deletes other caches, keeps `crawl-media-v1`): the app page is cache-first under one key (`./`) with a background refresh; `?v=<build>` (the update pop-up's Refresh) goes network-first; other files network-first with a 4 s fallback; `version.json` is never cached. Registration is https-only (build.py), so tests register it by hand.
+- **Push job:** the app writes `rs` (reminder summary: `dues {date:count}`, `hab [{id,t,at,due,ch}]`, streak, last, rival) to its push record (`pushSummary`, 4 s after a change, and on hide). `send.mjs` uses it (`eveningFromSummary`, `summaryHabits`) and only falls back to the full save for records without `rs`. Chat/feed are read with `where("at",">",since)`; party pings skip devices active in the last 15 min; a reminder is recorded only once delivered; 403/404/410 delete the device; `pushHeal()` re-subscribes once per session when the record lost its subscription or key. Workflow uses `npm ci` with `tools/push/package-lock.json` and an npm cache. Tests: `tools/push/send.test.mjs` (fake Firestore with read counts).
+- **Speed:** `sameHtml(el,html)` skips rewriting unchanged panels (sheet, shop, inventory, pet, board; the board still rebinds its card handlers); `HTML_IDS` strips SVG ids, `url(#…)`, `href="#…"`, `--ph` phases and SMIL `begin` from the comparison. The hotbar compares the same way and uses `ui.vw` instead of reading `innerWidth` (that read forced a full layout every render). Changelog list is built only when Settings opens (`renderChangelog(true)`). `fitPlaceholder` caches by text+width (`PH_FIT`). Idle: the body hatch no longer drifts; `.finalday` pulses by opacity; `body.anim-idle` (45 s without input) and `.anim-off` (panel off-screen, IntersectionObserver) pause ambient animations.
+- **Popups:** `popupManners()`: with 2+ `[aria-modal=true]` open, Escape presses only the top one's close button; Tab is trapped in the top dialog; focus returns on close. It watches body children and the built-in dialogs' `hidden` only (no layout reads).
+- **Accessibility:** tap areas via `::before` on `.qdone`, `.menu-btn`, `.gearbtn`, `.fb-x`, `.bfold`, `.hb-fold`, `.bp-tab` (last block of the stylesheet); `.boss-tag` background `#c8174f` (5.7:1); `.achbar` has a label.
+- **Removed:** `themeBar`, `recPrevBefore`, `applyEscape`, `hasGhost`, `mobStrip`, `bagHtml`, `arrivalSounds`, `celestialBoxSVG`, `MOBS`, `MOB_PACKS`, and the `.hb-mana`, `.lootcard`, `.lad-name`, `.petcam`, `.pt-roster`/`.pt-card`/`.pt-av` CSS.
+- Measured at 4x CPU (412x860): unchanged re-render Quests 45→22 ms, Hero 51→14, Loot 66→18; quest tap long task ~580→~160 ms; idle main thread with animations asleep Quests 390→250 ms/s, Hero 620→180 ms/s; offline open from cache ~0.3 s.

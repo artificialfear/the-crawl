@@ -14,8 +14,8 @@
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js?v=cb23efdd79"></script>
-<script>window.CRAWL_BUILD="cb23efdd79";</script>
+<script src="firebase-config.js?v=702f9f56b6"></script>
+<script>window.CRAWL_BUILD="702f9f56b6";</script>
 
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head><body>
@@ -141,9 +141,7 @@ body.has-hb{padding-bottom:150px}
 .hb-belt.mp .hb-psn{top:0;bottom:auto}
 .hb-slot.sp{border-radius:50%;border-color:#5a7ad0;background:#141a36}
 .hb-slot.sp .hb-cost{color:#7fe8ff;font-size:11px;right:50%;transform:translateX(50%);bottom:-1px}
-.hb-mana{position:relative;flex:none;width:40px;height:40px;margin-right:4px;border-radius:50%;border:2px solid #5a7ad0;display:grid;place-items:center;
   background:conic-gradient(var(--mana) var(--mp),#1a1530 0);box-shadow:inset 0 0 0 4px rgba(13,8,24,.9)}
-.hb-mana b{font:800 13px/1 var(--body);color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
 body.has-hb.has-sp{padding-bottom:204px}
 body.has-hb.has-sp .toasts{bottom:calc(166px + env(safe-area-inset-bottom,0px))}
 .bar.mp>b{background:repeating-linear-gradient(-45deg,var(--mana) 0 3px,#1a8fc4 3px 5px);box-shadow:0 0 10px rgba(63,224,255,.4)}
@@ -200,7 +198,6 @@ body.has-hb .toasts{bottom:calc(112px + env(safe-area-inset-bottom,0px))}
   .hotbar{max-width:calc(100vw - 118px)} /* the strip right of it stays clear for the Complete and ⋯ buttons */
   body.has-hb{padding-bottom:calc(206px + env(safe-area-inset-bottom,0px))}
   body.has-hb .toasts{bottom:calc(172px + env(safe-area-inset-bottom,0px))}
-  .hb-mana{width:36px;height:36px}
   body.has-hb.has-sp{padding-bottom:calc(258px + env(safe-area-inset-bottom,0px))}
   body.has-hb.has-sp .toasts{bottom:calc(224px + env(safe-area-inset-bottom,0px))}
 }
@@ -306,10 +303,6 @@ body.has-hb .toasts{bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 .boss-facts{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--muted)}
 .boss-facts b{color:var(--fg)}
 .boss-facts .heal b{color:var(--blood)}
-.lootcard{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r);padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
-.lootcard .print{width:96px}
-.lootcard b{font-size:16px;color:var(--gold)}
-.lootcard span{font-size:12px;color:var(--muted)}
 .ladder{display:flex;flex-direction:column;margin-top:8px}
 .ladder div{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:5px 0;border-top:1px solid var(--line)}
 .ladder div:first-child{border-top:0}
@@ -595,8 +588,6 @@ details summary::-webkit-details-marker{display:none}
 .loot-ico{width:52px;flex:none;line-height:0;box-shadow:0 0 0 1px var(--line-2)}
 .loot-ico svg,.mini-ico svg{display:block;width:100%;height:auto}
 .mini-ico{display:inline-block;width:18px;vertical-align:-4px;margin-right:6px;line-height:0}
-.lad-name{display:flex;align-items:center;gap:0;min-width:0}
-.lad-name .muted{margin-left:6px}
 .bossart .beast{transform-box:fill-box;transform-origin:50% 100%;animation:loom 7s ease-in-out infinite;animation-delay:var(--ph)}
 .bossart .rays{transform-origin:100px 120px;animation:rays 16s ease-in-out infinite;animation-delay:var(--ph)}
 .bossart .hh{transform-box:fill-box;transform-origin:50% 100%;animation:hydra 3.2s ease-in-out infinite}
@@ -614,7 +605,7 @@ details summary::-webkit-details-marker{display:none}
 .backup .restore{background:var(--panel-2);border:1px solid var(--line-2);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:10px}
 .backup .restore b{color:var(--fg)}
 .backup textarea{width:100%;min-height:120px;background:var(--bg);color:var(--fg);border:1px solid var(--line-2);border-radius:var(--r);font:12px/1.4 ui-monospace,Menlo,monospace;padding:8px}
-.boss-tag{display:inline-block;font-family:var(--sc);font-size:11px;font-weight:700;text-transform:uppercase;line-height:1.4;letter-spacing:.1em;color:#fff;background:var(--blood);border:1px solid var(--blood);padding:1px 8px;border-radius:var(--r)}
+.boss-tag{display:inline-block;font-family:var(--sc);font-size:11px;font-weight:700;text-transform:uppercase;line-height:1.4;letter-spacing:.1em;color:#fff;background:#c8174f;border:1px solid var(--blood);padding:1px 8px;border-radius:var(--r)}
 .bs-title{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
 .bossfig{margin:0;display:flex;flex-direction:column;align-items:stretch;gap:0}
 .bossfig .boss-tag{display:block;text-align:center;border-radius:0 0 var(--r) var(--r);border-top:0;padding-block:3px}
@@ -833,8 +824,8 @@ details summary::-webkit-details-marker{display:none}
 .petcard .what{flex:1;min-width:0}
 .petpic{width:84px;flex:none;line-height:0;border-radius:6px;overflow:hidden;box-shadow:0 0 0 2px var(--leaf),0 0 16px rgba(125,255,138,.3)}
 .petpic.sm{width:44px;box-shadow:0 0 0 1px var(--line-2)}
-.petpic svg,.petcam svg{display:block;width:100%;height:auto}
-.petpic.sulk svg,.petcam.sulk svg{filter:grayscale(.7) brightness(.8)}
+.petpic svg{display:block;width:100%;height:auto}
+.petpic.sulk svg{filter:grayscale(.7) brightness(.8)}
 .petname{font-family:var(--display);font-size:18px;background:none;border:0;padding:0;color:var(--fg);text-align:left}
 .petname:hover{color:var(--leaf)}
 .chip.happy{color:var(--leaf);border-color:var(--leaf)}
@@ -842,17 +833,16 @@ details summary::-webkit-details-marker{display:none}
 .bar.bond>b{background:repeating-linear-gradient(-45deg,var(--leaf) 0 3px,#4fc45b 3px 5px)}
 .pfxbox{display:flex;flex-direction:column;gap:4px;font-size:14px;margin-top:10px}
 .pfxbox .label{margin-right:6px;color:var(--leaf)}
-.petcam{position:absolute;left:-10px;bottom:-10px;width:46px;line-height:0;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--leaf)}
-.petpic svg .critter,.petcam svg .critter{animation:bob 2.2s ease-in-out infinite}
-.petpic.sulk svg .critter,.petcam.sulk svg .critter{animation:none}
+.petpic svg .critter{animation:bob 2.2s ease-in-out infinite}
+.petpic.sulk svg .critter{animation:none}
 @keyframes bob{50%{transform:translateY(-3px)}}
 /* Pets that don't fly stay on the floor: a breath that keeps the feet planted (bottom-anchored), a jiggle for the
    slime, a little rock for the egg. Celebrating, cowering, hissing and sulking still take over at the feet of a crawler. */
-.petpic:not(.sulk) svg .critter.grounded,.petcam:not(.sulk) svg .critter.grounded,
+.petpic:not(.sulk) svg .critter.grounded,
 .print svg .petinframe:not(.pet-cheer):not(.pet-cower):not(.pet-hiss):not(.pet-sulk) .critter.grounded{animation:petbreathe 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
-.petpic:not(.sulk) svg .critter.jiggle,.petcam:not(.sulk) svg .critter.jiggle,
+.petpic:not(.sulk) svg .critter.jiggle,
 .print svg .petinframe:not(.pet-cheer):not(.pet-cower):not(.pet-hiss):not(.pet-sulk) .critter.jiggle{animation:petjiggle 1.8s ease-in-out infinite}
-.petpic:not(.sulk) svg .critter.rock,.petcam:not(.sulk) svg .critter.rock,.bico svg .critter.rock,.boxstage .bico svg .critter.rock{animation:petrock 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.petpic:not(.sulk) svg .critter.rock,.bico svg .critter.rock,.boxstage .bico svg .critter.rock{animation:petrock 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes petbreathe{0%,100%{transform:none}50%{transform:scale(1.018,.985)}}
 @keyframes petjiggle{0%,100%{transform:none}30%{transform:scale(1.05,.95)}60%{transform:scale(.97,1.03)}}
 @keyframes petrock{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
@@ -1244,7 +1234,7 @@ body.finalday-on .ticker{border-top-color:var(--blood);background:linear-gradien
   .avatar .print svg .breathe,.zoomdlg.z-me .zoom-art svg .breathe,.lk-prev svg .breathe{animation:avbreathe 4.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
   /* the cape breathes with the body: anchored at the hem, its top rises and falls with the shoulders, in step */
   .avatar .print svg .capebr,.zoomdlg.z-me .zoom-art svg .capebr,.lk-prev svg .capebr{animation:capebr 4.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
-  .avatar .print svg .eyes,.zoomdlg.z-me .zoom-art svg .eyes,.lk-prev svg .eyes,.pt-av svg .eyes{animation:blink 5.3s infinite;transform-box:fill-box;transform-origin:50% 50%}
+  .avatar .print svg .eyes,.zoomdlg.z-me .zoom-art svg .eyes,.lk-prev svg .eyes{animation:blink 5.3s infinite;transform-box:fill-box;transform-origin:50% 50%}
 }
 @media (prefers-reduced-motion:reduce){.fxnum{animation:fxfade 1.3s ease-out forwards}.fx-shake,#sheet.av-hit .avatar,#sheet.av-hop .avatar .print,#sheet.av-lvl .avatar,#crawlCam .cc-av,#crawlCam .print{animation:none}.crawlcam{transition:none}.entr-in{animation:none}}
 .fxdeath{position:absolute;z-index:949;pointer-events:none;width:0;height:0}
@@ -1420,13 +1410,8 @@ body{position:relative;z-index:0} /* lets the drifting hatch sit between the pag
 .pt-hpnum{font-size:13px;margin:4px 0 6px;color:var(--muted)}.pt-hpnum b{color:var(--leaf)}
 .pt-dmg{list-style:none;margin:0;padding:0;font-size:13px}.pt-dmg li{display:grid;grid-template-columns:72px 1fr auto;gap:6px;align-items:center;margin:3px 0}
 .pt-dmg span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pt-dmg i{display:block;height:8px;border-radius:4px;background:var(--mana)}.pt-dmg b{font-weight:600}
-.pt-roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:6px}
-.pt-card{border:1px solid var(--line-2);border-radius:10px;padding:8px;background:var(--panel-2);display:flex;flex-direction:column;gap:2px;font-size:13px}
-.pt-card.me{border-color:var(--gold)}
-.pt-av{width:calc(100% - 16px);aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#000;margin:5px 11px 16px 5px}.pt-av svg{width:100%;height:100%;display:block}
 .pt-who{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pt-meta{color:var(--muted)}
 .pt-today{margin:3px 0;color:var(--faint)}.pt-today.yes{color:var(--leaf)}
-.pt-card .btn{align-self:flex-start;margin-top:2px}
 .pt-feed{list-style:none;margin:6px 0 0;padding:0;font-size:14px}
 .pt-ev{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
 .pt-ev.k-raid b,.pt-ev.k-loot b{color:var(--gold)}
@@ -1890,6 +1875,13 @@ html[data-theme]:not([data-theme=""]) .panel>h2{text-shadow:0 0 14px var(--th-gl
 .print svg .bokeh{animation:bokeh 5s ease-in-out infinite alternate}
 @keyframes bokeh{from{opacity:.08}to{opacity:.38}}
 @media (prefers-reduced-motion:reduce){.print svg .bokeh{animation:none}}
+/* Bigger tap areas without changing the layout (v3.27.0): small buttons get an invisible margin (::before) that still
+   takes the tap, so a thumb doesn't have to land on a 22-30 px target. Phones want about 44 px. Kept last in the
+   stylesheet so it wins over the buttons' own "all:unset". */
+.qdone,.menu-btn,.gearbtn,.fb-x,.bfold,.hb-fold,.bp-tab{position:relative}
+.qdone::before,.menu-btn::before,.gearbtn::before,.fb-x::before,.bfold::before,.hb-fold::before,.bp-tab::before{content:"";position:absolute;inset:-7px -4px}
+.menu-btn::before{inset:-9px -2px}
+.keepdupe input{width:20px;height:20px}
 </style>
 
 <div class="themefx" id="themeFx" aria-hidden="true"></div>
@@ -2429,14 +2421,14 @@ function dupeShow(){
   const done=sell=>{dupeQ.shift();
     if(sell&&q.kept&&spareN(it.id)>0){addSpare(it.id,-1);player.gold+=q.g;pushEvent(`Sold the duplicate ${it.n} for ${q.g} gold`);SFX.play("coin");}
     else if(!sell&&!q.kept&&player.gold>=q.g){player.gold-=q.g;addSpare(it.id,1);pushEvent(`Kept the duplicate ${it.n}`);}
-    store.savePlayer(player).catch(writeFailed);render();
+    persist();render();
     toast(sell?`Sold the spare ${it.n} for ${q.g} gold.`:`Kept the spare ${it.n}. You have ${1+spareN(it.id)} now.`);
     el.classList.remove("on");setTimeout(()=>{if(dupeQ.length)dupeShow();else el.remove();},250);};
   $("daSell").onclick=()=>done(true);$("daKeep").onclick=()=>done(false);
   {const sv=$("daSalv");if(sv)sv.onclick=()=>{dupeQ.shift();if(!q.kept&&player.gold>=q.g){player.gold-=q.g;addSpare(it.id,1);}if(spareN(it.id)>0)salvage(it.id,true);
-    store.savePlayer(player).catch(writeFailed);render();toast(`Salvaged the spare ${esc(it.n)}: ${matTxt(SALVAGE[it.rar])}.`);el.classList.remove("on");setTimeout(()=>{if(dupeQ.length)dupeShow();else el.remove();},250);};}
+    persist();render();toast(`Salvaged the spare ${esc(it.n)}: ${matTxt(SALVAGE[it.rar])}.`);el.classList.remove("on");setTimeout(()=>{if(dupeQ.length)dupeShow();else el.remove();},250);};}
 }
-function sellSpare(id){const it=itemOf(id);if(!it||spareN(id)<1)return;const g=dupeValue(it);addSpare(id,-1);player.gold+=g;ui.invPin=null;store.savePlayer(player).catch(writeFailed);render();toast(`Sold a spare ${it.n} for ${g} gold.`);}
+function sellSpare(id){const it=itemOf(id);if(!it||spareN(id)<1)return;const g=dupeValue(it);addSpare(id,-1);player.gold+=g;ui.invPin=null;persist();render();toast(`Sold a spare ${it.n} for ${g} gold.`);}
 const BASE_HP = 100;
 /* Each stat level above 1 adds a small, capped effect. */
 /* ---------- Floor themes ----------
@@ -2554,10 +2546,6 @@ function renderTheme(){
     ${open?`<div class="fb-more"><div class="fb-f">${esc(th.flavor)}</div><div class="fb-rules"><span class="boon">▲ ${esc(th.boon)}</span><span class="bane">▼ ${esc(th.bane)}</span></div></div>`:""}`;
   $("fbToggle").onclick=()=>{prefs.bannerOpen=open?null:b.week;savePrefs();renderTheme();const t=$("fbToggle");if(t)t.focus();};
   $("fbHide").onclick=()=>{prefs.bannerHide=b.week;prefs.bannerOpen=null;savePrefs();renderTheme();toast(innerWidth<=860?"Floor theme hidden for this floor. Tap “▸ Floor theme” to bring it back.":"Floor theme hidden for this floor. Tap the floor name at the top to bring it back.");};
-}
-function themeBar(b){
-  const th=themeById(b.theme);if(!th||th.id==="lobby")return "";
-  return `<div class="themebar" title="${esc(th.flavor)}"><span class="themechip">${esc(th.n)}</span><span class="boon">▲ ${esc(th.boon)}</span><span class="bane">▼ ${esc(th.bane)}</span></div>`;
 }
 
 /* ---------- Races and classes (chosen once, on Floor 3) ----------
@@ -3068,7 +3056,6 @@ function recMatch(rec,s){
 }
 function recNextAfter(rec,s){for(let i=1;i<=400;i++){const d=addDays(s,i);if(recMatch(rec,d))return d;}return addDays(s,1);}
 const recFirstOnOrAfter=(rec,s)=>recMatch(rec,s)?s:recNextAfter(rec,s);
-function recPrevBefore(rec,s){for(let i=1;i<=400;i++){const d=addDays(s,-i);if(rec.type==="every"&&d<rec.anchor)return null;if(recMatch(rec,d))return d;}return null;}
 /* A repeating quest opens on its scheduled day and stays open (then overdue) until it's done. */
 function opensOn(t){return t.rec&&t.due?t.due:null;}
 function isResting(t){if(!t.rec||t.done)return false;const o=opensOn(t);return !!o&&o>today();}
@@ -3256,9 +3243,9 @@ function localStore(){
   try{mem=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){}
   if(mem){player=normPlayer(mem.player);playerExists=!!mem.player;tasks=Array.isArray(mem.tasks)?mem.tasks.map(t=>Object.assign(t,{stat:fixStat(t.stat)})):[];}
   loadedP=loadedT=true;
-  const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({player,tasks}));}catch(e){}return Promise.resolve();};
+  const writeLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify({player,tasks}));}catch(e){}return Promise.resolve();};
   setTimeout(afterLoad,0);
-  return {kind:"local",savePlayer:()=>{playerExists=true;return persist();},saveTask:()=>persist(),deleteTask:()=>persist()};
+  return {kind:"local",savePlayer:()=>{playerExists=true;return writeLocal();},saveTask:()=>writeLocal(),deleteTask:()=>writeLocal()};
 }
 function onDbError(e){
   const code=e&&e.code;
@@ -3288,6 +3275,8 @@ function liveEvery(fn,ms,onHide){
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){clearInterval(id);id=null;if(onHide)onHide();}else{on();try{fn();}catch(e){}}});
   on();
 }
+/* Save the player, showing the usual message if it fails (v3.27.0: replaces 121 copies of the same line). */
+function persist(){return store.savePlayer(player).catch(writeFailed);}
 function writeFailed(e,path){
   const code=e&&e.code;
   if(code==="permission-denied"&&path&&/\/player$/.test(path)&&onStaleSave){onStaleSave();return;}
@@ -3385,16 +3374,9 @@ function ensureBoss(){
 }
 /* Escape penalty: if the stairwell closes with bosses still standing, you pay for it. 5% of your gold per
    boss left (up to 30%), 10% of your viewers, and the next floor starts with Stragglers: −10% XP on its
-   first two days. Your very first floor is exempt. */
+   first two days. Your very first floor is exempt. (Since lairs, a closing stairwell costs nothing; the old penalty
+   function was removed in v3.27.0. escapeCost is still used to describe what's left standing.) */
 function escapeCost(b){const left=TIERS.length-b.tier;return {left,goldPct:Math.min(.30,.05*left),viewPct:.10};}
-function applyEscape(b,wk){
-  if(b.firstWeek)return;
-  const c=escapeCost(b),gold=Math.round((player.gold||0)*c.goldPct),view=Math.round((player.viewers||0)*c.viewPct);
-  player.gold=(player.gold||0)-gold;player.viewers=Math.max(0,(player.viewers||0)-view);
-  player.straggler={week:wk,until:addDays(wk,1)};bump("escapes");
-  pushEvent(`Caught on the stairs: ${c.left} boss${c.left===1?"":"es"} escaped. −${gold} gold, −${fmtViewers(view)} viewers, Stragglers for 2 days`,true);
-  ui.escapeNote={left:c.left,gold,view,floor:b.floor,name:b.name};
-}
 const straggling=p=>{p=p||player;const s=p.straggler;return !!(s&&p.boss&&s.week===p.boss.week&&today()<=s.until);};
 const bossHp=b=>Math.max(0,Math.min(b.maxHp,b.maxHp-(b.dealt-b.healed)));
 /* Every XP you earn hits the current boss (Strength adds damage). Returns the kills this hit caused. */
@@ -3598,12 +3580,12 @@ function rest(){
   const x=safeToday();if(!x||x.rested)return;
   const mx=maxHp(player),gain=Math.min(mx-player.hp,Math.round(mx*.3));if(gain<=0)return;
   x.rested=true;player.hp+=gain;bump("rests");pushEvent(`Rested in the safe room: +${gain} HP`);
-  store.savePlayer(player).catch(writeFailed);render();toast(`You napped in a booth. +${gain} HP. ${COOK} put a blanket on you and will deny it.`);
+  persist();render();toast(`You napped in a booth. +${gain} HP. ${COOK} put a blanket on you and will deny it.`);
 }
 function takeBounty(i){
   const x=safeToday();if(!x||x.bounty||!x.opts[i])return;
   x.bounty=Object.assign({have:0,done:false},x.opts[i]);
-  store.savePlayer(player).catch(writeFailed);render();
+  persist();render();
   toast(`Bounty taken: ${goalText(x.bounty)}. Pays ${x.bounty.gold} gold${x.bounty.box?" and a Bronze Box":""} if you finish it today.`);
 }
 /* Shelter day: once per floor, hide out for the day. Tomorrow morning's overdue damage (and the boss
@@ -3616,10 +3598,10 @@ function takeShelter(){
   ui.confirmShelter=false;
   player.shelter={week:player.boss.week,day:today()};bump("shelters");
   pushEvent("Sheltered in the safe room for the day");say("shelter",{});
-  store.savePlayer(player).catch(writeFailed);render();
+  persist();render();
   toast(`Sheltering today. Tomorrow morning's overdue damage can't reach you, and your quests earn no viewers until ${DAY_END_TXT}`);
 }
-function leaveSafe(){const x=safeToday();if(x){x.left=true;store.savePlayer(player).catch(writeFailed);}setTab("quests");render();}
+function leaveSafe(){const x=safeToday();if(x){x.left=true;persist();}setTab("quests");render();}
 
 /* ---------- Sponsors ----------
    Each viewer milestone brings one sponsor offer. Taking the deal pays a box up front and signs you to
@@ -3645,14 +3627,14 @@ function acceptOffer(id){
   player.sponsorsTaken=(player.sponsorsTaken||0)+1;
   pushEvent(`Signed with ${o.brand}: ${goalText(o.cond)} by ${fmtDue(addDays(today(),3))}`);
   say("signed",{brand:o.brand});
-  store.savePlayer(player).catch(writeFailed);render();
+  persist();render();
   toast(`${o.brand} sent a ${BOXES[o.tier].n}. Now hold up your end: ${goalText(o.cond)} by ${fmtDue(addDays(today(),3))}.`,"",()=>goBoxes(),"To the Safe Room");
   checkAch();
 }
 function declineOffer(id){
   const o=(player.offers||[]).find(x=>x.id===id);if(!o)return;
   player.offers=player.offers.filter(x=>x.id!==id);pushEvent(`Turned down ${o.brand}`);say("declined",{brand:o.brand});bump("declined");
-  store.savePlayer(player).catch(writeFailed);render();checkAch();
+  persist();render();checkAch();
 }
 
 /* Quest completion feeds today's bounty and every open contract. */
@@ -3811,7 +3793,7 @@ function declineShow(){
   if(godState()&&godState().id==="anansi"){addFavor(-10);setTimeout(()=>toast("Anansi wanted that story: −10 favor.","bad"),600);}
   const S=player.show||{};if(!S.invite)return;
   S.invite=null;player.viewers=Math.round((player.viewers||0)*.98);pushEvent("Turned down a talk show. The audience is calling it cowardice.");
-  S.dodge={until:addDays(today(),1)};store.savePlayer(player).catch(writeFailed);render();toast("You declined. The booker sighed audibly. −2% viewers.");
+  S.dodge={until:addDays(today(),1)};persist();render();toast("You declined. The booker sighed audibly. −2% viewers.");
 }
 /* Pledge: scaled to what you actually do */
 function pledgeOffer(cocky){
@@ -3989,8 +3971,6 @@ const MOB_TAUNTS={
   rat:["Squeak. That means 'your snacks are ours' in rat.","We've chewed through tougher to-do lists than yours.","The King says hi. The King says bye.","There are more of us. There are always more of us.","We were here first. We were here before the walls."],
   goblin:["Per section four of the dungeon code, you owe us lunch money.","This is a robbery. Also a survey. Rate us one to five.","We're union. Hit one of us, you hit the whole clipboard.","Your file says 'easy target'. We wrote the file.","Sir, this is a goblin shakedown. Please hold."],
   ooze:["Blorp.","Glrrk. Translation: hello, food.","We have absorbed eleven crawlers and one very confused mop.","You smell like unfinished chores. Delicious.","Don't step back. We're already on your shoe."]};
-const MOBS=[].concat(...Object.values(MOB_KINDS).map(k=>k.names));
-const MOB_PACKS=[].concat(...Object.values(MOB_KINDS).map(k=>k.packs));
 /* Theme mob families: each floor theme has its own family with a twist. On a floor with that theme, 40% of the mobs
    you meet are from it; the rest are rats, goblins and oozes as usual. Twist keys, read by mobFight and friends:
    noPhys (quests pass through; only spells), fade (leaves at 6 a.m., no loot), regen (heals that share of max HP per
@@ -4049,7 +4029,6 @@ function mobHitMul(mb,t,o){const K=mobFam(mobKind(mb));if(o.spell)return 1;if(K.
 /* Ghosts that outlast the night drift off at 6 a.m. Returns lines for a toast. */
 function mobUpkeep(){const ms=player&&player.mobs||[],out=[],now=Date.now();if(!ms.length)return out;
   player.mobs=ms.filter(mb=>{if(mb.exp&&now>=mb.exp){out.push(`Dawn breaks. The ${mb.n} fades away with the dark.`);bump("faded");return false;}return true;});return out;}
-const hasGhost=()=>(player.mobs||[]).some(mb=>mobFam(mobKind(mb)).noPhys);
 /* The theme families' creatures: same frame as the others (about 64 wide, feet at y=0, facing you). */
 const MOB_ART={
   ghost:(eye,K)=>`<ellipse cx="0" cy="-1" rx="20" ry="3.4" fill="#7fd8ff" opacity=".3" stroke="none"/>
@@ -4384,7 +4363,7 @@ function pokeHit(lead){const K=mobFam(mobKind(lead));
 function pokeMob(){
   const ms=player.mobs||[];if(!ms.length)return;const lead=ms[0],k=mobKind(lead);
   if(!clip(MOB_POKE_SND[k]||"mob-"+k,.85))SFX.play(k==="ghost"?"wail":"hurt");
-  bump("pokes");bump("poke_"+k);const res=pokeHit(lead);store.savePlayer(player).catch(writeFailed);
+  bump("pokes");bump("poke_"+k);const res=pokeHit(lead);persist();
   if(res.gone){render();toast(res.t,"bad");checkAch();return;}
   ui.pokeNote=res.t;
   if(Math.random()<.3)setTimeout(()=>say("poke",{}),1400); // the announcer has opinions
@@ -4420,12 +4399,6 @@ function renderMobAlert(){
       <div class="ma-n"><b>${esc(lead.a)} ${esc(lead.n)}</b> is on your heels${ms.length>1?` <span class="muted">(+${ms.length-1} more behind it)</span>`:""}</div>
       <div class="mobhp"><div class="bar"><b style="width:${mobHpPct(lead)}%"></b></div><span class="num">${mobHpTxt(lead)} HP</span></div>
       <div class="ma-tip">${esc(LK.line)} Tap to poke it.${LK.noPhys?"":` Your next quest hits ${ms.length>1?"them":"it"} first.`}${nip||steal?` Until ${ms.length>1?"they're":"it's"} gone: ${[nip?`${petFx(player).ability==="gargoyle"?0:nip} HP`:"",steal?`${steal} gold`:""].filter(Boolean).join(" and ")} per quest`:""}${bite?`, and ${bite} HP overnight`:""}.</div></div></div>`;
-}
-function mobStrip(){
-  const ms=player&&player.mobs||[];if(!ms.length)return "";
-  return `<div class="mobstrip" role="status">${ms.map(mb=>`<div class="mob"><svg viewBox="-12 -13 24 24" width="26" height="26" aria-hidden="true">${mobIcon(0,0,1,mb.pack,mobKind(mb))}</svg><div><b>${esc(mb.n)}</b><span>${mb.pack?"Mob pack":"Mob"} · chasing you</span></div>
-    <div class="mobhp"><div class="bar"><b style="width:${mobHpPct(mb)}%"></b></div><span class="num">${mobHpTxt(mb)}</span></div></div>`).join("")}
-    <div class="muted" style="font-size:12px">Your next quest hits ${ms.length>1?"them":"it"}. Mob damage doesn't come out of your boss fight.</div></div>`;
 }
 
 /* ---------- Rival crawlers ----------
@@ -4563,14 +4536,14 @@ function rivalSanctuary(m,out){const rv=player.rival;if(!rv)return;player.rival=
 function rivalBribe(){const rv=player.rival;if(!rv||rv.psy)return;const c=rvBribe();if(player.gold<c){toast(`You need ${c} gold to pay ${rv.n} off.`,"bad");return;}
   player.gold-=c;player.rival=null;bump("rivalBribes");SFX.play("coin");
   if(rv.item||(rv.boxes||[]).length)player.rvq=(player.rvq||[]).concat({n:rv.n,item:rv.item,item2:rv.item2||null,boxes:rv.boxes||[],psy:false,due:addDays(today(),2)});
-  pushEvent(`Paid ${rv.n} ${c} gold to go away`);store.savePlayer(player).catch(writeFailed);render();
+  pushEvent(`Paid ${rv.n} ${c} gold to go away`);persist();render();
   toast(`${rv.n} pockets your ${c} gold. “Pleasure doing business.”${rv.item?" They kept your item, though. They'll be back.":""}`);}
 function rivalRun(){const rv=player.rival;if(!rv||rv.ran===today())return;rv.ran=today();
   if(Math.random()<rvRunOdds()){player.rival=null;bump("rivalRuns");
     if(rv.psy||rv.item||(rv.boxes||[]).length)player.rvq=(player.rvq||[]).concat({n:rv.n,item:rv.item,item2:rv.item2||null,boxes:rv.boxes||[],psy:rv.psy,due:addDays(today(),rv.psy?1:2)});
     pushEvent(`Outran ${rv.n}`);toast(rv.psy?`You lose ${rv.n} in the corridors. For today.`:`You outran ${rv.n}! ${gearFx(player).spd?"Good boots.":"Barely."}`,"quest");}
   else{const h=Math.min(Math.max(0,player.hp-1),rvHit());player.hp-=h;SFX.play("hurt");toast(`${rv.n} cuts you off${h?` and hits you for ${h} HP`:""}. You can try running again tomorrow.`,"bad");}
-  store.savePlayer(player).catch(writeFailed);render();}
+  persist();render();}
 /* Crewmates' Help: their cards carry a running total of damage aimed at your rival. Apply what's new. */
 /* One skull beside a crawler's name for every rival they've killed (psychos; knockouts don't count). */
 const mySkulls=()=>playerExists&&player?C(player,"rivalKills"):0;
@@ -4605,7 +4578,7 @@ function rivalCrew(){
   if(player.helping){const h=player.helping,c=party.cards[h.to];
     if(c&&c.rvl&&c.rvl.id===h.rid){if(h.seen!==today()){h.seen=today();ch=true;}}
     else if((c&&c.rvl&&c.rvl.id!==h.rid)||(c&&c.rvDone&&c.rvDone.id===h.rid)||daysBetween(h.seen||today(),today())>=3){player.helping=null;ch=true;}}
-  if(ch)store.savePlayer(player).catch(writeFailed);
+  if(ch)persist();
 }
 /* Your quest, while helping a crewmate: half your hit lands on their rival. */
 function rivalAssist(fx){
@@ -4616,7 +4589,7 @@ function rivalAssist(fx){
 function rivalHelp(uid){const c=party&&party.cards[uid];if(!c||!c.rvl)return;
   if(player.helping&&player.helping.to===uid&&player.helping.rid===c.rvl.id)player.helping=null;
   else{player.helping={to:uid,rid:c.rvl.id,seen:today()};toast(`You're helping ${esc(c.name||"your crewmate")} fight ${esc(c.rvl.n)}. Each quest you finish chips at them.`);}
-  store.savePlayer(player).catch(writeFailed);partyPublish(true);render();}
+  persist();partyPublish(true);render();}
 /* The big encounter card above the quest board. */
 function renderRivalAlert(){
   const el=$("rivalAlert");if(!el)return;const rv=playerExists&&player.rival;
@@ -4701,28 +4674,28 @@ function qtBuy(){if(hasQt())return;
   if(deed)player.deeds--;else player.gold-=QT_PRICE;
   player.quarters={at:Date.now(),up:{},guests:[]};bump("quarters");SFX.play("coin");pushEvent("Bought Personal Quarters");
   partyPost("loot","bought Personal Quarters. Housewarming party when?");
-  store.savePlayer(player).catch(writeFailed);partyPublish(true);render();renderQt();
+  persist();partyPublish(true);render();renderQt();
   toast(`<span class="big">Keys!</span> ${QT_REALTOR} hands over a key shaped like a question mark. “Pleasure. Truly. Please leave a review.”`,"lvl");}
 function qtUpgrade(k){const u=QT_UP.find(x=>x.k===k);if(!u||!hasQt()||qtHas(k))return;
   if(player.gold<u.price){toast(`You need ${u.price.toLocaleString()} gold for the ${u.n}.`,"bad");return;}
   player.gold-=u.price;player.quarters.up=Object.assign({},player.quarters.up,{[k]:Date.now()});bump("qtUpgrades");SFX.play("coin");
   if(k==="train")player.quarters.train={stat:"STR",wk:null};
-  pushEvent(`Installed a ${u.n} in their quarters`);store.savePlayer(player).catch(writeFailed);partyPublish(true);render();renderQt();
+  pushEvent(`Installed a ${u.n} in their quarters`);persist();partyPublish(true);render();renderQt();
   toast(`${u.n} installed. ${QT_REALTOR} is already invoicing you for the delivery.`,"quest");}
 function qtCook(hostUid){if(ateToday())return;
   if(hostUid){const c=party&&party.cards[hostUid];if(!c||!c.qt||!(c.qt.up||[]).includes("kitchen")||!(c.qt.g||[]).includes(myUid()))return;}
   else if(!qtHas("kitchen"))return;
   if(!clip("cooking",.75))SFX.play("coin");
   player.meal=today();bump("meals");const host=hostUid?memberName(hostUid):null;
-  pushEvent(host?`Cooked dinner in ${host}'s kitchen`:"Cooked a meal at home");store.savePlayer(player).catch(writeFailed);render();renderQt();
+  pushEvent(host?`Cooked dinner in ${host}'s kitchen`:"Cooked a meal at home");persist();render();renderQt();
   toast(`${spick(Math.random,["Dungeon stew","Suspiciously good mushroom risotto","Mimic-shaped pancakes","Grilled cave fish","Mystery casserole"])}${host?` at ${esc(host)}'s place`:""}. +5% XP until ${DAY_END_TXT}`,"quest");}
 function qtTrain(stat){const q=player.quarters;if(!q||!qtLvl("train")||!STATS[stat])return;const wk=weekOf(today());
   if(q.train&&q.train.wk===wk&&q.train.stat!==stat){toast("You already switched this week. Your muscles need a minute.","bad");return;}
-  q.train={stat,wk:q.train&&q.train.stat===stat?q.train.wk:wk};store.savePlayer(player).catch(writeFailed);renderQt();
+  q.train={stat,wk:q.train&&q.train.stat===stat?q.train.wk:wk};persist();renderQt();
   toast(`Training ${STATS[stat].n}: +${qtHas("train")?10:5}% XP on ${STATS[stat].n} quests.`);}
 function qtConjoin(){const q=player.quarters;if(!q)return;q.cj=!q.cj;bump(q.cj?"conjoins":"unjoins");
   if(q.cj)partyPost("loot","opened their quarters to the Communal Hall");
-  store.savePlayer(player).catch(writeFailed);partyPublish(true);render();renderQt();
+  persist();partyPublish(true);render();renderQt();
   toast(q.cj?"Your quarters are conjoined. Any crewmate who conjoins too shares the Communal Hall with you.":"Your quarters are back to private. Your upgrades are yours alone again.");}
 const QT_FUSE=["common","uncommon","rare","epic"],QT_NEXT={common:"uncommon",uncommon:"rare",rare:"epic",epic:"legendary"};
 /* Fusion fodder of one rarity: every spare copy, plus gear you own but aren't wearing. Never worn gear, never the
@@ -4740,10 +4713,10 @@ function qtFuse(rar){const need=qtFuseN();if(!need||!QT_NEXT[rar])return;const s
   for(const x of sp.slice(0,need)){if(x.spare)addSpare(x.id,-1);else{takeItem(x.id);if(player.mw&&player.mw[x.id]){player.mw=Object.assign({},player.mw);delete player.mw[x.id];}}}
   const pool=ITEMS.filter(i=>i.rar===QT_NEXT[rar]&&!i.base),fresh=pool.filter(i=>!player.owned.includes(i.id)),pk=(fresh.length?fresh:pool);
   const it=pk[Math.floor(Math.random()*pk.length)],r=receiveItem(it.id);bump("fusions");craftSound();
-  pushEvent(`Fused ${need} ${crN(rar)} items into ${it.n}`);store.savePlayer(player).catch(writeFailed);render();renderQt();
+  pushEvent(`Fused ${need} ${crN(rar)} items into ${it.n}`);persist();render();renderQt();
   craftReveal(it,r,"Fused",`${need===3?"Three":"Five"} ${crN(rar)} items became…`);}
 function qtGuest(uid){const q=player.quarters;if(!q)return;const g=new Set(q.guests||[]);if(g.has(uid))g.delete(uid);else g.add(uid);q.guests=[...g];
-  store.savePlayer(player).catch(writeFailed);partyPublish(true);renderQt();}
+  persist();partyPublish(true);renderQt();}
 /* What goes on the party card: just enough for a guest's visit. */
 function qtCard(){const q=player.quarters;if(!q)return null;
   return {up:Object.keys(q.up||{}),g:(q.guests||[]).slice(0,6),cj:!!q.cj,tr:{k:C(player,"rivalKills"),ko:C(player,"rivalKOs"),b:C(player,"bossKills"),r:player.bestRank||null}};}
@@ -5085,7 +5058,7 @@ function salvage(id,quiet){if(!canSalvage(id))return false;const it=itemOf(id);
   const wasSpare=spareN(id)>0;if(!takeItem(id))return false;if(!wasSpare&&player.mw&&player.mw[id]){player.mw=Object.assign({},player.mw);delete player.mw[id];}
   const y=SALVAGE[it.rar];for(const [k,v] of Object.entries(y))addMat(k,v);craftXp(SALV_XP[it.rar]);bump("salvaged");craftSound();
   pushEvent(`Salvaged ${it.n} for ${matTxt(y)}`);
-  if(!quiet){store.savePlayer(player).catch(writeFailed);render();renderBench();toast(`Salvaged ${esc(it.n)}: ${matTxt(y)}.`);}
+  if(!quiet){persist();render();renderBench();toast(`Salvaged ${esc(it.n)}: ${matTxt(y)}.`);}
   return true;}
 function craftItem(slot,rar){const R=RECIPES[rar];if(!R||!craftAccess())return;if(craftLevel()<R.lv){toast(`Reach crafting level ${R.lv} to craft ${crN(rar)} gear.`,"bad");return;}
   const c=scaleCost(R.c),g=goldCost(R.g);if(!canPay(c,g)){toast("You don't have the materials and gold for that yet.","bad");return;}
@@ -5093,13 +5066,13 @@ function craftItem(slot,rar){const R=RECIPES[rar];if(!R||!craftAccess())return;i
   pay(c,g);const fresh=pool.filter(i=>!player.owned.includes(i.id)),pk=fresh.length?fresh:pool,it=pk[Math.floor(Math.random()*pk.length)];
   const r=receiveItem(it.id);craftXp(R.xp);bump("crafted");craftSound();pushEvent(`Crafted ${RARITY[rar].n} ${it.n}`);
   if(r==="new"&&["epic","legendary"].includes(rar))partyPost("loot",`crafted a ${RARITY[rar].n} ${it.n}`);
-  store.savePlayer(player).catch(writeFailed);render();renderBench();
+  persist();render();renderBench();
   craftReveal(it,r,"Crafted",`Fresh off the workbench: ${crN(rar)} ${SLOT_NAME[slot].toLowerCase()}`);}
 function masterwork(id){const it=itemOf(id);if(!it||!craftAccess()||!MW_SLOTS.includes(it.slot)||!player.owned.includes(id))return;
   const s=mwOf(player,id)+1;if(s>MW_MAX)return;const {c:c0,g:g0}=mwCost(it,s),c=scaleCost(c0),g=goldCost(g0);
   if(!canPay(c,g)){toast("You don't have the materials and gold for that yet.","bad");return;}
   pay(c,g);player.mw=Object.assign({},player.mw||{},{[id]:s});craftXp(15*s*(RAR_IX[it.rar]+1));bump("masterworks");craftSound();
-  pushEvent(`Masterworked ${it.n} to ${"★".repeat(s)}`);store.savePlayer(player).catch(writeFailed);render();renderBench();
+  pushEvent(`Masterworked ${it.n} to ${"★".repeat(s)}`);persist();render();renderBench();
   toast(`<span class="big">${"★".repeat(s)}</span> ${esc(it.n)} is now masterwork ${s} of ${MW_MAX}: +${s*20}% to its bonus.`,"lvl");}
 /* Material drops, called from mobs, chests, rivals, bosses and boxes. Returns a short note. */
 function matDrop(k,n){if(!n)return "";addMat(k,n);bump("matsFound",n);return `${MATS[k].ic} ${n} ${MATS[k].n}`;}
@@ -5363,7 +5336,7 @@ function spareWalk(){
   while(player.spSteps>0&&spareDest(m)!=null&&n<20){mapWalkOne(m,out);player.spSteps--;n++;if((player.mobs||[]).length>mobs0)break;} // a mob jumping you stops the walk
   if(!n)return;
   const li=ui.lairFound;ui.lairFound=null;
-  store.savePlayer(player).catch(writeFailed);render();
+  persist();render();
   toast(`You spend ${n} spare step${n===1?"":"s"}${player.spSteps?` (${player.spSteps} left)`:""}.${out.length?" "+out.join(" "):""}`);
   if(li!=null&&lairDoor(m,li)===m.pos)setTimeout(()=>lairPrompt(li),500);
 }
@@ -5393,14 +5366,14 @@ function revisit(m,out){const rm=m.rooms[m.pos],td=today(),H=maxHp(player);
 /* Tap a room on the map: walk back to a visited room, or (frontier or beyond) head forward again. */
 function mapGo(i){const m=player.map;if(!m)return;const far=farOf(m);
   m.tgt=i<=far?i:null;if(m.tgt===null&&m.pos===far){}
-  store.savePlayer(player).catch(writeFailed);render();}
+  persist();render();}
 function buyMerchant(){
   const m=player.map;if(!m)return;const rm=m.rooms.find((r,i)=>r.t==="merchant"&&i<=farOf(m));if(!rm||rm.sold)return;
   const it=ITEMS.find(i=>i.id===rm.item);const price=priceOf(MERCH_PRICE[it.rar]||200);
   if(player.gold<price||player.owned.includes(it.id))return;
   player.gold-=price;player.owned=player.owned.concat(it.id);rm.sold=true;bump("merchant");SFX.play("coin");
   pushEvent(`Bought ${it.n} from a wandering merchant`);mapLog(m,`You bought ${it.n} from the merchant.`);
-  store.savePlayer(player).catch(writeFailed);render();toast(`Bought ${it.n}. The merchant vanishes into a wall, as merchants do.`,"",()=>{equip(it.slot,it.id);},"Equip");checkAch();
+  persist();render();toast(`Bought ${it.n}. The merchant vanishes into a wall, as merchants do.`,"",()=>{equip(it.slot,it.id);},"Equip");checkAch();
 }
 /* Worn parchment for the dungeon maps: torn edges with a scorched rim, an aged border, paper grain, fold creases,
    a coffee ring and a few stains. Seeded, so a given map keeps the same wear every time it's drawn. */
@@ -5619,7 +5592,7 @@ function setHTML(el,h){if(el.__h===h&&el.firstChild)return false;el.innerHTML=h;
 function renderMap(){
   const el=$("mapBox");if(!el||!playerExists||!player.boss)return;
   const had=player.map&&player.map.week===player.boss.week&&player.map.floor===player.boss.floor;
-  const m=ensureMap();if(!had)store.savePlayer(player).catch(writeFailed);
+  const m=ensureMap();if(!had)persist();
   const cur=m.rooms[m.pos],nx=m.rooms[m.pos+1],found=(m.secrets||[]).filter(s=>s.found).length;
   const merch=m.rooms.find((r,i)=>r.t==="merchant"&&i<=farOf(m)&&!r.sold);let mh="";
   const far=farOf(m),away=m.tgt!=null?Math.max(0,((mapPath(m,m.pos,m.tgt)||[]).length||Math.abs(m.tgt-m.pos)+1)-1):0,doorHere=(m.secrets||[]).some(s=>!s.found&&s.located&&s.link===(m.tgt!=null?m.tgt:m.pos));
@@ -5750,7 +5723,7 @@ function systemsTick(){
     setTimeout(()=>toast(`<span class="big">Floor 3</span> The selection booth is open. Choose your race and class. It's permanent.`,"lvl",()=>setTab("hero"),"Go"),600);
   }
   const rk=checkRank();if(rk.ch)ch=true;evs.push(...rk.evs);
-  if(ch)store.savePlayer(player).catch(writeFailed);
+  if(ch)persist();
   if(evs.length)setTimeout(()=>checkAch(evs),900);
 }
 function renderSafe(){
@@ -5839,7 +5812,7 @@ function beltRow(p){p=p||player;if(!Array.isArray(p.belt))p.belt=BELT_KEYS.slice
 /* Put k in slot i. Picking something already on the belt swaps the two slots. */
 function beltSet(i,k){const b=Array.isArray(player.belt)?player.belt.slice():BELT_KEYS.slice();while(b.length<BELT_MAX)b.push(null);
   const j=k?b.indexOf(k):-1;if(j>=0&&j!==i)b[j]=b[i]||null;b[i]=k||null;
-  player.belt=b;store.savePlayer(player).catch(writeFailed);}
+  player.belt=b;persist();}
 function beltAdd(k){const row=beltRow();if(row.includes(k)){toast(`${consName(k)} is already on your belt (slot ${row.indexOf(k)+1}).`);return;}
   const i=row.indexOf(null);if(i<0){toast("Your belt is full. Tap the belt on your hotbar to swap something out.","bad");return;}
   beltSet(i,k);SFX.play("pop");render();toast(`${consName(k)} is on your belt, slot ${i+1}.`);}
@@ -6050,22 +6023,22 @@ function readTome(id){
   player.tomes=player.tomes.filter((_,j)=>j!==i);
   if(!learnSpell(id,"from a tome")){player.mp=Math.min(MP_MAX,(player.mp||0)+MP_DUPE);toast(`You already know ${SPELLS[id].n}. The tome crumbles into +${MP_DUPE} mana.`);}
   else SFX.play("reveal",SPELLS[id].rar);
-  store.savePlayer(player).catch(writeFailed);render();checkAch();}
+  persist();render();checkAch();}
 function buyTome(id){
   const S=SPELLS[id],price=S&&TOME_PRICE[S.rar];if(!price||knows(id)||player.gold<priceOf(price))return;
   player.gold-=priceOf(price);bump("tomeBought");learnSpell(id,"Safe room shop");SFX.play("coin");
-  store.savePlayer(player).catch(writeFailed);render();checkAch();}
+  persist();render();checkAch();}
 function prepToggle(id){
   if(!knows(id))return;const pr=prepRow();
   if(pr.includes(id))player.prep=pr.filter(x=>x!==id);
   else if(pr.length<spellSlots())player.prep=pr.concat(id);
   else{toast(`Your spell row is full (${spellSlots()} slots). Unprepare a spell first.`,"bad");return;}
-  SFX.play("pop");store.savePlayer(player).catch(writeFailed);render();}
+  SFX.play("pop");persist();render();}
 /* Your class spell, taught the moment you have a class (and once for crawlers who already picked one). */
 function spellTick(){
   if(!player||!player.cls||player.spellStart)return;const id=CLASS_SPELL[player.cls];player.spellStart=true;
   if(id&&!knows(id)){learnSpell(id,"your class",true);const C=classOf();setTimeout(()=>toast(`<span class="big">Spells unlocked</span> As a ${esc(C?C.n:"crawler")}, you know <b>${SPELLS[id].n}</b>. Finished quests now charge mana; tap the spell on your hotbar to cast it.`,"lvl"),900);}
-  store.savePlayer(player).catch(writeFailed);}
+  persist();}
 /* Damage spells hit the boss you're fighting, or store as Charge while you're hunting. Each boss only takes
    a quarter of its HP from spells (a hunt's Charge: about three quests' worth a day). */
 function spellBossHit(mult,dry){
@@ -6091,7 +6064,7 @@ function payMana(id){const S=SPELLS[id];if((player.mp||0)<S.cost){toast(`${S.n} 
 function castDone(id,msg,loot){
   const S=SPELLS[id];bump("casts");bump("cast_"+id);pushEvent(`Cast ${S.n}`);
   castFx(S.school);
-  store.savePlayer(player).catch(writeFailed);if(S.party)partyPublish(true);render();
+  persist();if(S.party)partyPublish(true);render();
   spellAnim(id,()=>{toastH(`<b>${esc(S.n)}</b> ${msg}`);if(loot)setTimeout(()=>lootToast(loot),300);});
   checkAch();}
 /* Every cast asks first, so a stray tap never spends mana: attack spells always open the target picker (even with
@@ -6227,7 +6200,7 @@ function spellCrew(){
   for(const [uid,c] of Object.entries(party.cards)){if(uid===me||!c||!c.mm||!c.mm.id||seen.includes(c.mm.id)||Date.now()-c.mm.at>3*864e5)continue;
     player.mmSeen=seen.concat(c.mm.id).slice(-20);ch=true;const h=Math.min(20,maxHp(player)-player.hp);if(h>0)player.hp+=h;
     pushEvent(`${c.name||"A crewmate"}'s Mass Mend healed you ${h} HP`);toast(`<b>${esc(c.name||"A crewmate")}</b> cast Mass Mend.${h?` +${h} HP.`:" You were already at full HP."}`);}
-  if(ch){store.savePlayer(player).catch(writeFailed);render();}}
+  if(ch){persist();render();}}
 const chantOn=()=>partyMembers().some(u=>{const c=cardOf(u);return c&&c.ch===today();});
 /* Spell animations: a ~1.5s full-screen moment per spell (tap to skip), drawn in a 300x300 stage.
    Every animated piece uses class "sa" plus an inline animation, so timing lives next to the shape it moves. */
@@ -6469,17 +6442,17 @@ function drinkMana(o){const hud=o===true;
   if(bagN("mana")<1)return;if(!(player.spells||[]).length){toast("You don't know any spells yet, so there's nothing for mana to fuel.");return;}
   if((player.mp||0)>=MP_MAX){toast("Your mana is already full.");return;}
   if(!quaff(hud))return;addBag("mana",-1);const g=Math.min(MANA_POT,MP_MAX-(player.mp||0));player.mp=(player.mp||0)+g;bump("manaPots");
-  if(!clip("potion-drink",.9))SFX.play("pop");store.savePlayer(player).catch(writeFailed);render();toast(`Glug. +${g} mana.`);}
+  if(!clip("potion-drink",.9))SFX.play("pop");persist();render();toast(`Glug. +${g} mana.`);}
 function drinkAntidote(){if(bagN("antidote")<1)return;if(!player.poison){toast("You're not poisoned.");return;}
   poisonTick();addBag("antidote",-1);player.poison=null;bump("antidotes");pushEvent("Drank a Poison Antidote");if(!clip("potion-drink",.9))SFX.play("pop");
-  store.savePlayer(player).catch(writeFailed);render();toast("The antidote burns all the way down. Then the poison's gone.");}
+  persist();render();toast("The antidote burns all the way down. Then the poison's gone.");}
 setInterval(()=>{try{if(!playerExists||!player||!(sickLeft()>0||player.poison||player.sickUntil))return;
-  const d=poisonTick();if(d){store.savePlayer(player).catch(writeFailed);render();}else{if(player.sickUntil&&sickLeft()<=0)player.sickUntil=0;ui.hbHtml=null;renderHotbar();try{renderSheet();}catch(e){}}}catch(e){}},30000);
+  const d=poisonTick();if(d){persist();render();}else{if(player.sickUntil&&sickLeft()<=0)player.sickUntil=0;ui.hbHtml=null;renderHotbar();try{renderSheet();}catch(e){}}}catch(e){}},30000);
 /* ---------- Consumables ---------- */
 function drinkFocus(o){
   if(bagN("focus")<1||player.focused)return;if(!quaff(o===true))return;
   addBag("focus",-1);player.focused=true;bump("focusDrunk");pushEvent("Drank a Potion of Focus");say("focus",{});
-  store.savePlayer(player).catch(writeFailed);render();toast("Focused. Your next finished quest earns double XP.");
+  persist();render();toast("Focused. Your next finished quest earns double XP.");
 }
 function useScroll(id){
   const t=tasks.find(x=>x.id===id);if(!t||t.done||!t.due||bagN("scroll")<1)return;
@@ -6488,8 +6461,8 @@ function useScroll(id){
   addBag("scroll",-1);ui.menu=null;bump("scrolls");
   tasks=tasks.map(x=>x.id===id?nt:x);
   pushEvent(`Scroll of Extension: "${t.title}" now due ${fmtDue(nt.due)}`);say("scroll",{});
-  store.saveTask(nt).catch(writeFailed);store.savePlayer(player).catch(writeFailed);render();
-  toast(`"${esc(t.title)}" is now due ${fmtDue(nt.due)}.`,"",()=>{addBag("scroll",1);tasks=tasks.map(x=>x.id===id?prev:x);store.saveTask(prev).catch(writeFailed);store.savePlayer(player).catch(writeFailed);render();});
+  store.saveTask(nt).catch(writeFailed);persist();render();
+  toast(`"${esc(t.title)}" is now due ${fmtDue(nt.due)}.`,"",()=>{addBag("scroll",1);tasks=tasks.map(x=>x.id===id?prev:x);store.saveTask(prev).catch(writeFailed);persist();render();});
 }
 function useSmoke(id){
   const t=tasks.find(x=>x.id===id);if(!t||t.done||!t.rec||isResting(t)||bagN("smoke")<1)return;
@@ -6498,21 +6471,13 @@ function useSmoke(id){
   addBag("smoke",-1);ui.menu=null;bump("smokes");
   tasks=tasks.map(x=>x.id===id?nt:x);
   pushEvent(`Smoke Bomb: skipped "${t.title}"`);say("smoke",{});
-  store.saveTask(nt).catch(writeFailed);store.savePlayer(player).catch(writeFailed);render();
-  toast(`Skipped "${esc(t.title)}". Next one ${fmtDue(nt.due)}. Chain intact.`,"",()=>{addBag("smoke",1);tasks=tasks.map(x=>x.id===id?prev:x);store.saveTask(prev).catch(writeFailed);store.savePlayer(player).catch(writeFailed);render();});
+  store.saveTask(nt).catch(writeFailed);persist();render();
+  toast(`Skipped "${esc(t.title)}". Next one ${fmtDue(nt.due)}. Chain intact.`,"",()=>{addBag("smoke",1);tasks=tasks.map(x=>x.id===id?prev:x);store.saveTask(prev).catch(writeFailed);persist();render();});
 }
 function buyCons(k){
   const c=CONSUMABLES[k];if(!c||player.gold<priceOf(c.price))return;SFX.play("coin");
   player.gold-=priceOf(c.price);addBag(k,1);pushEvent(`Bought a ${c.n}`);
-  store.savePlayer(player).catch(writeFailed);render();toast(`${c.n} added to your bag.`);
-}
-function bagHtml(){
-  const rows=[];
-  if(player.focused)rows.push(`<div class="bagrow focused"><span class="mini-ico">${lootIconSVG("focus")}</span><div class="what"><b>Focused</b><span>Your next finished quest earns double XP</span></div></div>`);
-  if((player.potions||0)>0)rows.push(`<div class="bagrow"><span class="mini-ico">${lootIconSVG("potion")}</span><div class="what"><b>${player.potions}× Healing potion</b><span>Restores ${POTION.heal} HP</span></div><button class="btn sm" type="button" data-bagdrink ${player.hp>=maxHp(player)?"disabled":""}>Drink</button></div>`);
-  for(const k of Object.keys(CONSUMABLES)){const n=bagN(k);if(!n)continue;const c=CONSUMABLES[k];
-    rows.push(`<div class="bagrow"><span class="mini-ico">${lootIconSVG(k)}</span><div class="what"><b>${n}× ${esc(c.n)}</b><span>${esc(c.d)}</span></div>${k==="focus"?`<button class="btn sm" type="button" data-usefocus ${player.focused?"disabled":""}>Drink</button>`:k==="mana"?`<button class="btn sm" type="button" data-usemana ${(player.mp||0)>=MP_MAX||!(player.spells||[]).length?"disabled":""}>Drink</button>`:k==="antidote"?`<button class="btn sm" type="button" data-useanti ${player.poison?"":"disabled"}>Drink</button>`:`<span class="baghint">Use from a quest's ⋯ menu</span>`}</div>`);}
-  return rows.length?`<div class="label" style="margin-top:4px">Bag</div><div class="bag">${rows.join("")}</div>`:"";
+  persist();render();toast(`${c.n} added to your bag.`);
 }
 
 /* ---------- Final-day stairwell countdown ---------- */
@@ -6523,14 +6488,14 @@ function finalDay(b){b=b||player.boss;return !!(b&&b.tier!=null&&!b.defeated&&da
 function fightLair(i){
   const b=player.boss;if(!lairMode(b)||b.cur!=null)return;
   const res=engageLair(i);if(!res)return;
-  store.savePlayer(player).catch(writeFailed);bossAppear();render();
+  persist();bossAppear();render();
   if(res.loot)setTimeout(()=>lootToast(res.loot),400);
   else toast(`<span class="big">Into the lair!</span> <b>${esc(b.name)}</b>, the ${esc(TIERS[b.tier].n)}.${res.charge?` Your stored Charge hits for <b>${res.charge}</b>.`:""} Every quest hits it now. You can retreat from the boss window.`,"lvl");
 }
 function retreatLair(){
   const b=player.boss;if(!lairMode(b)||b.cur==null)return;const n=b.name;
   lairSave(b);b.cur=null;b.engaged=false;pushEvent(`Retreated from ${n}`);
-  store.savePlayer(player).catch(writeFailed);render();toastH(`You back out of the lair. <b>${esc(n)}</b> keeps its wounds. Quests store Charge again until your next fight.`);
+  persist();render();toastH(`You back out of the lair. <b>${esc(n)}</b> keeps its wounds. Quests store Charge again until your next fight.`);
 }
 /* Where a lair's doorway is on your map (the stairwell for the Floor boss), or -1 for a roamer. */
 function lairDoor(m,i){const b=player.boss;if(!m||!b||!b.lairs[i])return -1;if(b.lairs[i].t===5)return mapLen(m)-1;const c=(m.lairs||[]).find(x=>x.li===i);return c?c.link:-1;}
@@ -6613,7 +6578,7 @@ function renderLook(){
     Object.assign(d,{skin:Math.floor(Math.random()*SKINS.length),face,body:pk(BODIES)[0],hair:pk(HAIRS)[0],hc:Math.floor(Math.random()*HAIRC.length),
       beard:face==="f"?"none":pk(BEARDS)[0],eyes:pk(EYEC)[0],brow:pk(BROWS)[0],mouth:pk(MOUTHS)[0],tee:pk(TEES)[0],print:pk(PRINTS)[0],pants:pk(PANTSC)[0],shoes:pk(SHOEC)[0],
       eyewear:rare(EYEWEAR,.35),ears:rare(EARS,.35),marks:rare(MARKS,.35),paint:rare(PAINTS,.2),pose:pk(POSES.filter(x=>x[0]!=="hurt"))[0]});renderLook();};
-  $("lookSave").onclick=()=>{player.look=Object.assign({},d);bump("looks");setTimeout(()=>checkAch(),900);pushEvent("Changed their look for the cameras");store.savePlayer(player).catch(writeFailed);closeLook();render();toast("New look saved. The makeup department is taking the rest of the day off.");};
+  $("lookSave").onclick=()=>{player.look=Object.assign({},d);bump("looks");setTimeout(()=>checkAch(),900);pushEvent("Changed their look for the cameras");persist();closeLook();render();toast("New look saved. The makeup department is taking the rest of the day off.");};
 }
 
 /* ---------- Auto-sorting new quests ----------
@@ -6717,7 +6682,7 @@ Reply with only JSON like {"stat":"CHA","minutes":15,"effort":2}`;
   if(fields.includes("effort")&&eff!==t.effort)ch.effort=eff;
   if(!Object.keys(ch).length)return;
   const prev={stat:t.stat,est:t.est,effort:t.effort};
-  learnQuest(t.title,{stat:ch.stat||null});store.savePlayer(player).catch(writeFailed);
+  learnQuest(t.title,{stat:ch.stat||null});persist();
   const nt=Object.assign({},t,ch);tasks=tasks.map(x=>x.id===id?nt:x);store.saveTask(nt).catch(writeFailed);render();
   const bits=[STATS[nt.stat].n,fmtH(nt.est),EFFORT[nt.effort].n];
   toast(`✨ Claude sorted “${nt.title}”: ${bits.join(" · ")}.`,"",()=>{const cur=tasks.find(x=>x.id===id);if(!cur||cur.done)return;const back=Object.assign({},cur,prev);tasks=tasks.map(x=>x.id===id?back:x);store.saveTask(back).catch(writeFailed);render();});
@@ -6855,7 +6820,7 @@ function renderIdeas(){
   el.innerHTML=`<span class="idea-k" aria-hidden="true">${idea.src==="ai"?"✨":idea.src==="again"?"↺":"💡"}</span><button type="button" class="idea${idea.src==="again"?" again":""}" id="ideaUse" title="Tap to put this in the quest bar">${esc(idea.t)}</button>
     <button type="button" class="idea-next" id="ideaNext" aria-label="Show another idea" title="Another idea">${ideaLoading?"…":"↻"}</button>
     ${playerExists?`<select class="idea-job" id="ideaJob" aria-label="Your line of work, for quest ideas" title="Your line of work: adds job quests to the ideas"><option value="">💼 Any job</option>${Object.keys(CAREERS).map(k=>`<option value="${k}"${player.job===k?" selected":""}>${esc(CAREERS[k].n)}</option>`).join("")}</select>`:""}`;
-  if($("ideaJob"))$("ideaJob").onchange=e=>{player.job=e.target.value||null;store.savePlayer(player).catch(writeFailed);ideaList=null;ideaIdx=0;if(prefs.ideaCache){prefs.ideaCache=null;savePrefs();}renderIdeas();};
+  if($("ideaJob"))$("ideaJob").onchange=e=>{player.job=e.target.value||null;persist();ideaList=null;ideaIdx=0;if(prefs.ideaCache){prefs.ideaCache=null;savePrefs();}renderIdeas();};
   inp.placeholder="e.g. "+idea.t;fitPlaceholder(inp,idea.t);
   $("ideaUse").onclick=()=>{inp.value=idea.t;inp.dispatchEvent(new Event("input",{bubbles:true}));inp.focus();try{inp.setSelectionRange(idea.t.length,idea.t.length);}catch(e){}
     markIdeaUsed(idea.t);ideaList=ideaList.filter(x=>x.t!==idea.t);
@@ -6905,7 +6870,7 @@ function rerollPicks(kind){
   if(kind==="race"){if(pk.rr||player.race)return;pk.rr=true;pk.races=rollPicks("race",1);}
   else{if(pk.rc||player.cls)return;pk.rc=true;pk.classes=rollPicks("class",1);}
   ui.confirmPick=null;say("reroll",{});
-  store.savePlayer(player).catch(writeFailed);render();
+  persist();render();
 }
 function confirmPick(){
   const c=ui.confirmPick;ui.confirmPick=null;if(!c||!player.pick)return;
@@ -6918,9 +6883,9 @@ function confirmPick(){
   if(rcDone()){
     player.viewers=(player.viewers||0)+20000;
     say("chosen",{race:raceOf().n,cls:classOf().n});
-    store.savePlayer(player).catch(writeFailed);render();
+    persist();render();
     showChosen();setTimeout(()=>checkAch(["chosen"]),400);
-  }else{store.savePlayer(player).catch(writeFailed);render();}
+  }else{persist();render();}
 }
 function showChosen(){
   const R=raceOf(),C=classOf();
@@ -7021,7 +6986,7 @@ function makeEpisodes(kills){
       next:b.defeated?null:{name:b.name,tier:b.tier,tag:BOSS_TAG[b.name]||"",unknown:hunting(b)},pet:petBrief()}));
   }
   if(kills.some(k=>k.tier===TIERS.length-1))makeFull(b,true);
-  store.savePlayer(player).catch(writeFailed);
+  persist();
 }
 function makeFull(b,cleared){
   const from=b.startedAt||dayStartMs(b.week);
@@ -7091,7 +7056,7 @@ function epScenes(ep){
 const EP_PACE=1.6;
 function playEpisode(id){
   const ep=(player.episodes||[]).find(e=>e.id===id);if(!ep)return;
-  if(!ep.watched){ep.watched=true;player.watched=(player.watched||0)+1;store.savePlayer(player).catch(writeFailed);render();checkAch();}
+  if(!ep.watched){ep.watched=true;player.watched=(player.watched||0)+1;persist();render();checkAch();}
   const calm=typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   const scenes=epScenes(ep);
   document.querySelectorAll(".episode").forEach(n=>n.remove());
@@ -7208,7 +7173,7 @@ function openBox(bid){
   if(CELESTIAL_IN[bx.tier]&&Math.random()<CELESTIAL_IN[bx.tier]){giveBox("celestial",`Hidden inside a ${BOXES[bx.tier].n}`);extras.push("Something heavier was tucked underneath: a Celestial Box!");pushEvent("Found a Celestial Box inside a box");}
   if((bx.tier==="gold"&&Math.random()<.03)||(bx.tier==="celestial"&&Math.random()<.25)){player.deeds=(player.deeds||0)+1;extras.push("A Deed Coupon fluttered out of the box! Trade it for Personal Quarters at the Safe Room portal.");pushEvent("Found a Deed Coupon");}
   if(item&&!dupe)player.viewers=(player.viewers||0)+({common:300,uncommon:800,rare:2500,epic:8000,legendary:40000,magical:100000}[item.rar]||0);
-  store.savePlayer(player).catch(writeFailed);render();
+  persist();render();
   const quip=bx.tier==="celestial"?pick("celestial"):dupe?pick("dupeask",{gold:res.kept?dupeValue(item):res.gold}):item?pick(item.rar==="legendary"||item.rar==="epic"||item.rar==="magical"?"legendary":"item"):pick(res.kind==="gold"?"gold":res.kind==="cons"?"cons":"potion");
   showBoxOpen(bx.tier,res,item,dupe,quip);
   if(extras.length)setTimeout(()=>toast(extras.join(" ")),600);
@@ -7219,7 +7184,7 @@ function buyBox(tier){
   const B=BOXES[tier];if(!B.price||player.gold<priceOf(B.price))return;
   player.gold-=priceOf(B.price);const box=giveBox(tier,"Safe room shop");bump("boxBought");
   pushEvent(`Bought a ${B.n}`);
-  store.savePlayer(player).catch(writeFailed);render();
+  persist();render();
   toast(`${B.n} added to your loot boxes.`,"",()=>goBoxes(),"To the Safe Room");
   checkAch();
 }
@@ -7327,12 +7292,12 @@ function showBoxOpen(tier,res,item,dupe,quip){
     if(e.target.closest("[data-equipnow]")){equip(item.slot,item.id);toast(`Equipped ${item.n}.`);close();return;}
     if(e.target.closest("[data-closebox]")){close();return;}
     if(e.target.closest("[data-dupesalv]")){if(!res.kept&&player.gold>=dv){player.gold-=dv;addSpare(item.id,1);res.kept=true;}if(spareN(item.id)>0)salvage(item.id,true);
-      store.savePlayer(player).catch(writeFailed);render();toast(`Salvaged the spare ${esc(item.n)}: ${matTxt(SALVAGE[item.rar])}.`);close();return;}
+      persist();render();toast(`Salvaged the spare ${esc(item.n)}: ${matTxt(SALVAGE[item.rar])}.`);close();return;}
     const ds=e.target.closest("[data-dupesell]"),dk=e.target.closest("[data-dupekeep]");
     if(ds||dk){
       if(ds&&res.kept&&spareN(item.id)>0){addSpare(item.id,-1);player.gold+=dv;res.kept=false;pushEvent(`Sold the duplicate ${item.n} for ${dv} gold`);SFX.play("coin");}
       else if(dk&&!res.kept&&player.gold>=dv){player.gold-=dv;addSpare(item.id,1);res.kept=true;pushEvent(`Kept the duplicate ${item.n}`);}
-      store.savePlayer(player).catch(writeFailed);render();
+      persist();render();
       toast(ds?`Sold the spare ${item.n} for ${dv} gold.`:`Kept the spare ${item.n}. You have ${1+spareN(item.id)} now.`);close();return;}
     if(!shown)reveal();else if(!e.target.closest(".vcard"))close();
   });
@@ -7359,7 +7324,7 @@ function checkAch(evs){ evs=evs||[];if(!player||!player.ach)return;const got=[];
     if(ok){ player.ach[a.id]=Date.now();got.push(a);
       if(a.box)giveBox(a.box,`Achievement: ${a.n}`); if(a.gold)player.gold=(player.gold||0)+a.gold;
       player.viewers=(player.viewers||0)+(a.box?2000:500); pushEvent(`Achievement unlocked: ${a.n}`);}}}
-  if(!got.length)return; store.savePlayer(player).catch(writeFailed);{const h=ui.goldHush;ui.goldHush=true;render();ui.goldHush=h;ui.lastGold=player.gold||0;}
+  if(!got.length)return; persist();{const h=ui.goldHush;ui.goldHush=true;render();ui.goldHush=h;ui.lastGold=player.gold||0;}
   const rew=a=>a.box?`<span class="rew">+ ${esc(BOXES[a.box].n)}</span>`:a.gold?`<span class="rew">+ ${a.gold} gold</span>`:"";
   if(got.length>=3){
     // A flood of unlocks becomes one toast; the System is "handing these out like candy" on purpose, but nobody wants 12 popups.
@@ -7570,9 +7535,9 @@ function mobBite(p,floor){if(petFx(p).ability==="gargoyle")return 0;return (p.mo
 function afterLoad(){
   if(loadedP&&loadedT&&!ticked&&playerExists){
     ticked=true;holdFor(HOLD_OPEN_MS);const c=ensureBoss();dailyTick(c);setTimeout(launchFromLink,0);
-    if(poisonTick()){store.savePlayer(player).catch(writeFailed);render();}
+    if(poisonTick()){persist();render();}
     if(manaTick())render();
-    {const f=mobUpkeep();if(f.length){store.savePlayer(player).catch(writeFailed);render();setTimeout(()=>toast(f.map(esc).join("<br>")),1200);}}
+    {const f=mobUpkeep();if(f.length){persist();render();setTimeout(()=>toast(f.map(esc).join("<br>")),1200);}}
     const h=new Date().getHours();
     if(ui.pendingSay){say(...ui.pendingSay);ui.pendingSay=null;}
     else if((h>=18||h<DAY_END_H)&&player.lastDoneDate!==today()&&tasks.some(t=>!t.done))say("idle",{time:new Date().toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})});
@@ -7581,7 +7546,7 @@ function afterLoad(){
     if(ui.pendingAch){const e=ui.pendingAch;ui.pendingAch=null;setTimeout(()=>checkAch(e),died?1200:600);}
     if(ui.shellNote){toast(ui.shellNote);ui.shellNote=null;}
     if(ui.shelterNote){toast(ui.shelterNote);ui.shelterNote=null;}
-    if(ui.pendingFinale){makeFull(ui.pendingFinale,false);ui.pendingFinale=null;store.savePlayer(player).catch(writeFailed);}
+    if(ui.pendingFinale){makeFull(ui.pendingFinale,false);ui.pendingFinale=null;persist();}
     const ap=activePet();if(ap&&petSulking())setTimeout(()=>toast(`${ap.name} is sulking. Its bonuses are paused until you finish a quest.`,"bad"),900);
   }
   render();
@@ -7590,7 +7555,7 @@ function dailyTick(force){
   const td=today();
   const last=player.lastTick||td;
   let days=Math.min(7,daysBetween(last,td));
-  if(days<=0){if(!player.lastTick){player.lastTick=td;}if(force)store.savePlayer(player).catch(writeFailed);return;}
+  if(days<=0){if(!player.lastTick){player.lastTick=td;}if(force)persist();return;}
   const cut=armorCut(player);
   const b=player.boss,fl=b?b.floor:floorOf();
   let dmg=0,heal=0,lash=0,bite=0;
@@ -7654,7 +7619,7 @@ function dailyTick(force){
     }
   }
   {const bl=qtLvl("bed");if(bl){const mx=maxHp(player),h=Math.min(mx-player.hp,Math.round(mx*.1*bl));if(h>0){player.hp+=h;const w=bl===1?"your own bed":"a bed in the Communal Hall";pushEvent(`Slept in ${w}: +${h} HP`);setTimeout(()=>toast(`You slept in ${w}. +${h} HP.`),2400);}}}
-  store.savePlayer(player).catch(writeFailed);
+  persist();
 }
 function pushEvent(text,bad){player.events.unshift({text,bad:!!bad,at:Date.now()});player.events=player.events.slice(0,12);}
 
@@ -7674,7 +7639,7 @@ function addQuest(q){
   tasks=tasks.concat(t);ui.lastAdded=t.id;
   store.saveTask(t).catch(writeFailed);
   const td=today();player.adds=player.adds&&player.adds.d===td?{d:td,n:player.adds.n+1}:{d:td,n:1};bump("added");
-  store.savePlayer(player).catch(writeFailed);
+  persist();
   if(!ui.quiet)sayText(addQuip(t));
   render();checkAch();return null;
 }
@@ -7802,23 +7767,23 @@ function completeQuest(id,actual,touched){
     tasks=tasks.map(x=>x.id===id?next:x).concat(log);
     store.saveTask(next).catch(writeFailed);
     store.saveTask(log).catch(writeFailed);
-    store.savePlayer(player).catch(writeFailed);
+    persist();
     render();
     ui.questToast=qhtml(`${head}. Back ${fmtDue(next.due)}.`);
     offerUndo(prevT.title,()=>{
       player=prevP;tasks=tasks.filter(x=>x.id!==log.id).map(x=>x.id===id?prevT:x);
-      store.deleteTask(log.id).catch(writeFailed);store.saveTask(prevT).catch(writeFailed);store.savePlayer(player).catch(writeFailed);render();
+      store.deleteTask(log.id).catch(writeFailed);store.saveTask(prevT).catch(writeFailed);persist();render();
     });
   }else{
     const nt=Object.assign({},t,{done:true,doneAt:Date.now(),xpEarned:r.xp,actual:touched?actual:null,late:wasBoss});
     tasks=tasks.map(x=>x.id===id?nt:x);
     store.saveTask(nt).catch(writeFailed);
-    store.savePlayer(player).catch(writeFailed);
+    persist();
     render();
     ui.questToast=qhtml(head);
     offerUndo(prevT.title,()=>{
       player=prevP;tasks=tasks.map(x=>x.id===id?prevT:x);
-      store.saveTask(prevT).catch(writeFailed);store.savePlayer(player).catch(writeFailed);render();
+      store.saveTask(prevT).catch(writeFailed);persist();render();
     });
   }
   /* Presentation, one beat at a time (see beat()): the slice plays first, then each consequence gets its own moment
@@ -7884,22 +7849,22 @@ function choosePet(k){
   if(!player.pets[k])player.pets[k]={name:PETS[k].def,bond:0,at:Date.now()};
   player.pet=k;
   pushEvent(`${player.pets[k].name} the ${PETS[k].n} joined the crawl`);
-  store.savePlayer(player).catch(writeFailed);
+  persist();
   say("pet",{pet:player.pets[k].name});render();checkAch();
 }
-function setPet(k){if(!player.pets[k])return;player.pet=k;store.savePlayer(player).catch(writeFailed);render();toast(`${player.pets[k].name} is now your active pet.`);}
-function renamePet(k,n){n=String(n||"").trim().slice(0,30);const pt=player.pets[k];ui.renamingPet=null;if(pt&&n&&n!==pt.name){pt.name=n;store.savePlayer(player).catch(writeFailed);}render();}
+function setPet(k){if(!player.pets[k])return;player.pet=k;persist();render();toast(`${player.pets[k].name} is now your active pet.`);}
+function renamePet(k,n){n=String(n||"").trim().slice(0,30);const pt=player.pets[k];ui.renamingPet=null;if(pt&&n&&n!==pt.name){pt.name=n;persist();}render();}
 function hatchEgg(id){
   const e=(player.eggs||[]).find(x=>x.id===id);if(!e)return;
   player.eggs=player.eggs.filter(x=>x.id!==id);
   let k=e.species;
   if(player.pets[k]){const left=Object.keys(PETS).filter(x=>PETS[x].egg&&!player.pets[x]);k=left[0]||null;}
-  if(!k){player.gold+=200;pushEvent("A Mystery Egg hatched into... 200 gold. Nature is weird.");store.savePlayer(player).catch(writeFailed);render();toast("The egg hatched into 200 gold. You already have every pet.");return;}
+  if(!k){player.gold+=200;pushEvent("A Mystery Egg hatched into... 200 gold. Nature is weird.");persist();render();toast("The egg hatched into 200 gold. You already have every pet.");return;}
   player.pets[k]={name:PETS[k].def,bond:0,at:Date.now()};
   if(!player.pet)player.pet=k;
   pushEvent(`A Mystery Egg hatched: ${PETS[k].def} the ${PETS[k].n}`);
   player.viewers=(player.viewers||0)+15000;bump("hatched");
-  store.savePlayer(player).catch(writeFailed);render();
+  persist();render();
   showHatch(k,say("hatch",{pet:PETS[k].def}));
   checkAch(["hatch"]);
 }
@@ -7983,7 +7948,7 @@ function toggleStep(id,sid){
   }
   nt.steps=t.steps.map(x=>x.id===sid?ns:x);
   tasks=tasks.map(x=>x.id===id?nt:x);
-  store.saveTask(nt).catch(writeFailed);store.savePlayer(player).catch(writeFailed);render();
+  store.saveTask(nt).catch(writeFailed);persist();render();
 }
 function removeStep(id,sid){
   const t=tasks.find(x=>x.id===id);if(!t)return;
@@ -7998,13 +7963,13 @@ function addReward(name,price){
   if(!(price>=1&&price<=100000))return "Set a price of at least 1 gold.";
   if(player.rewards.length>=30)return "You can keep up to 30 rewards.";
   player.rewards=player.rewards.concat({id:newId(),name,price});
-  store.savePlayer(player).catch(writeFailed);render();return null;
+  persist();render();return null;
 }
 function removeReward(rid){
   const prev=player.rewards.slice();
   player.rewards=player.rewards.filter(r=>r.id!==rid);
-  store.savePlayer(player).catch(writeFailed);render();
-  toast("Reward removed.","",()=>{player.rewards=prev;store.savePlayer(player).catch(writeFailed);render();});
+  persist();render();
+  toast("Reward removed.","",()=>{player.rewards=prev;persist();render();});
 }
 function claimReward(rid){
   const rw=player.rewards.find(r=>r.id===rid);if(!rw||player.gold<rw.price)return;
@@ -8012,9 +7977,9 @@ function claimReward(rid){
   player.gold-=rw.price;
   player.claims=(player.claims||0)+1;
   pushEvent(`Claimed: ${rw.name} (−${rw.price}g)`);
-  store.savePlayer(player).catch(writeFailed);render();
+  persist();render();
   const quip=say("reward");
-  toast(`<b>Enjoy it: ${esc(rw.name)}</b><br><span class="quip">${esc(quip)}</span>`,"quest",()=>{player=prevP;store.savePlayer(player).catch(writeFailed);render();});
+  toast(`<b>Enjoy it: ${esc(rw.name)}</b><br><span class="quip">${esc(quip)}</span>`,"quest",()=>{player=prevP;persist();render();});
   checkAch(["reward"]);
 }
 
@@ -8155,7 +8120,7 @@ function deleteQuest(id){
     player.xp=Math.max(0,player.xp-(t.stepXp||0));player.gold=Math.max(0,player.gold-(t.stepGold||0));
     player.stats[t.stat]=Math.max(0,(player.stats[t.stat]||0)-(t.stepXp||0));
     undoDamage(t.stepXp||0);
-    store.savePlayer(player).catch(writeFailed);
+    persist();
   }
   tasks=tasks.filter(t=>t.id!==id);ui.confirmDel=null;
   store.deleteTask(id).catch(writeFailed);
@@ -8169,7 +8134,7 @@ function buy(itemId){
   // v3.26.1: bought gear goes into the backpack; it isn't put on unless you tap Wear it. (Its bonus still counts if
   // it's your best in the slot; rings only count while worn.)
   pushEvent(`Bought ${it.n}`);
-  store.savePlayer(player).catch(writeFailed);render();
+  persist();render();
   toast(`Bought ${it.n}. It's in your Inventory.${it.slot==="ring"?" Rings only work while you wear them.":""}`,"",()=>equip(it.slot,it.id),"Wear it");checkAch();
 }
 /* Each gear slot has its own equip sound (sfx/equip-<slot>.mp3); anywhere the clips can't play uses the synth. */
@@ -8181,20 +8146,16 @@ const BOSS_STINGS=[1,2,3,4,5,7,8];
 function bossAppear(){let n;do{n=BOSS_STINGS[Math.floor(Math.random()*BOSS_STINGS.length)];}while(n===bossSting&&BOSS_STINGS.length>1);bossSting=n;if(!clip("boss-appear-"+n,.85))SFX.play("hurt");}
 /* Tapping a piece of gear to look at it (not equipping it, which has its own per-slot sounds). */
 function zoomSound(){if(!clip("card-zoom",.9))SFX.play("tick");}
-/* Something shows up to fight: each mob kind has its own cry, and rival crawlers have theirs. Queued during a quest, played as the alert appears. */
-function arrivalSounds(){const rv=ui.rvSnd,mb=ui.mobSnd;ui.rvSnd=null;ui.mobSnd=null;
-  if(rv)setTimeout(()=>{if(!clip("crawler-appear",.9))SFX.play("hurt");},450);
-  if(mb)setTimeout(()=>{if(!clip("mob-"+mb,.85))SFX.play(mb==="ghost"?"wail":"hurt");},rv?1500:450);}
 function selectSound(){if(!clip("select-gear",.8))SFX.play("tick");}
 function equipSound(slot){if(!(EQUIP_SND[slot]&&clip("equip-"+slot,EQUIP_SND[slot])))SFX.play("equip");}
 function equip(slot,id){
   if(id)equipSound(slot);else if(wearing(player)[slot]&&!clip("unequip",.9))SFX.play("tick"); // back into the backpack
   player.equipped=Object.assign({},wearing(player),{[slot]:id||null});
-  store.savePlayer(player).catch(writeFailed);render();
+  persist();render();
 }
-function buyPotion(){if(player.gold<priceOf(POTION.price))return;SFX.play("coin");player.gold-=priceOf(POTION.price);player.potions++;store.savePlayer(player).catch(writeFailed);render();}
-function drink(o){if(player.potions<1||player.hp>=maxHp(player))return;if(!quaff(o===true))return;if(!clip("potion-drink",.9))SFX.play("pop");player.potions--;player.hp=Math.min(maxHp(player),player.hp+healAmt(player));bump("potions");store.savePlayer(player).catch(writeFailed);render();checkAch();}
-function rename(n){n=n.trim().slice(0,40);if(n&&n!==player.name){player.name=n;store.savePlayer(player).catch(writeFailed);}ui.editingName=false;render();}
+function buyPotion(){if(player.gold<priceOf(POTION.price))return;SFX.play("coin");player.gold-=priceOf(POTION.price);player.potions++;persist();render();}
+function drink(o){if(player.potions<1||player.hp>=maxHp(player))return;if(!quaff(o===true))return;if(!clip("potion-drink",.9))SFX.play("pop");player.potions--;player.hp=Math.min(maxHp(player),player.hp+healAmt(player));bump("potions");persist();render();checkAch();}
+function rename(n){n=n.trim().slice(0,40);if(n&&n!==player.name){player.name=n;persist();}ui.editingName=false;render();}
 function loadExamples(){
   const td=today();ui.quiet=true;setTimeout(()=>{ui.quiet=false;},0);
   [{title:"Example: Clear out the garage",effort:4,est:120,stat:"STR",due:addDays(td,3)},
@@ -10446,18 +10407,6 @@ function petSVG(k,opts){
 }
 
 /* A loot box: a cube in the tier's colour, tied with a ribbon. */
-/* The Celestial Box: a night-sky cube with a gold ribbon, a crescent moon and twinkling stars, on deep space */
-function celestialBoxSVG(){
-  const st=(x,y,r,d)=>`<path class="st" style="animation-delay:${d}s" d="M${x} ${y-r} L${x+r*.28} ${y-r*.28} L${x+r} ${y} L${x+r*.28} ${y+r*.28} L${x} ${y+r} L${x-r*.28} ${y+r*.28} L${x-r} ${y} L${x-r*.28} ${y-r*.28} Z"/>`,g="cg"+(++avUid);
-  let s=`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><radialGradient id="${g}" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#4a2c9e"/><stop offset=".6" stop-color="#1b1048"/><stop offset="1" stop-color="#0a0620"/></radialGradient></defs>
-  <rect width="100" height="100" fill="url(#${g})"/><circle class="mf-glow" cx="52" cy="56" r="40" fill="#8a6bff" opacity=".35"/>`;
-  s+=`<g class="mf-frost" fill="#fff6c8" stroke="none">${st(12,14,4,0)+st(88,18,3,.5)+st(10,84,3,1)+st(90,86,4,1.4)+st(70,8,2.5,.8)}</g>`;
-  s+=`<g stroke="#111" stroke-width="2.6" stroke-linejoin="round"><path d="M18 40 L32 26 L86 26 L72 40 Z" fill="#6d4ae0"/><path d="M72 40 L86 26 L86 74 L72 88 Z" fill="#1d1260"/><path d="M18 40 L72 40 L72 88 L18 88 Z" fill="#2e1c8f"/>`;
-  s+=`<circle cx="26" cy="50" r="1.3" fill="#fff" stroke="none"/><circle cx="34" cy="80" r="1.1" fill="#fff" stroke="none"/><circle cx="64" cy="52" r="1.3" fill="#fff" stroke="none"/><circle cx="62" cy="80" r="1" fill="#fff" stroke="none"/><circle cx="79" cy="56" r="1" fill="#fff" stroke="none"/><circle cx="50" cy="32" r="1.1" fill="#fff" stroke="none"/>`;
-  s+=`<path d="M41 40 L49 40 L49 88 L41 88 Z" fill="#ffd23f"/><path d="M41 40 L55 26 L63 26 L49 40 Z" fill="#ffd23f"/><path d="M52 26 Q36 8 40 22 Q42 28 52 26 Q62 8 66 20 Q66 28 52 26 Z" fill="#ffd23f"/>`;
-  s+=`<path d="M31 56 a9 9 0 1 0 6 15 a7 7 0 1 1 -6 -15 Z" fill="#fff3b0"/></g>`;
-  return s+`<rect x="0" y="0" width="100" height="100" fill="none" stroke="#111" stroke-width="5"/></svg>`;
-}
 /* Still icon of a loot box: the same sci-fi crate as the opening scene, cropped square on a dark tile with a glow in its colour. */
 function boxIconSVG(tier){
   const C=CRATE[tier]||CRATE.bronze;
@@ -10502,7 +10451,7 @@ const SLAIN_LINES=["Curse you, crawler!","This isn't over! (It's over.)","I'll b
    Downloads go through the viewer's save prompt; restoring replaces the save after a confirmation. */
 let dl=null;
 function backupData(){return {app:"crawl",version:1,exportedAt:new Date().toISOString(),player:JSON.parse(JSON.stringify(player)),tasks:JSON.parse(JSON.stringify(tasks))};}
-function markBackedUp(){player.lastBackup=Date.now();store.savePlayer(player).catch(writeFailed);render();}
+function markBackedUp(){player.lastBackup=Date.now();persist();render();}
 async function downloadBackup(){
   const text=JSON.stringify(backupData(),null,2);
   if(dl){
@@ -10568,7 +10517,7 @@ function applyImport(){
   const seen=new Set(player.samples.map(x=>x.i));
   player.samples=player.samples.concat(r.samples.filter(x=>x&&x.e>0&&x.a>0&&!seen.has(x.i))).sort((a,b)=>(b.d||0)-(a.d||0)).slice(0,400);
   pushEvent(`Imported ${n} quest${n===1?"":"s"} from Questlog`);
-  store.savePlayer(player).catch(writeFailed);
+  persist();
   render();toast(`<b>Imported ${n} quest${n===1?"":"s"} from Questlog.</b><br><span class="quip">${esc(fill("Fresh content for the show. {name} brought homework from another dungeon."))}</span>`,"quest");
 }
 /* ---------- Restore points ----------
@@ -10617,7 +10566,7 @@ async function spareRescue(){
   if(ok){const sp={};for(const [k,v] of Object.entries(ok.p.spare))if(+v>0)sp[k]=Math.max(+v,spareN(k));player.spare=Object.assign({},player.spare,sp);
     const n=Object.values(sp).reduce((a,b)=>a+b,0);
     if(n)toast(`A bug in the last update wiped your spare gear copies. ${n} ${n===1?"copy is":"copies are"} back, from your restore point of ${new Date(ok.at).toLocaleDateString()}.`);}
-  store.savePlayer(player).catch(writeFailed);render();RP.fixing=false;
+  persist();render();RP.fixing=false;
 }
 async function rpLoad(){
   if(RP.loading)return;RP.loading=true;const out=[];
@@ -10643,7 +10592,7 @@ function applyRestore(){
   const gone=tasks.filter(t=>!keep.has(t.id));
   player=normPlayer(JSON.parse(JSON.stringify(r.player)));
   tasks=r.tasks;
-  store.savePlayer(player).catch(writeFailed);
+  persist();
   gone.forEach(t=>store.deleteTask(t.id).catch(writeFailed));
   tasks.forEach(t=>store.saveTask(t).catch(writeFailed));
   render();toast(`Save restored from your backup${r.at?" of "+new Date(r.at).toLocaleDateString(undefined,{month:"short",day:"numeric"}):""}.`);
@@ -10806,7 +10755,7 @@ function renderInv(){
   wireInv(el);
   el.querySelectorAll("[data-bpcat]").forEach(b=>b.onclick=e=>{e.stopPropagation();ui.invCat=b.dataset.bpcat;ui.invPage=0;ui.invPin=null;renderInv();});
   el.querySelectorAll("[data-bppg]").forEach(b=>b.onclick=e=>{e.stopPropagation();ui.invPage=(ui.invPage||0)+(+b.dataset.bppg);ui.invPin=null;renderInv();});
-  const kd=$("keepDupes");if(kd)kd.onchange=()=>{player.keepDupes=kd.checked;store.savePlayer(player).catch(writeFailed);toast(kd.checked?"Duplicates now go in your backpack. Sell or trade them from there.":"Duplicates will be sold for gold again.");renderInv();};
+  const kd=$("keepDupes");if(kd)kd.onchange=()=>{player.keepDupes=kd.checked;persist();toast(kd.checked?"Duplicates now go in your backpack. Sell or trade them from there.":"Duplicates will be sold for gold again.");renderInv();};
   wireGifts(el);
   if(ui.invPin){const c=el.querySelector(`[data-inv="${ui.invPin}"],[data-cons="${ui.invPin}"],[data-invslot="${ui.invPin}"]`);if(c)showInvTip(c,true);else ui.invPin=null;}
 }
@@ -10906,7 +10855,7 @@ function renderAch(){
   const chip=a=>a.sec?`<span class="achchip sec" title="Secret. Keep crawling.">???</span>`:`<span class="achchip" tabindex="0" title="${esc(a.how)}${a.box?" · "+esc(BOXES[a.box].n):a.gold?" · "+a.gold+" gold":""}">${esc(a.n)}<i>${esc(a.how)}</i></span>`;
   const pct=Math.round(got.length/ACH.length*100);
   const show=ui.achAll?locked:locked.slice(0,24);
-  el.innerHTML=`<div class="achbar" role="progressbar" aria-valuemin="0" aria-valuemax="${ACH.length}" aria-valuenow="${got.length}"><div style="width:${pct}%"></div></div>
+  el.innerHTML=`<div class="achbar" role="progressbar" aria-label="Achievements earned" aria-valuemin="0" aria-valuemax="${ACH.length}" aria-valuenow="${got.length}"><div style="width:${pct}%"></div></div>
     <div class="muted" style="font-size:13px;margin-top:6px">${got.length} of ${ACH.length} unlocked · ${locked.filter(a=>a.sec).length} secret${locked.filter(a=>a.sec).length===1?"":"s"} left</div>
     <div class="achs">${got.length?got.slice(0,3).map(row).join(""):`<div class="muted" style="font-size:14px;padding:6px 0">Nothing yet. Even the first one is embarrassingly easy.</div>`}</div>
     <details${prefs.achOpen?" open":""} id="achMore"><summary class="label" style="margin-top:8px">All achievements</summary>
@@ -11063,7 +11012,7 @@ function renderBoss(){
     el.innerHTML=`<div class="boss-main"><div class="label">Floor 1 · Neighborhood boss</div><div class="bname">A boss is coming</div>
       <div class="muted" style="font-size:14px">Add or complete your first quest and the Floor 1 ladder opens. Up to six bosses hide between you and the stairwell. Every XP you earn hits the one in front of you.</div></div>`;return;
   }
-  if(!player.boss||player.boss.tier==null||player.boss.week!==weekStart(today())){if(ensureBoss())store.savePlayer(player).catch(writeFailed);}
+  if(!player.boss||player.boss.tier==null||player.boss.week!==weekStart(today())){if(ensureBoss())persist();}
   // On the Party tab (desktop shows the quest column alongside), the boss window shows your party's raid boss instead
   if(ui.tab==="party"&&party&&party.doc){try{renderRaidPanel(el);return;}catch(e){console.warn("raid panel",e);}}
   const b=player.boss;const td=today();
@@ -11705,7 +11654,7 @@ function setTab(t,o){
   if(ui.tab==="party"&&t!=="party")ui.feedPrev=null;
   ui.tab=t;if(t!=="quests"){prefs.sideTab=t;savePrefs();}
   if(t==="party")partySeen();
-  if(t==="safe"){const x=safeToday();if(x&&!x.left){x.left=true;store.savePlayer(player).catch(writeFailed);}}
+  if(t==="safe"){const x=safeToday();if(x&&!x.left){x.left=true;persist();}}
   applyTab();renderTabs();
   try{renderBoss();}catch(e){} // the boss window swaps between your floor boss and the party raid boss with the tab
   if(!(o&&o.keep)&&window.matchMedia&&matchMedia("(max-width:860px)").matches){try{window.scrollTo(0,0);}catch(e){}}
@@ -11743,6 +11692,13 @@ function renderTabs(){
    new features bump the minor, fixes and balance tweaks bump the patch. Newest first. Add an entry
    with every deploy that players would notice. */
 const CHANGELOG=[
+  {v:"3.27.0",d:"2026-12-14",t:"Faster, steadier, safer",items:["Taps are quicker: panels that haven't changed aren't redrawn any more, so finishing a quest or switching tabs does a fraction of the work it used to.",
+    "Easier on your battery: the little breathing and swaying animations rest when they're off-screen or after 45 seconds without a touch, and background timers sleep while the app is closed.",
+    "The app opens from the copy on your phone straight away (even with no signal) and updates in the background; the update pop-up's Refresh fetches the new version.",
+    "Your party card now updates from any tab, so your crew sees your progress without you opening the Party tab.",
+    "Phone reminders use far less of the free database allowance, and a reminder that fails to send is tried again instead of being skipped.",
+    "Saves are better protected when you use two devices, and signing out waits for your last changes to reach your account.",
+    "Small buttons (✓, ⋯, the header buttons, folds) are easier to hit; Escape closes only the top pop-up; keyboard focus stays inside an open pop-up and comes back when it closes."]},
   {v:"3.26.1",d:"2026-12-13",t:"Shop stays in the bag",items:["Gear you buy in the shop goes into your Inventory instead of being put on straight away. Tap Wear it on the purchase popup if you do want it on. Bonuses still count from your best item in each slot whatever you wear; rings only work while worn."]},
   {v:"3.26.0",d:"2026-11-27",t:"Tutorial",items:["New crawlers get a short guided tour the first time they open the app: it waits while they add and finish a real quest, then points out the boss, the Floor map, their crawler, their pet, the Safe room, the show and their party. Friends arriving from an invite link are walked through joining the party first.",
     "Replay it any time: Settings → Field guide → ▶ Replay the tour. Existing crawlers don't get it automatically.",
@@ -12153,7 +12109,7 @@ const TOUR_STEPS=[
   {id:"party",tab:"party",sel:"#party",need:()=>!!(window.CRAWL_FB&&party&&party.doc),t:"Your party",b:"Your crew. Everyone's quests walk them through a shared weekly maze toward the raid boss's lair, and damage lands once you're inside. The raid boss sizes itself to how hard the party played. Chat, cheer, and help a crewmate fight off a rival."},
   {id:"end",tab:"quests",t:"That's the basics",b:"Your day ends at 3 a.m., not midnight. New things (mobs, spells, race and class on Floor 3, raids) get a 📖 Field guide card the first time they show up. Replay this tour from Settings → Field guide."}];
 function tourState(){return (playerExists&&player.tour)||prefs.tour||null;}
-function tourSave(st){prefs.tour=st;savePrefs();if(playerExists){player.tour=st;store.savePlayer(player).catch(writeFailed);}}
+function tourSave(st){prefs.tour=st;savePrefs();if(playerExists){player.tour=st;persist();}}
 /* Brand-new crawlers only: no quests finished, nothing on the board, no tour record. */
 function tourShouldStart(){
   if(TOUR.on||!loadedP||!loadedT||$("signinGate")||document.querySelector(".signin"))return false;
@@ -12164,7 +12120,7 @@ function tourTick(){
   try{
     if(TOUR.on){tourPlace();return;}
     if(tourShouldStart()){const st=tourState();tourStart(false,st&&st.i||0);}
-    else{const st=tourState();if(st&&st.done&&playerExists&&!player.tour){player.tour=st;store.savePlayer(player).catch(writeFailed);}}
+    else{const st=tourState();if(st&&st.done&&playerExists&&!player.tour){player.tour=st;persist();}}
   }catch(e){console.warn("tour",e);}
 }
 function tourSteps(){return TOUR_STEPS.filter(s=>!s.need||s.need());}
@@ -12559,7 +12515,7 @@ function holdPill(){
 /* ✕: achievements go to the 🏆 later pile, everything else is already in 🔔 history. */
 function holdDismiss(){
   const ids=HOLD.q.filter(x=>x.k==="ach").flatMap(x=>x.ids||[]);HOLD.q=[];holdPill();
-  if(ids.length&&player){player.achLater=[...new Set((player.achLater||[]).concat(ids))].slice(-60);store.savePlayer(player).catch(writeFailed);renderAchInbox();}
+  if(ids.length&&player){player.achLater=[...new Set((player.achLater||[]).concat(ids))].slice(-60);persist();renderAchInbox();}
 }
 function openHoldSheet(){
   const items=HOLD.q.slice();HOLD.q=[];holdPill();if(!items.length)return;
@@ -12705,7 +12661,7 @@ function achShow(html,ids,snd){
 }
 function achMore(){const m=document.querySelector(".toast.ach .achmore");if(m)m.textContent=ACHQ.length?`${ACHQ.length} more waiting`:"";}
 function fileAch(el){const ids=(el.dataset.ach||"").split(",").filter(Boolean);if(!ids.length||!player)return;
-  player.achLater=[...new Set((player.achLater||[]).concat(ids))].slice(-60);store.savePlayer(player).catch(writeFailed);renderAchInbox();}
+  player.achLater=[...new Set((player.achLater||[]).concat(ids))].slice(-60);persist();renderAchInbox();}
 function renderAchInbox(){const b=$("achInbox");if(!b)return;const n=(player&&player.achLater||[]).length;b.hidden=!n;b.innerHTML=`🏆<span class="num">${n}</span>`;
   b.setAttribute("aria-label",`${n} achievement${n===1?"":"s"} saved to read later`);}
 function openAchInbox(){
@@ -12717,7 +12673,7 @@ function openAchInbox(){
       <button class="btn ghost sm" type="button" data-achread="${esc(a.id)}">Done</button></div>`).join("")
       +`<div class="acts" style="justify-content:flex-end"><button class="btn sm" type="button" id="achAll">Mark all read</button></div>`
       :`<p class="muted">Nothing saved. Tap "Later" on an achievement to keep it here.</p>`}</div>`;
-  const done=ids=>{player.achLater=(player.achLater||[]).filter(x=>!ids.includes(x));store.savePlayer(player).catch(writeFailed);renderAchInbox();if(!player.achLater.length)o.remove();else openAchInbox();};
+  const done=ids=>{player.achLater=(player.achLater||[]).filter(x=>!ids.includes(x));persist();renderAchInbox();if(!player.achLater.length)o.remove();else openAchInbox();};
   $("achClose").onclick=()=>o.remove();
   o.querySelectorAll("[data-achread]").forEach(b=>b.onclick=()=>done([b.dataset.achread]));
   const all=$("achAll");if(all)all.onclick=()=>done((player.achLater||[]).slice());
@@ -12836,7 +12792,7 @@ function setupForm(){
     if(err){box.textContent=err;box.hidden=false;return;}
     showAdded(ui.lastAdded,q.title,from);
     if(statTouched){prefs.stat=q.stat;savePrefs();}
-    if(statTouched||estTouched){learnQuest(q.title,{stat:statTouched?q.stat:null,est:estTouched?q.est:0});store.savePlayer(player).catch(writeFailed);}
+    if(statTouched||estTouched){learnQuest(q.title,{stat:statTouched?q.stat:null,est:estTouched?q.est:0});persist();}
     aiSort(ui.lastAdded,q.habit?aiFields.filter(x=>x!=="effort"):aiFields);
     box.hidden=true;$("q-title").value="";$("q-due").value="";$("q-rep").value="none";$("q-routine").checked=true;$("q-habitAt").value="";
     estTouched=effTouched=statTouched=dueTouched=repTouched=false;lastGuess=null;$("autoLine").innerHTML="";ideaIdx++;setTimeout(renderIdeas,600);
@@ -13383,7 +13339,7 @@ function partyListen(code){
     const d=s.exists?s.data():null;
     if(!d||!(d.members||[]).includes(me)){
       if(s.metadata&&s.metadata.fromCache)return;
-      partyStop();player.party=null;player.pbuff=null;store.savePlayer(player).catch(writeFailed);
+      partyStop();player.party=null;player.pbuff=null;persist();
       toast("You're no longer in that party.");render();return;}
     mine.doc=d;partyTick();render();},e=>partyErr(e)));
   mine.unsub.push(base.collection("cards").onSnapshot(s=>{if(party!==mine)return;
@@ -13449,7 +13405,7 @@ async function giftAct(g,status){clearUndo(); // the receiver: claim a gift, or 
     coreSnd.reveal(it?it.rar:"rare");
     toast(`<span class="big">${esc(from)} ${status==="claimed"?"sent you a gift":"traded with you"}</span> ${esc(it?it.n:"An item")}${status==="accepted"?` for your ${esc(itemOf(g.want).n)}`:""}${r!=="new"?". You already have one":""}.`,"lvl",r==="new"?()=>{setTab("loot");}:null,r==="new"?"See it":null);
   }else toast(`You declined ${from}'s trade.`);
-  store.savePlayer(player).catch(writeFailed);render();checkAch();
+  persist();render();checkAch();
 }
 async function giftSettle(g){ // the sender: the other side answered a trade
   if(giftBusy(g.id))return;setBusy(g.id,true);
@@ -13459,20 +13415,20 @@ async function giftSettle(g){ // the sender: the other side answered a trade
   if(g.status==="accepted"){const r=receiveItem(g.want);coreSnd.reveal(w?w.rar:"rare");bump("trades");
     toast(`<span class="big">Trade done</span> ${esc(nm)} took your ${esc(it.n)} for their ${esc(w.n)}${r!=="new"?". You already had one":""}.`,"lvl");}
   else{receiveItem(g.item,true);toast(`${nm} declined your trade. Your ${it.n} is back in your backpack.`);}
-  store.savePlayer(player).catch(writeFailed);render();checkAch();
+  persist();render();checkAch();
 }
 async function giftCancel(id){clearUndo();
   const g=(party&&party.gifts||[]).find(x=>x.id===id);if(!g||g.from!==myUid()||g.status!=="open"||giftBusy(id))return;setBusy(id,true);
   try{await giftRef(id).update({status:"cancelled",done:true});}catch(e){setBusy(id,false);toast("Couldn't cancel: they may have just answered it.","bad");render();return;}
-  setBusy(id,false);markGifted(id);receiveItem(g.item,true);store.savePlayer(player).catch(writeFailed);render();toast(`Offer cancelled. Your ${itemOf(g.item).n} is back.`);
+  setBusy(id,false);markGifted(id);receiveItem(g.item,true);persist();render();toast(`Offer cancelled. Your ${itemOf(g.item).n} is back.`);
 }
 async function giftSend(id,to,want){clearUndo();
   if(!party||!fb)return;const it=itemOf(id);if(!it||!partyMembers().includes(to)||to===myUid())return;
   if(!takeItem(id)){toast("You don't have that item.","bad");return;}
   const gid="g"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-  store.savePlayer(player).catch(writeFailed);render();
+  persist();render();
   const doc={from:myUid(),fromName:String(player.name||"Crawler").slice(0,40),to,item:id,want:want||null,kind:want?"trade":"gift",status:"open",at:Date.now()};
-  try{await giftRef(gid).set(doc);}catch(e){receiveItem(id,true);store.savePlayer(player).catch(writeFailed);render();toast("Couldn't send that. It's back in your backpack.","bad");console.warn("gift send",e&&e.code);return;}
+  try{await giftRef(gid).set(doc);}catch(e){receiveItem(id,true);persist();render();toast("Couldn't send that. It's back in your backpack.","bad");console.warn("gift send",e&&e.code);return;}
   const nm=memberName(to);
   if(!want){bump("giftsOut");partyPost("gift",`gave ${nm} a ${RARITY[it.rar].n} item: ${it.n}`);toast(`Sent your ${it.n} to ${nm}.`);}
   else toast(`Trade offer sent to ${nm}: your ${it.n} for their ${itemOf(want).n}.`);
@@ -13575,7 +13531,7 @@ function partyTick(){
   if(!player.pbuff||player.pbuff.d!==td){
     const r=partyBuffCalc();player.pbuff={d:td,on:r.on,done:r.done,of:r.of};
     if(r.on){bump("pbuffs");setTimeout(()=>{toast(`<span class="big">Party buff</span> Everyone showed up yesterday. +${Math.round(PARTY_BUFF*100)}% XP on every quest today.`,"lvl");checkAch();},1500);}
-    store.savePlayer(player).catch(writeFailed);
+    persist();
   }
   partyRaidCheck();
 }
@@ -13606,7 +13562,7 @@ function partyRaidCheck(){
     if(raid2(w)&&!(player.raidSeen&&player.raidSeen[w])&&!(player.praid&&player.praid[w])&&raidState(w).dead){
       player.raidSeen=Object.assign({},player.raidSeen||{},{[w]:Date.now()});for(const k of Object.keys(player.raidSeen))if(k<addDays(wk,-42))delete player.raidSeen[k];ch=true;}
   }
-  if(ch)store.savePlayer(player).catch(writeFailed);
+  if(ch)persist();
   for(const w of [lw,wk]){
     if(player.praid&&player.praid[w])continue;
     const r=raidState(w);if(!r.dead||!(r.per[me]>0))continue;   // you get the loot if you landed at least one hit
@@ -13614,7 +13570,7 @@ function partyRaidCheck(){
     for(const k of Object.keys(player.praid))if(k<addDays(wk,-28))delete player.praid[k];
     const box=giveBox("gold",`Party raid: ${r.boss.n}`);
     partyPost("raid",`The party defeated ${r.boss.n}!`,"raid-"+w);
-    store.savePlayer(player).catch(writeFailed);
+    persist();
     setTimeout(()=>{SFX.play("reveal","legendary");toast(`<span class="big">${esc(r.boss.n)} defeated</span> Your party took down this week's raid boss. A Gold Box is waiting for you.`,"lvl",()=>goBoxes(),"To the Safe Room");checkAch(["partyraid"]);},900);
   }
 }
@@ -13655,7 +13611,7 @@ function partyFail(e){
 }
 async function partyEnter(code,created){
   player.party={code,joined:Date.now()};player.pbuff=null;prefs.partySeen=Date.now();savePrefs();
-  store.savePlayer(player).catch(writeFailed);
+  persist();
   partyListen(code);
   partyPost("join",created?"started the party":"joined the party");
   ui.partyErr=null;ui.ptCode="";ui.ptName="";
@@ -13699,7 +13655,7 @@ async function partyLeave(){
     player.party=null;player.pbuff=null;partyStop();
     await fb.fs.doc(`parties/${code}/cards/${me}`).delete();
     await fb.fs.doc(`parties/${code}`).update({members:firebase.firestore.FieldValue.arrayRemove(me)});
-    store.savePlayer(player).catch(writeFailed);
+    persist();
     toast("You left the party. Your own progress is untouched.");
   }catch(e){partyFail(e);player.party=was;}
   ui.partyBusy=false;ui.partyLeaveAsk=false;render();
@@ -13714,7 +13670,7 @@ function partyCheer(id){
   const on=!(it.cheers||{})[me];
   it.cheers=Object.assign({},it.cheers||{});if(on)it.cheers[me]=true;else delete it.cheers[me];render();
   fb.fs.doc(`parties/${party.code}/feed/${id}`).update({["cheers."+me]:on?true:firebase.firestore.FieldValue.delete()}).catch(e=>console.warn("cheer",e&&e.code));
-  if(on){bump("cheers");SFX.play("coin");checkAch();store.savePlayer(player).catch(writeFailed);}
+  if(on){bump("cheers");SFX.play("coin");checkAch();persist();}
 }
 function partyNudge(uid){
   if(!party)return;const td=today();
@@ -13722,7 +13678,7 @@ function partyNudge(uid){
   player.nudged={d:td,u:nd.u.concat(uid)};const c=party.cards[uid];
   const habitOnly=c&&c.hb&&c.hb.left&&(c.days||{})[td]; // they've played today, but a habit's still waiting
   partyPost("nudge",`nudged ${c?c.name:"a crewmate"}: ${habitOnly?HABIT_NUDGES[Math.floor(Math.random()*HABIT_NUDGES.length)]:NUDGE_LINES[Math.floor(Math.random()*NUDGE_LINES.length)]}`,null,{to:uid});
-  store.savePlayer(player).catch(writeFailed);toast(`Nudge sent to ${c?c.name:"your crewmate"}.`);render();
+  persist();toast(`Nudge sent to ${c?c.name:"your crewmate"}.`);render();
 }
 function partyInvite(){
   if(!party)return;const link=location.origin+location.pathname+"?join="+party.code;
@@ -13983,9 +13939,9 @@ function raidStep(){
 }
 function rfRally(){const r=rfState();if(!r)return null;let best=r.rally&&r.rally.wk===r.wk?Object.assign({who:"You",mine:true},r.rally):null;
   for(const c of rfCrew())if(c.rally&&c.rally.wk===r.wk&&(!best||c.rally.at>best.at))best=Object.assign({who:c.name},c.rally);return best;}
-function rfSetTarget(cell){const r=rfState();if(!r)return;r.tgt=cell;store.savePlayer(player).catch(writeFailed);partyPublish();render();}
+function rfSetTarget(cell){const r=rfState();if(!r)return;r.tgt=cell;persist();partyPublish();render();}
 function rfPlantRally(){const r=rfState();if(!r)return;r.rally={cell:r.pos,at:Date.now(),wk:r.wk};partyPost("rally","planted a rally flag on the raid floor");
-  store.savePlayer(player).catch(writeFailed);partyPublish(true);render();toast("Rally flag planted. Your crew can tap Join rally to head your way.");}
+  persist();partyPublish(true);render();toast("Rally flag planted. Your crew can tap Join rally to head your way.");}
 function rfColor(uid){const i=partyMembers().indexOf(uid);return RF_COLORS[(i<0?0:i)%RF_COLORS.length];}
 function raidFloorHTML(){
   const r=rfState();if(!r)return "";
@@ -14036,7 +13992,7 @@ function wireRaidFloor(el){
 /* ---------- Party: inspect a crewmate, party chat ----------
    Inspect shows a crewmate's worn gear, backpack and pet from their party card, using the shared item catalog
    for names and properties. Chat lives in parties/{code}/chat: members post as themselves and can delete their own. */
-function rfClearRally(){const r=rfState();if(!r||!r.rally)return;r.rally=null;store.savePlayer(player).catch(writeFailed);partyPublish(true);render();toast("Rally flag removed.");}
+function rfClearRally(){const r=rfState();if(!r||!r.rally)return;r.rally=null;persist();partyPublish(true);render();toast("Rally flag removed.");}
 function openInspect(uid){ui.inspect=uid;ui.inspectItem=null;renderInspect();}
 function closeInspect(){ui.inspect=null;const o=$("inspWrap");if(o)o.remove();}
 function renderInspect(){
@@ -14089,7 +14045,7 @@ function partyChatReact(id,kind){
   const on=(m.reacts||{})[me]!==kind;
   m.reacts=Object.assign({},m.reacts||{});if(on)m.reacts[me]=kind;else delete m.reacts[me];ui.reactOpen=null;render();
   fb.fs.doc(`parties/${party.code}/chat/${id}`).update({["reacts."+me]:on?kind:firebase.firestore.FieldValue.delete()}).catch(e=>{console.warn("react",e&&e.code);toast("That reaction didn't stick. Try again.","bad");});
-  if(on){bump("reacts");SFX.play("tick");checkAch();store.savePlayer(player).catch(writeFailed);}
+  if(on){bump("reacts");SFX.play("tick");checkAch();persist();}
 }
 function reactRow(m,me){
   const rs=m.reacts||{},mineK=rs[me],mine=m.uid===me;
@@ -14358,15 +14314,15 @@ function worship(id){
   const G=godOf(id);if(!G||!godsUnlocked())return;const old=godState();
   if(old&&old.id!==id){player.wrath={god:old.id,until:addDays(today(),WRATH_DAYS-1)};bump("renounced");pushEvent(`Renounced ${godOf(old.id).n}. Their wrath follows.`,true);}
   player.god={id,favor:old&&old.id===id?old.favor:0,since:today()};player.godDay=today();player.godTick=today();ui.godPick=null;ui.godRenounce=false;
-  pushEvent(`Began worshipping ${G.n}`);bump("worship");store.savePlayer(player).catch(writeFailed);render();
+  pushEvent(`Began worshipping ${G.n}`);bump("worship");persist();render();
   SFX.play("reveal","rare");toast(`<span class="big">${esc(G.n)}</span> accepts your worship. ${esc(G.line)}`,"lvl");setTimeout(()=>checkAch(),600);
   try{say("god",{god:G.n});}catch(e){}
 }
 function renounce(){const g=godState();if(!g)return;const G=godOf(g.id);player.wrath={god:g.id,until:addDays(today(),WRATH_DAYS-1)};player.god=null;ui.godRenounce=false;
-  bump("renounced");pushEvent(`Renounced ${G.n}. Their wrath follows.`,true);store.savePlayer(player).catch(writeFailed);render();
+  bump("renounced");pushEvent(`Renounced ${G.n}. Their wrath follows.`,true);persist();render();
   toast(`You renounced ${esc(G.n)}. ${esc(G.sponsor)} has been notified. Expect ${WRATH_DAYS} days of wrath.`,"bad");setTimeout(()=>checkAch(),600);}
 function makeOffering(){const g=godState();if(!g||player.offeredOn===today())return;const cost=Math.max(25,Math.round(player.gold*.1));if(player.gold<cost)return;
-  player.gold-=cost;player.offeredOn=today();addFavor(8);SFX.play("coin");store.savePlayer(player).catch(writeFailed);render();toast(`You offer ${cost} gold to ${esc(godOf(g.id).n)}. +8 favor.`);}
+  player.gold-=cost;player.offeredOn=today();addFavor(8);SFX.play("coin");persist();render();toast(`You offer ${cost} gold to ${esc(godOf(g.id).n)}. +8 favor.`);}
 function godSigil(id,size){const s=size||48,K="#111",G=godOf(id),c=G?G.color:"#888";const P={
   hermes:`<path d="M14 34 L34 34 L36 28 L22 26 Z" fill="${c}" stroke="${K}" stroke-width="2"/><path d="M20 26 Q14 14 6 16 Q14 18 16 24 Q10 18 4 22 Q12 22 16 28 Z" fill="#fff" stroke="${K}" stroke-width="1.6"/>`,
   tyr:`<path d="M24 6 L28 10 L26 32 L22 32 L20 10 Z" fill="${c}" stroke="${K}" stroke-width="2"/><path d="M14 32 L34 32 L34 35 L14 35 Z" fill="#8a7a6a" stroke="${K}" stroke-width="2"/><path d="M22 35 L26 35 L26 42 L22 42 Z" fill="#7a4a26" stroke="${K}" stroke-width="2"/>`,
@@ -14412,6 +14368,35 @@ function renderGods(){
 
 /* ---------- Boot ---------- */
 /* Tap a panel's title to fold it away; remembered per device. */
+/* Pop-up manners, for every dialog at once (v3.27.0). Each dialog closes itself on Escape, so one Escape over a card
+   opened from Settings used to close both. Now, with two or more open, Escape closes only the top one (by pressing
+   its close button). Tab stays inside the top dialog, and when a dialog closes, focus goes back to where it was. */
+(function popupManners(){
+  // no layout reads here: a dialog counts as open when it's in the page and not inside something hidden
+  const open=()=>[...document.querySelectorAll('[aria-modal="true"]')].filter(d=>!d.closest("[hidden]")&&d.style.display!=="none");
+  const closer=d=>d.querySelector('[data-hx],[data-close],button[id$="Close"],button[aria-label^="Close" i]');
+  addEventListener("keydown",e=>{
+    const ds=open();if(!ds.length)return;const top=ds[ds.length-1];
+    if(e.key==="Escape"&&ds.length>1){const c=closer(top);if(c){e.preventDefault();e.stopImmediatePropagation();c.click();}return;}
+    if(e.key!=="Tab")return;
+    const f=[...top.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x=>x.getClientRects().length);
+    if(!f.length)return;const first=f[0],last=f[f.length-1],a=document.activeElement;
+    if(!top.contains(a)){e.preventDefault();first.focus();return;}
+    if(e.shiftKey&&a===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&a===last){e.preventDefault();first.focus();}
+  },true);
+  // Remember what had focus when a dialog opened; give it back when that dialog goes away.
+  const back=[];let n=0;
+  const mo=new MutationObserver(()=>{const ds=open();
+    if(ds.length>n){const a=document.activeElement;back.push(a&&a!==document.body&&!ds[ds.length-1].contains(a)?a:null);}
+    else if(ds.length<n){while(back.length>ds.length){const el=back.pop();
+      if(el&&el.isConnected&&(document.activeElement===document.body||!document.activeElement))try{el.focus({preventScroll:true});}catch(err){}}}
+    n=ds.length;});
+  // Watch only what can open or close a dialog: things added to or removed from <body>, and the built-in dialogs' hidden flag.
+  const watch=()=>{mo.observe(document.body,{childList:true});
+    document.querySelectorAll('[aria-modal="true"]').forEach(d=>{let w=d;while(w&&w!==document.body&&!w.hasAttribute("hidden"))w=w.parentElement;
+      if(w&&w!==document.body&&!w.__pm){w.__pm=1;mo.observe(w,{attributes:true,attributeFilter:["hidden"]});}});};
+  if(document.body)watch();else addEventListener("DOMContentLoaded",watch);
+})();
 function initPanelFolds(){
   const fold=prefs.fold=prefs.fold||{};
   document.querySelectorAll("main section.panel").forEach(sec=>{
