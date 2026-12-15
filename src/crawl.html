@@ -1916,7 +1916,7 @@ h2{font-size:17px}
 /* Phone chrome (v3.30.0): one dock at the bottom (the belt row sits on top of the tab row), the ticker only when
    there's news, and a top bar with just the bell and the gear. */
 @media (max-width:860px){
-  .mast #sndBtn,.mast #achInbox{display:none!important}
+  .mast #achInbox{display:none!important} /* sound stays in the top bar (Mat asked for it back) */
   .ticker{top:0;bottom:auto;height:calc(32px + env(safe-area-inset-top,0px));padding-bottom:0;padding-top:env(safe-area-inset-top,0px);border-top:0;border-bottom:1px solid var(--line-2);transform:translateY(-100%);transition:transform .35s ease;z-index:12;box-shadow:0 6px 18px #0009}
   body.tk-up .ticker{transform:none}
   .tabbar{bottom:0;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));background:#14100c;border-top:1px solid var(--line-2)}
@@ -12293,7 +12293,7 @@ function renderTabs(){
    with every deploy that players would notice. */
 const CHANGELOG=[
   {v:"3.30.0",d:"2026-12-14",t:"A cleaner table",items:["One set of drawn icons everywhere instead of emoji, so the app looks the same on every phone and stays in ink and gold.",
-    "On phones, one dock at the bottom: your belt sits on top of the tabs. The news ticker only drops down from the top when there's a new headline. The top bar is just the bell and the gear (trophies to read are inside the bell; sound is in Settings).",
+    "On phones, one dock at the bottom: your belt sits on top of the tabs. The news ticker only drops down from the top when there's a new headline. The top bar is just the bell, sound and the gear (trophies to read are inside the bell).",
     "Quest cards are simpler: the title, one line of details (\"Elite · 45 min · INT · due today\") and the XP in gold. Overdue quests keep their red tag.",
     "Easier reading: fewer text sizes, small print made bigger, and dim grey text brightened.",
     "The Hero tab folds your attributes away; Settings has sections (Quests, Look & sound, Alerts, Account, Help) and a search box.",
