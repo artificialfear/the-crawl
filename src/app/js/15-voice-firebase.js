@@ -908,7 +908,7 @@ function partyInvite(){
    every device writes to the same calendar. Event ids are derived from quest ids, so a sync is an idempotent upsert:
    open dated quests (not habits) become all-day events on their due date; done or deleted ones are removed.
    Setup: GCAL_CLIENT_ID is the OAuth web client id from the Google Cloud project (see HANDOFF.md). */
-const GCAL_CLIENT_ID="";
+const GCAL_CLIENT_ID="804200374000-2qmsg291ubop41snvno9meklq7s6ur77.apps.googleusercontent.com";
 const GCAL={tok:null,exp:0,busy:false,err:"",last:0,timer:null,lib:null};
 const gcalClientId=()=>GCAL_CLIENT_ID||(prefs.gcalId||"").trim();
 const gcalEvId=id=>"cr"+[...String(id)].map(c=>c.charCodeAt(0).toString(16).padStart(2,"0")).join("");
