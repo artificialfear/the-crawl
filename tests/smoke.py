@@ -296,9 +296,11 @@ def main():
             pg, errs = page(360, 740)
             pg.evaluate(SETUP)
             E(pg, "setTab('quests');render()")
-            under = pg.evaluate("""()=>{const hb=document.getElementById('hotbar');if(!hb||hb.hidden)return 'no hotbar';const h=hb.getBoundingClientRect(),bad=[];
-              document.querySelectorAll('#board .quest [data-done],#board .quest [data-menu]').forEach(b=>{const r=b.getBoundingClientRect(),x=r.left+r.width/2;if(x>h.left&&x<h.right)bad.push(b.getAttribute('aria-label'));});return bad.join(', ');}""")
-            check("360px: hotbar clear of quest buttons", not under, under)
+            # since v3.30.0 the belt is a row of the bottom dock: the page leaves room so the last quest's buttons scroll clear of it
+            E(pg, "scrollTo(0,document.documentElement.scrollHeight)"); pg.wait_for_timeout(300)
+            under = pg.evaluate("""()=>{const hb=document.getElementById('hotbar');if(!hb||hb.hidden)return 'no hotbar';const h=hb.getBoundingClientRect(),q=[...document.querySelectorAll('#board .quest [data-done]')].pop();
+              if(!q)return 'no quests';const r=q.getBoundingClientRect();return r.bottom<=h.top+1?'':`last Complete button bottom ${Math.round(r.bottom)} > dock top ${Math.round(h.top)}`}""")
+            check("360px: the last quest scrolls clear of the bottom dock", not under, under)
             one = pg.evaluate("()=>__ev(\"(()=>{const ids=Object.keys(SPELLS).slice(0,3);player.spells=ids;player.prep=ids;player.mp=45;ui.hbHtml=null;renderHotbar();const hb=$('hotbar');return hb.offsetHeight<80&&!!hb.querySelector('.hb-scroll');})()\")")
             check("360px: hotbar is one swipeable row even with spells", one)
             pg.evaluate("()=>__ev(\"document.querySelector('[data-hbfold]').click()\")")
@@ -416,7 +418,7 @@ def main():
             E(pg, "setTab('quests');render();window.__said='remind me to call mom tomorrow 15 minutes'"); pg.click("#micBtn"); pg.wait_for_timeout(300)
             va = E(pg, "(t=>[t.title,t.due===addDays(today(),1),t.est].join(','))(tasks.find(x=>x.id===ui.lastAdded))")
             check("voice: a spoken quest is added with its date and time", va == "Call mom,true,15", va)
-            n0 = E(pg, "tasks.length"); E(pg, "[...document.querySelectorAll('#toasts .toast')].find(x=>x.textContent.includes('🎤')).querySelector('button').click()")
+            n0 = E(pg, "tasks.length"); E(pg, "[...document.querySelectorAll('#toasts .toast')].find(x=>x.querySelector('.ic-mic')).querySelector('button').click()")
             check("voice: Undo removes the spoken quest", E(pg, "tasks.length") == n0 - 1)
             E(pg, "window.__said=\"what's due today\""); pg.click("#micBtn"); pg.wait_for_timeout(300)
             vq = E(pg, "[!!$('voiceWrap'),tasks.length].join()")
@@ -536,6 +538,30 @@ def main():
             E(pg, "openGear()"); pg.wait_for_timeout(200)
             check("speed: changelog built when Settings opens", E(pg, "document.querySelectorAll('#changelog details').length") > 10)
             check("speed checks: no page errors", not errs, "; ".join(errs[:2]))
+            pg.close()
+
+            # ---- v3.30.0 streamlining: icons, dock, quest details, settings sections, card table ----
+            pg, errs = page(390, 844)
+            pg.evaluate(SETUP)
+            E(pg, "setTab('quests');render()"); pg.wait_for_timeout(300)
+            ic1 = E(pg, "(()=>{const h=document.getElementById('histBtn'),g=document.getElementById('gearBtn');return [!!h.querySelector('svg.ic-bell'),!/🔔/.test(h.textContent),!!g.querySelector('svg.ic-gear'),!!document.querySelector('.tabbar svg.ic-swords')].join(',')})()")
+            check("icons: header and tabs use drawn icons, not emoji", ic1 == "true,true,true,true", ic1)
+            ic2 = E(pg, "(()=>{const d=document.createElement('div');d.innerHTML='<span title=\"🏆 x\">🏆 3</span>';return [!!d.querySelector('svg.ic-trophy'),d.firstChild.getAttribute('title')==='🏆 x'].join(',')})()")
+            check("icons: emoji become icons in text, never inside attributes", ic2 == "true,true", ic2)
+            dk = E(pg, "(()=>{const s=getComputedStyle,tk=document.querySelector('.ticker').getBoundingClientRect(),snd=document.getElementById('sndBtn');return [tk.bottom<=1,s(snd).display==='none'].join(',')})()")
+            check("phone dock: the ticker rests out of sight and the top bar is just bell and gear", dk == "true,true", dk)
+            qm = E(pg, "(()=>{const c=document.querySelector('#board .quest:not(.receipt)');return [!!c.querySelector('.qmeta'),!c.querySelector('.chips')].join(',')})()")
+            check("quest cards: one line of details instead of chips", qm == "true,true", qm)
+            sn = E(pg, "(()=>{openGear();const nav=document.querySelector('#gearWrap .setnav');nav.querySelector('[data-sg=\"look\"]').click();const vis=[...document.querySelectorAll('#gearWrap .geardlg>section.panel')].filter(x=>!x.hidden).map(x=>x.getAttribute('aria-label'));const i=nav.querySelector('input');nav.querySelector('[data-sg=\"all\"]').click();i.value='backup';i.dispatchEvent(new Event('input'));const v2=[...document.querySelectorAll('#gearWrap .geardlg>section.panel')].filter(x=>!x.hidden).length;closeGear();return vis.join('|')+' / '+v2})()")
+            check("settings: sections and search narrow the list", set(sn.split(" / ")[0].split("|")) == {"Table effects","Sound","Install the app"} and 1 <= int(sn.split(" / ")[1]) <= 2, sn)
+            fr = E(pg, "(()=>{lootIconSVG('k1');return ICON_BOX.k1!==undefined})()")
+            check("art: icons are measured and framed the same way", fr)
+            pg.set_viewport_size({"width": 1600, "height": 900}); E(pg, "ui.vw=1600;tableLayout()"); pg.wait_for_timeout(200)
+            wd = E(pg, "(()=>{const d=document.getElementById('deckCol');return [!!d,d&&d.contains(document.getElementById('bossPanel')),d&&!!d.querySelector('.mappanel')].join(',')})()")
+            pg.set_viewport_size({"width": 1000, "height": 900}); E(pg, "ui.vw=1000;tableLayout()"); pg.wait_for_timeout(200)
+            nb = E(pg, "(()=>[!document.getElementById('deckCol'),document.querySelector('.col.main').contains(document.getElementById('bossPanel')),!!document.querySelector('.col.main .mappanel')].join(','))()")
+            check("card table: wide screens put the boss and map on the right, and put them back", wd == "true,true,true" and nb == "true,true,true", f"{wd} | {nb}")
+            check("streamlining: no page errors", not errs, "; ".join(errs[:2]))
             pg.close()
 
             # ---- v3.29.0 art overhaul: card draw, workbench patterns, character card, weekly reading ----
@@ -660,7 +686,7 @@ def main():
             h4 = E(pg, "(()=>{const t=tasks.find(x=>x.title==='Brush teeth');t.chain=2;const hb=()=>(player.boxes||[]).filter(b=>/^Habit:/.test(b.from||'')).length,b0=hb();completeQuest(t.id);return [hb()-b0,tasks.find(x=>x.id===t.id).habit.paid,!!document.querySelector('.habit .habit-dots')].join(',')})()")
             check("habit: 3 in a row pays a box once, card shows the dots", h4 == "1,3,true", h4)
             sec = E(pg, "addQuest({title:'Take out trash',effort:2,est:10,stat:'STR',rec:{type:'daily'}});setTab('quests');render();[...document.querySelectorAll('#board summary .label')].map(x=>x.textContent.split(' ·')[0]).join('|')")
-            check("board: separate Habits and Routines sections", "🥚 Habits" in sec and "🔁 Routines" in sec, sec)
+            check("board: separate Habits and Routines sections", "Habits" in sec and "Routines" in sec, sec)
             check("habits: no page errors", not errs, "; ".join(errs[:2]))
             pg.close()
 
@@ -686,7 +712,7 @@ def main():
             bad = E(pg, """(()=>{const out=[];for(const r of [null,...RACE_ALL.map(x=>x.id)])for(const c of [null,...CLASSES.map(x=>x.id)])
               for(const st of ['cel','ink','flat']){try{const v=avatarSVG(Object.assign({},wearing(player),{look:player.look,race:r,cls:c,style:st}));if(!v.includes('</svg>'))out.push(r+'/'+c);}catch(e){out.push(r+'/'+c+':'+e.message);}}return out.join('; ')})()""")
             check("avatar: every race and class draws in every style", not bad, bad[:200])
-            diff = E(pg, "avatarSVG({look:{},race:'goblin'}).includes(raceSkin('goblin',1))&&!avatarSVG({look:{}}).includes(raceSkin('goblin',1))&&avatarSVG({look:{},cls:'bard'}).includes(CLASS_LOOK.bard[0])")
+            diff = E(pg, "(T=>avatarSVG({look:{},race:'goblin'}).includes(T(raceSkin('goblin',1)))&&!avatarSVG({look:{}}).includes(T(raceSkin('goblin',1)))&&avatarSVG({look:{},cls:'bard'}).includes(T(CLASS_LOOK.bard[0])))(toneHex)")  # colours are toned since v3.30.0
             check("avatar: race and class change the drawing", diff)
             E(pg, "player.cls='bard'")
             check("party card carries race and class", E(pg, "(()=>{const c=myCard();return c.race==='human'&&c.cls==='bard'})()"))

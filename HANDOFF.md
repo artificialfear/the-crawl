@@ -2,7 +2,19 @@
 
 Read this first. Everything needed to keep building lives in this repo.
 
-## Latest session (2026-12-14, v3.29.0: art overhaul + workbench patterns)
+## Latest session (2026-12-14, v3.30.0: streamlining)
+- **State:** v3.30.0 live, smoke 154/0, one release + one changelog entry.
+- **Icons:** top-level (outside the IIFE) `IC`, `ic(name)`, `EMO_IC`, `emo2ic()`. `Element.prototype.innerHTML` and `insertAdjacentHTML` are wrapped so mapped emoji in TEXT (never inside a tag) become icons; a boot TreeWalker swaps the page's static markup. Chat reactions are not mapped. Tests should look for `svg.ic-<name>`, not emoji text.
+- **Phone chrome:** ≤860px: hotbar is a full-width row above the tab bar (`bottom: var(--tbh)`), ticker is a top ribbon hidden until `tickerWake()` (sayText) adds `body.tk-up` for 15 s (not in the first 12 s after load); `#sndBtn`/`#achInbox` hidden, bell badge counts history + achLater, history panel has a trophies button (`data-hxach`).
+- **Quest cards:** `qMeta()` builds one `.qmeta` line; the `.chips` row is gone (overdue keeps `.chip.over`).
+- **Type scale:** all CSS/inline font sizes mapped to 12/14/17/20/26 (≥32 kept; <10 kept; shorthand <12 kept for badges). `--faint` brightened.
+- **Hero/Settings:** `#statBox` details (prefs.statsOpen). `settingsNav()` adds `.setnav` (search + `SET_GROUPS`, `SET_OF` by panel aria-label) on first openGear.
+- **Show:** `.live` is "🕯 On air" (candle icon), viewers use the tally icon ("N watching"), `.tk-tag` gold ribbon.
+- **Card table:** `tableLayout()` at ≥1440px moves #bossPanel, #mobAlert, #rivalAlert and the map into `aside#deckCol` (sticky); moved back when narrower. `body.wide`.
+- **Art:** `toneArt()/toneHex()` tone every avatar colour (desaturate ~34%, warm 8%; near-black kept). `iconFrame(svg,id)` measures each item drawing once (`ICON_BOX`) and scales/centres to 74 units. `.invcell::before` card frame with `--rc` rarity pips. k8 tint fixed.
+- **Effects:** `prefs.fx` auto/full/lite, `fxProbe()` (deviceMemory/cores, else 150-frame sample after 4 s) sets `prefs.fxAuto`; `body.lite` drops candle + grain. Grain now only on panels/recap/vcard/settings.
+
+## Previous session (2026-12-14, v3.29.0: art overhaul + workbench patterns)
 - **State:** v3.29.0 live, smoke 146/0. Shipped as one release (Mat's choice).
 - **Loot boxes:** `crateSVG`/`cogSVG`/`crateMech`/`CRATE` are gone. `BOX_ART` + `boxArtSVG(tier,ico)` draw the vessels (engraved, wax seal `.tb-seal`); `boxIconSVG` = `boxArtSVG(t,true)`; `cardBackSVG(tier)`; `RAR_EDGE` rarity edge colours. `showBoxOpen(tier,res,item,dupe,quip,extras)` stages `.drawstage` classes s1 (seal cracks, 950 ms), s2 (vessel sinks, card rises, 1300), s3 (card turns, ~2050); tap skips. Extras from `openBox` are drawn on the reveal (`.db-x`), no toast.
 - **Engraving:** `woodDefs` patterns a/b are now hatch lines; PAPER/RAYC/INK/BONE/RED are parchment/ink; `RAR_BG` tinted parchment; comicize stroke ×1.25. Mobs: `ENGRAVE_DEFS` + `engraveOver()` in `mobArtImg` (hatch masked by the drawing's darkness; once per kind). Pet den and consumable tiles re-coloured. Item art was already woodcut-style, so this is a restyle, not a redraw; mobs/pets keep their drawings.
