@@ -781,6 +781,15 @@ def main():
             check("save shape: no page errors", not errs, "; ".join(errs[:2]))
             pg.close()
 
+            # ---- phones: the page can't be zoomed or panned off the bottom dock ----
+            pg, errs = page(390, 760)
+            pg.evaluate(SETUP)
+            r = E(pg, """const m=document.querySelector('meta[name=viewport]').content;const res=[];
+              for(const t of ['quests','hero','loot','show','safe','party']){setTab(t);render();res.push(document.documentElement.scrollWidth<=innerWidth)}
+              [/user-scalable=no/.test(m),/interactive-widget=resizes-content/.test(m),getComputedStyle(document.documentElement).overflowX,res.every(Boolean)].join()""")
+            check("phones: no zoom drift, keyboard resizes the page, no sideways overflow on any tab", r == "true,true,clip,true", r)
+            pg.close()
+
             # ---- v3.31.0: repeats, snooze, insights, review, crafting, parchment, calendar ----
             pg, errs = page()
             pg.evaluate(SETUP)
