@@ -667,6 +667,18 @@ def main():
             check("day end: no page errors", not errs, "; ".join(errs[:2]))
             pg.close()
 
+            # ---- TARS marks a quest done: tarsDone on the quest → the app finishes it with completeQuest (XP counts) ----
+            pg = b.new_page(viewport={"width": 390, "height": 844}); errs = []
+            pg.on("pageerror", lambda e: errs.append(str(e)))
+            pg.goto(url); pg.wait_for_timeout(2000); pg.evaluate(SETUP)
+            E(pg, "$('toasts').style.display='none';prefs.showMode='quick';addQuest({title:'Mow the lawn',effort:3,est:45,stat:'STR',due:null,rec:null});"
+                  "const t=tasks.find(x=>x.title==='Mow the lawn');window.__xp0=player.xp;t.tarsDone=Date.now();tarsFinish();")
+            pg.wait_for_timeout(1500)
+            tf = E(pg, "(()=>{const t=tasks.find(x=>x.title==='Mow the lawn');return [!t||t.done,player.xp>window.__xp0,!!(t&&t.tarsDone)].join(',')})()")
+            check("TARS finish: a flagged quest is completed by the app, XP counts, flag cleared", tf == "true,true,false", tf)
+            check("TARS finish: no page errors", not errs, "; ".join(errs[:2]))
+            pg.close()
+
             # ---- habits: x2 XP the first week at Trash mob damage, one slip forgiven, two break it, milestone box, never late ----
             pg = b.new_page(viewport={"width": 390, "height": 844}); errs = []
             pg.on("pageerror", lambda e: errs.append(str(e)))

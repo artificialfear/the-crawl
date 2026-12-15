@@ -27,7 +27,21 @@ function afterLoad(){
     const ap=activePet();if(ap&&petSulking())setTimeout(()=>toast(`${ap.name} is sulking. Its bonuses are paused until you finish a quest.`,"bad"),900);
   }
   render();
+  if(ticked)tarsFinish();
 }
+/* TARS (Mat's voice assistant) can mark a quest done: it sets t.tarsDone on the quest doc (and bumps _rev so this
+   copy takes it). The app finishes it here with completeQuest, so XP, loot, streaks and repeats all count, the same
+   as a tap. Only a visible app with the server's copy does it, so two open devices don't both finish it. */
+const tarsSeen=new Set();
+function tarsFinish(){
+  if(document.visibilityState!=="visible"||!store||(store.isFresh&&!store.isFresh()))return;
+  const due=tasks.filter(t=>t.tarsDone&&!t.done&&!tarsSeen.has(t.id));
+  due.forEach((t,i)=>{tarsSeen.add(t.id);delete t.tarsDone;
+    if(isResting(t)){store.saveTask(t);return;}
+    setTimeout(()=>{const x=tasks.find(y=>y.id===t.id);if(!x||x.done)return;delete x.tarsDone;completeQuest(x.id,x.est,false);
+      toast(`TARS marked “${esc(x.title)}” done.`);},600+i*1500);});
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&ticked)setTimeout(tarsFinish,800);});
 function dailyTick(force){
   const td=today();
   const last=player.lastTick||td;

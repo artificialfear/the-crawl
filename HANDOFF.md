@@ -2,6 +2,11 @@
 
 Read this first. Everything needed to keep building lives in this repo.
 
+## TARS finishes quests (2026-12-14 night, no version bump: Mat said no changelog entry)
+- Mat's voice assistant TARS (repo artificialfear/tars, worker lib/crawl.js) adds quests to data/users/<uid>/player/tasks in the app's own packed shape ({_rev, j, at}), reads the board, and can now mark one done: it sets `tarsDone` (ms) inside j and bumps `_rev` by 10 so the tasks listener takes it over the local copy.
+- App side (`js/09-actions.js`): `tarsFinish()` runs at the end of every `afterLoad()` once ticked, and when the page becomes visible. Only a visible app whose store is fresh acts (so two open devices don't both finish it); it drops the flag and calls `completeQuest(id, t.est, false)` with a toast "TARS marked … done." A resting repeat just loses the flag. Smoke test "TARS finish".
+- TARS uses a service account (roles Cloud Datastore User + Firebase Authentication Viewer), not FIREBASE_SA.
+
 ## Latest session (2026-12-14, v3.31.0: split source, planner features)
 - **Source is split.** `src/crawl.html` is gone. `src/app/ORDER` lists the parts (`head.html`, `css/01–06`, `markup.html`, `js/01–16`); `build.py` joins them with `\n`. `js/01-icons.js` is top-level; `js/02` opens the IIFE and `js/16` closes it, so the JS slices share one scope (they are not modules). `src/app/README.md` describes each part. `CRAWL_SRC=<file>` still builds from one file.
 - **Minify:** `cd tools/build && npm i` installs esbuild; `build.py` then minifies whitespace/syntax (not names) of the CSS and the app script. `CRAWL_NOMIN=1` skips it. ~10% smaller gzip. Without node_modules the build still works, unminified.
