@@ -37,7 +37,7 @@ export function localNow(tz, now = new Date()) {
   return { date: `${g("year")}-${g("month")}-${g("day")}`, hour: +g("hour") % 24, minute: +g("minute") || 0 };
 }
 
-// The crawl's day ends at 3 a.m., not midnight (must match DAY_END_H in src/crawl.html): "today" is the crawl day,
+// The crawl's day ends at 3 a.m., not midnight (must match DAY_END_H in src/app/js/03-core.js): "today" is the crawl day,
 // and clock times are compared on the crawl day's clock, so 1 a.m. comes after 11 p.m.
 export const DAY_END_H = 3;
 export const crawlDate = (tz, now = new Date()) => localNow(tz, new Date(now.getTime() - DAY_END_H * 3600e3)).date;

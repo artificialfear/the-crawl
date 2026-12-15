@@ -1,0 +1,258 @@
+</style>
+
+<div class="themefx" id="themeFx" aria-hidden="true"></div>
+<header class="mast">
+  <h1>The <span>Crawl</span></h1>
+  <div class="onair"><span class="live">🕯 On air</span><span class="viewers num" id="viewers">0 viewers</span><span class="floorno" id="floorNo"></span></div>
+  <div class="sync" id="sync" role="button" tabindex="0" aria-label="Save status"><i></i><span>Opening your save…</span></div>
+  <button class="gearbtn achinbox histbtn" type="button" id="histBtn" title="Message history" aria-label="Message history">🔔</button>
+  <button class="gearbtn achinbox" type="button" id="achInbox" hidden title="Achievements saved for later"></button>
+  <button class="gearbtn" type="button" id="sndBtn" aria-label="Sound">🔊</button>
+  <button class="gearbtn" type="button" id="gearBtn" aria-label="Settings and help" title="Settings and help">⚙</button>
+</header>
+
+<nav class="tabbar" id="tabbar" role="tablist" aria-label="Sections"></nav>
+<div class="floorbanner" id="floorBanner" hidden></div>
+<main class="wrap">
+  <div class="col side">
+    <div class="tabpane" data-pane="hero" role="tabpanel" aria-label="Hero">
+    <section class="panel booth" id="booth" aria-label="Race and class selection" hidden></section>
+    <section class="panel sheet" id="sheet" aria-label="Crawler"></section>
+    <section class="panel" id="spellPanel" aria-label="Spellbook" hidden>
+      <h2>Spellbook</h2>
+      <div id="spellbook"></div>
+    </section>
+    <section class="panel godpanel" aria-label="Gods" hidden>
+      <h2>Gods</h2>
+      <div id="gods"></div>
+    </section>
+    <section class="panel" id="petPanel" aria-label="Pet">
+      <h2>Pet</h2>
+      <div id="pet"></div>
+    </section>
+    <section class="panel" aria-label="Race and class">
+      <h2>Race &amp; class</h2>
+      <div id="rc"></div>
+    </section>
+    <section class="panel" aria-label="Bestiary">
+      <h2>Bestiary</h2>
+      <div id="bestiary"></div>
+    </section>
+    </div>
+    <div class="tabpane" data-pane="loot" role="tabpanel" aria-label="Inventory">
+    <section class="panel invpanel" id="invPanel" aria-label="Inventory">
+      <h2>Inventory <span class="purse" data-purse aria-label="Your gold"></span></h2>
+      <div id="inv"></div>
+    </section>
+    <section class="panel" id="boxNotePanel" aria-label="Loot boxes">
+      <h2>Loot boxes</h2>
+      <div id="boxNote"></div>
+    </section>
+    <section class="panel" aria-label="Real-world prizes">
+      <h2>Real-world prizes <span class="purse" data-purse aria-label="Your gold"></span></h2>
+      <p class="muted" style="margin:4px 0 10px;font-size:14px" id="rwHint"></p>
+      <div class="shop" id="rewards"></div>
+      <form class="rwadd" id="rwForm" autocomplete="off">
+        <label class="sr" for="rw-name">Reward</label>
+        <input type="text" id="rw-name" maxlength="80" placeholder="e.g. Order takeout">
+        <label class="sr" for="rw-price">Price in gold</label>
+        <input type="number" id="rw-price" min="1" max="100000" placeholder="Gold">
+        <button class="btn" type="submit">Add</button>
+      </form>
+      <div class="err" id="rwErr" hidden></div>
+    </section>
+    <section class="panel" aria-label="Safe room shop">
+      <h2>Safe room shop <span class="purse" data-purse aria-label="Your gold"></span></h2>
+      <div class="shop" id="shop"></div>
+    </section>
+    </div>
+    <div class="tabpane" data-pane="show" role="tabpanel" aria-label="Show">
+    <section class="panel" aria-label="Your weekly reading">
+      <h2>Your weekly reading</h2>
+      <p class="muted" style="margin:0 0 10px;font-size:14px">Your week laid out as three cards: last week, this week so far, and what's ahead. Save it or send it to your party.</p>
+      <div class="acts" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" type="button" id="readingBtn">Draw my reading</button><button class="btn" type="button" id="reviewBtn">Weekly review</button></div>
+    </section>
+    <section class="panel" aria-label="Talk show">
+      <h2>Talk show</h2>
+      <div id="talk"></div>
+    </section>
+    <section class="panel" aria-label="Crawler rankings">
+      <h2>Crawler rankings</h2>
+      <div id="ranks"></div>
+    </section>
+    <section class="panel" aria-label="Episode guide">
+      <h2>Episode guide</h2>
+      <div id="episodes"></div>
+    </section>
+    <section class="panel" aria-label="Achievements">
+      <h2>Achievements</h2>
+      <div id="achs"></div>
+    </section>
+    <section class="panel" aria-label="Your weeks">
+      <h2>Your weeks</h2>
+      <div id="insights"></div>
+    </section>
+    <section class="panel" aria-label="Estimate accuracy">
+      <h2>Estimate accuracy</h2>
+      <div id="acc"></div>
+    </section>
+    <section class="panel" aria-label="Highlight reel">
+      <h2>Highlight reel</h2>
+      <div class="log" id="log"></div>
+      
+    </section>
+    </div>
+    <div class="tabpane" data-pane="safe" role="tabpanel" aria-label="Safe room">
+    <section class="panel" id="boxPanel" aria-label="Loot boxes" hidden>
+      <h2>Loot boxes</h2>
+      <div id="boxes"></div>
+    </section>
+    <section class="panel safepanel" id="safe" aria-label="Safe room" hidden></section>
+    </div>
+    <div class="tabpane" data-pane="party" role="tabpanel" aria-label="Party">
+    <section class="panel partypanel" aria-label="Party"><h2 id="ptH2">Party</h2><div id="party"></div></section>
+    </div>
+    <div class="tabpane" data-pane="safe-empty"></div>
+  </div>
+  <div class="col main" data-pane="quests">
+    <div class="epbanner" id="epBanner" hidden></div>
+    <section class="panel bosspanel" id="bossPanel" aria-label="Floor boss"></section>
+    <div id="mobAlert" hidden></div>
+    <div id="rivalAlert" hidden></div>
+    <section class="panel addpanel" aria-label="New quest">
+      <form class="add" id="addForm" autocomplete="off">
+        <div class="quickrow">
+          <label class="sr" for="q-title">New quest</label>
+          <input type="text" id="q-title" maxlength="140" placeholder="New quest… try “call mom tomorrow 15m”" required>
+          <button class="btn ghost micbtn" type="button" id="micBtn" title="Say a quest, or ask what's next" aria-label="Voice: say a new quest, or ask what's next" hidden>🎤</button>
+          <button class="btn gold" type="submit" id="addBtn">Add</button>
+        </div>
+        <div class="autoline" id="autoLine" aria-live="polite"></div>
+        <div class="idearow" id="ideaRow" hidden></div>
+        <div class="quickrow2">
+          <span class="sr" id="effortLbl">Effort</span>
+          <div class="seg" role="radiogroup" aria-labelledby="effortLbl" id="effortSeg"></div>
+          <div class="preview" id="preview"></div>
+          <button class="linkbtn" type="button" id="moreBtn" aria-expanded="false" aria-controls="moreOpts">More options</button>
+        </div>
+        <div id="moreOpts" class="more" hidden>
+          <div class="row">
+            <div class="field">
+              <label class="label" for="q-est">Time estimate</label>
+              <select id="q-est"></select>
+            </div>
+            <div class="field">
+              <label class="label" for="q-stat">Levels up</label>
+              <select id="q-stat"></select>
+            </div>
+            <div class="field">
+              <label class="label" for="q-rep">Repeat</label>
+              <select id="q-rep">
+                <option value="none">Doesn't repeat</option>
+                <option value="daily">Every day</option>
+                <option value="weekdays">Weekdays</option>
+                <option value="days">Certain days of the week</option>
+                <option value="every">Every few days</option>
+                <option value="weeks">Every few weeks</option>
+                <option value="monthly">Monthly</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="q-due" id="dueLbl">Due (optional)</label>
+              <input type="date" id="q-due">
+            </div>
+          </div>
+          <div class="field" id="daysField" hidden>
+            <span class="label" id="daysLbl">On these days</span>
+            <div class="seg" role="group" aria-labelledby="daysLbl" id="daysSeg"></div>
+          </div>
+          <div class="field" id="weeksField" hidden style="max-width:200px">
+            <label class="label" for="q-weeks">Every how many weeks</label>
+            <input type="number" id="q-weeks" min="2" max="12" value="2">
+          </div>
+          <div class="row" id="monthField" hidden>
+            <div class="field"><label class="label" for="q-mwhen">Which</label>
+              <select id="q-mwhen"><option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option><option value="4">4th</option><option value="-1">Last</option><option value="day">Same date each month</option></select></div>
+            <div class="field" id="q-mdowF"><label class="label" for="q-mdow">Day</label>
+              <select id="q-mdow"><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0">Sunday</option></select></div>
+          </div>
+          <div class="field" id="everyField" hidden style="max-width:200px">
+            <label class="label" for="q-every">Every how many days</label>
+            <input type="number" id="q-every" min="2" max="60" value="2">
+          </div>
+          <div class="field habitfield" id="habitField" hidden>
+            <span class="label" id="kindLbl">What kind of repeat?</span>
+            <div class="kindseg" role="radiogroup" aria-labelledby="kindLbl">
+              <label class="kindopt"><input type="radio" name="q-kind" id="q-routine" value="routine" checked><span><b>🔁 Routine</b><small>A chore on a schedule. Keeps its threat level and goes overdue if you skip it.</small></span></label>
+              <label class="kindopt"><input type="radio" name="q-kind" id="q-habit" value="habit"><span><b>🥚 Habit</b><small>Something you're building. Trash mob size, never overdue, forgives one miss, rewards grow with your chain.</small></span></label>
+            </div>
+            <label class="habitat" id="habitAtRow" hidden><span class="label">Remind me at (optional)</span> <input type="time" id="q-habitAt"></label>
+          </div>
+          <div class="est-hint" id="estHint" hidden></div>
+        </div>
+        <div class="err" id="addErr" hidden></div>
+      </form>
+    </section>
+    <section class="board" id="board" aria-label="Quest board"></section>
+    <section class="panel mappanel" aria-label="Floor map"><h2>Floor map</h2><div id="mapBox"></div></section>
+  </div>
+</main>
+<div class="gearwrap" id="lookWrap" hidden><div class="geardlg lookdlg" id="lookDlg" role="dialog" aria-modal="true" aria-label="Create your crawler"></div></div>
+<div class="gearwrap" id="gearWrap" hidden><div class="geardlg" role="dialog" aria-modal="true" aria-label="Settings and help"><div class="gearhead"><h2>Settings &amp; help <span class="vtag" id="verTag"></span></h2><button class="btn ghost sm" type="button" id="gearClose">Close</button></div>
+<section class="panel" aria-label="What's new"><details class="clogwrap" id="clogWrap"><summary><h2>What's new</h2><span class="clog-latest" id="clogLatest"></span><span class="clog-chev" aria-hidden="true">▾</span></summary><div id="changelog"></div></details></section>
+<section class="panel" aria-label="Account" hidden><h2>Account</h2><div id="account"></div></section>
+<section class="panel" aria-label="Backup">
+      <h2>Backup</h2>
+      <div id="backup"></div>
+      <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+    </section>
+<section class="panel" aria-label="Quest auto-sort"><h2>Quest auto-sort</h2><div class="soundctl" id="aiCtl"></div></section>
+<section class="panel" aria-label="Notifications"><h2>Notifications</h2><div class="soundctl" id="pushCtl"></div></section>
+<section class="panel" aria-label="Google Calendar"><h2>Google Calendar</h2><div id="gcalCtl"></div></section>
+<section class="panel" aria-label="Install the app"><h2>Install the app</h2><div class="soundctl" id="installCtl"></div></section>
+<section class="panel" aria-label="After a quest"><h2>After a quest</h2><div class="soundctl" id="showCtl"></div></section>
+<section class="panel" aria-label="Look"><h2>Look</h2><div class="soundctl" id="modeCtl"></div></section>
+<section class="panel" aria-label="Table effects"><h2>Table effects</h2><div class="soundctl" id="fxCtl"></div></section>
+<section class="panel" aria-label="Sound"><h2>Sound</h2><div class="soundctl" id="soundCtl"></div></section>
+<section class="panel" aria-label="Field guide"><h2>Field guide</h2><div id="guideBox"></div></section>
+<section class="panel" aria-label="How the show works"><details open>
+        <summary class="label" style="margin-top:12px">How the show works</summary>
+        <div class="rules">
+          <div><b>Quest XP</b> = threat base (Trash mob 10, Grunt 20, Elite 40, Mini-boss 80, Raid boss 150) + one-third of your time estimate in minutes (estimates cap at 240). Gold is a quarter of the XP.</div>
+          <div><b>Accuracy bonus</b>: +15% when the time you enter lands within 20% under or 25% over your estimate. Tapping Complete claims at your estimate: quick, but no bonus and it doesn't count toward your accuracy history. For the bonus, use ⋯ → Complete with time taken and enter the real minutes.</div>
+          <div><b>Streak</b>: +5% for each consecutive day you complete a quest, up to +25%.</div>
+          <div><b>Damage</b>: every morning each overdue quest hits you for 2× its threat (Trash mob 4 up to Raid boss 24 HP), growing 25% for each extra day overdue (up to 2.5×). Armor and other damage cuts count fully up to 30%, then at half value, capped at 60%. Hit 0 HP and you're knocked out: you drop a fifth of your gold and lose your streak.</div>
+          <div><b>Shortcuts and sharing</b>: long-press The Crawl's icon on your home screen for “New quest” or “What's due”. Share text or a link from any app to The Crawl and it lands in the quest box, ready to tidy up and add.</div>
+          <div><b>Voice</b>: tap 🎤 next to Add and say a quest (“call mom tomorrow 15 minutes”), say you finished one (“done with the dishes”, “I called the dentist”, “mark taxes done”), or ask “what's due today?”, “what's next?”, “anything overdue?” or “what habits are left?”. New quests are added right away with Undo; a finished quest gets the usual undo bar, and if two quests could match it asks which; answers are read out and shown on a sheet. It listens once per tap, never in the background.</div>
+          <div><b>Quiet start</b>: when you open the app (or come back after 20 minutes away), news, offers and achievements wait in a small 📬 pill at the top instead of popping up over everything. The same happens while you're typing a new quest. Tap the pill to read them all at once, or ✕ to put them away: they stay in 🔔 history, and achievements go to 🏆 for later.</div>
+          <div><b>When the day ends</b>: at 3 a.m., not midnight. A quest you finish at 1 a.m. counts for the day before, so due dates, streaks, routines, habits and daily limits all wait until 3. Overdue damage, the daily boards and a new floor arrive after 3 a.m. too.</div>
+          <div><b>Floors</b>: each week is a new floor, explored one room per finished quest on the Floor map. From the week of Oct 12, each floor hides 3 to 6 bosses (Neighborhood, Borough, City, Province, Country, plus the Floor boss at the stairwell) in lairs off the corridor. Small ones tend to be near the entrance, but anything can turn up anywhere, and nobody tells you how many there are. Find a lair and choose: fight now, or mark it and come back later. While you're not in a fight, each quest's damage is stored as ⚡ Charge, and walking into a lair unleashes it all at once. Once you're in a fight, every quest hits that boss until it falls or you retreat. Some floors have a boss that roams instead of keeping a lair, and it finds you. Bosses are optional: they hold the loot (Bronze, Bronze, Silver, Silver, Gold, Legendary), and leaving them costs nothing. Overdue quests wound you, and heal the boss you're fighting. At 0 HP you're knocked out: streak lost, a fifth of your gold dropped.</div>
+          <div><b>Stats</b> level up from the quests you assign them. Each level above 1 adds: Strength +2% boss damage (max 30%), Intelligence +1% XP (max 15%), Constitution +5 max HP (max 75), Dexterity a 2% wider accuracy window on each side (max 20%), Charisma +2% gold and more viewers (max 30%).</div>
+          <div><b>Loot boxes</b> come from achievements, level-ups (Bronze, or Silver every fifth level), bosses and the shop. Contents are random: gold, potions, or gear from Common to Legendary. Duplicates turn into gold.</div>
+          <div><b>Gear</b>: weapons, helmets and capes can raise XP; gloves add boss damage; boots add max HP and faster movement speed (a chance each quest moves you an extra room on the floor map and raid floor); body armor reduces overdue damage. Your best item in each slot counts, whatever your crawler wears. Rings each have their own perk, and only the ring you wear counts. Pet trinkets boost your pet's own passive while it wears one. Unique items are very rare, glow, and carry an extra effect.</div>
+          <div><b>Rival crawlers</b>: crawlers from the rankings sometimes come for your loot (now and then after a quest, or from a ⚔ ambush room on the map). Each quest you finish hits them; they hit back each quest and overnight, but never knock you out on their first night. Beat one and they're knocked out for the floor (XP, gold, maybe an item they're wearing). Or bribe them, run (better boots, better odds), or walk to a shrine. If they knock you out, they steal one spare backpack item (never worn gear, never Unique) and come back for a rematch a few days later: win it to get your item back. A rare psycho won't take a bribe and only backs off for a day: that one has to be killed. Crewmates can tap Help on the Party tab to chip at your rival, but the final blow is yours.</div>
+          <div><b>Personal Quarters</b>: a private room through the portal in the Safe Room, 1,500 gold (or a Deed Coupon from a Gold or Celestial box, or the weekly #1 prize). Upgrades: Bed (heal 10% max HP each morning), Kitchen (cook once a day for +5% XP until 3 a.m.), Bath (pet never sulks, +15% bond), Training Room (+10% XP on one stat, switch weekly), Crafting Studio (a workbench to salvage, craft, masterwork and fuse gear; see Crafting below), Quest Screen (+10% viewers, rematch warnings, episode replays) and Trophy Wall. Tick crewmates onto your guest list and they can visit and cook in your kitchen. <b>Communal Hall</b>: crewmates with quarters can each tap Conjoin to share a hall. Upgrades you own work at full strength; ones only a hallmate owns work for you at half strength (a shared kitchen feeds you +2.5% XP daily with no cooking, a shared studio lets you use the workbench at +50% material cost). On days 2+ hallmates finish a quest, everyone in the hall gets +5% XP. With 2 or more Crafting Studios in the hall (twin workshops), everyone's crafting materials cost 15% less.</div>
+          <div><b>Loot boxes</b> only open somewhere safe: the Safe Room tab, your quarters or the Communal Hall. Carrying unopened boxes doubles your odds of a rival crawler jumping you, and if one knocks you out, it grabs an unopened box first. Beat it in the rematch to take the box back.</div>
+          <div><b>Crafting</b> (needs a Crafting Studio in your quarters, or a hallmate's at half strength): salvage gear you aren't wearing into ⚙ Scrap, ✨ Essence and 💠 Starshards (mobs, chests, rivals, bosses and boxes drop them too); craft a chosen slot at Magic, Rare, Legendary or top-tier Legendary ✦; masterwork your gear up to ★★★ (+20% to its bonus per star). Crafting levels unlock Rare (level 2), Legendary (4) and Legendary ✦ (6) recipes and cut gold costs 5% a level. Clockwork Golems and Chore Druids gain crafting XP 50% faster. <b>Patterns</b>: 18 workbench-only pieces, from Common up to three Uniques (crafting level 8), each a notch better than drops of its rarity and never found in boxes, bosses or the shop. Unique gear can't be salvaged or fused.</div>
+          <div><b>Grind time</b>: once every boss on a floor is down, the floor stays dangerous until the stairwell opens. Mobs jump you on about 40% of quests (a third of them packs) and pay +50% XP, and rival crawlers turn up twice as often (up to 5 a floor).</div>
+          <div><b>Raid boss cap</b>: only two Raid boss quests open at once.</div>
+          <div><b>Party raid</b>: each week your party shares a maze with the raid boss's lair at the center, and every quest walks you one room toward it. Raid damage only lands in the lair, and from the week of Oct 19 quests on the way don't count at all (no Charge). Each crewmate in the lair with you adds 10% (up to +50%). The raid boss's HP is sized to your party's floor damage the week before (at least 3,000 per active crewmate) and tunes itself each week: if last week's fell early it's tougher, if it fell late or survived it's easier, aiming for a Saturday kill.</div>
+          <div><b>Routines</b> (repeating chores) pay full XP each time, then rest until their next turn. <b>Steps</b> pay up to 60% of a quest's base XP as you check them off.</div>
+          <div><b>Pets</b>: pick one of seven starters; three more hatch from Mystery Eggs (8% of Gold Boxes, 20% of Platinum Boxes). Your active pet gives a passive bonus that grows with bond level (1–10) plus a special ability. Every quest you finish builds bond, faster with Charisma. Go three days without finishing a quest and your pet sulks: its bonuses pause until you finish one.</div>
+          <div><b>Recap episodes</b>: every boss kill gets a short recap and every floor gets a full finale, whether you clear it or the stairwell closes on you. They wait for you in the banner above the boss and the Episode guide, which keeps the last 10.</div>
+          <div><b>Consumables</b>: Potions of Focus (double XP on your next quest), Scrolls of Extension (push a due date back 2 days) and Smoke Bombs (skip one turn of a routine or habit, chain intact). They drop from boxes and the shop sells them. Scrolls and bombs are used from a quest's ⋯ menu.</div>
+          <div><b>Belt hotbar</b>: the bar at the bottom holds consumables for one-tap use (or keys 1–6 on a keyboard). Your best belt sets how many slots you get, from 1 with no belt to 6; it counts even when you're not wearing it. Tap the belt icon on the bar to choose what goes in each slot. Scrolls and Smoke Bombs ask which quest to use them on.</div>
+          <div><b>After a quest</b>: the quest's card turns over where it sits and shows what it earned, with Undo right on it; anything else it set off is a line on that card (tap "more" to read them all). Trophies wait for <b>Previously on The Crawl</b>, a card at the top of the board the first time you open the app on a new day, or read them any time under 🏆. Prefer the old show with a full report? Settings → After a quest. The 🔔 in the top bar keeps a history of everything.</div>
+          <div><b>Leaving bosses behind</b>: if the stairwell closes with bosses still out there, they just stay behind. No penalty, only loot you didn't get.</div>
+          <div><b>Floor themes</b>: every floor (one week) has a theme with a boon and a bane, like half-price shopping that pays less gold, or hidden boss HP with extra damage. Themes never repeat back to back, and the finale episode teases the next one.</div>
+          <div><b>Race &amp; class</b>: when Floor 3 opens you pick a race (shifts your stat levels, adds a quirk and reshapes your look) and a class (a perk that rewards how you work, shown as a sash). You're offered 3 of each, tilted toward your history, with one reroll per step. You can also stay human: no penalties, +1 to two stats you pick, and +10% XP on quests in a stat you've neglected for a week. It's permanent.</div>
+          <div><b>Safe room</b>: your first stop each day. Rest once for HP, take one bounty that must be finished today, and read your fan mail. Once per floor you can <b>shelter</b> for a day: the next morning's overdue damage (and boss healing) is blocked, but your quests earn no viewers that day.</div>
+          <div><b>Viewers</b> go up when you get things done and down when quests rot. Each viewer milestone brings a sponsor offer: a box now, plus a 3-day contract that pays a gold bonus if you finish it or costs you gold if you miss it.</div>
+          <div><b>Crawler rankings</b>: you versus invented rival crawlers, scored by boss damage this floor. Their pace scales with yours. The top 10 (from day 3) and #1 (from midweek) each pay out once per floor.</div>
+</div>
+      </details></section></div></div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="ticker"><button type="button" class="tk-tts" id="ttsBtn" aria-pressed="false" aria-label="Announcer voice">🎙</button><span class="tk-tag" id="tkTag" aria-hidden="true">Crawler news</span><div class="tk-track" aria-hidden="true"><div class="tk-run" id="tickerRun">Stand by. The broadcast is starting.</div></div></div>
+
+<script>

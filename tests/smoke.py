@@ -553,7 +553,7 @@ def main():
             qm = E(pg, "(()=>{const c=document.querySelector('#board .quest:not(.receipt)');return [!!c.querySelector('.qmeta'),!c.querySelector('.chips')].join(',')})()")
             check("quest cards: one line of details instead of chips", qm == "true,true", qm)
             sn = E(pg, "(()=>{openGear();const nav=document.querySelector('#gearWrap .setnav');nav.querySelector('[data-sg=\"look\"]').click();const vis=[...document.querySelectorAll('#gearWrap .geardlg>section.panel')].filter(x=>!x.hidden).map(x=>x.getAttribute('aria-label'));const i=nav.querySelector('input');nav.querySelector('[data-sg=\"all\"]').click();i.value='backup';i.dispatchEvent(new Event('input'));const v2=[...document.querySelectorAll('#gearWrap .geardlg>section.panel')].filter(x=>!x.hidden).length;closeGear();return vis.join('|')+' / '+v2})()")
-            check("settings: sections and search narrow the list", set(sn.split(" / ")[0].split("|")) == {"Table effects","Sound","Install the app"} and 1 <= int(sn.split(" / ")[1]) <= 2, sn)
+            check("settings: sections and search narrow the list", set(sn.split(" / ")[0].split("|")) == {"Look","Table effects","Sound","Install the app"} and 1 <= int(sn.split(" / ")[1]) <= 2, sn)
             fr = E(pg, "(()=>{lootIconSVG('k1');return ICON_BOX.k1!==undefined})()")
             check("art: icons are measured and framed the same way", fr)
             pg.set_viewport_size({"width": 1600, "height": 900}); E(pg, "ui.vw=1600;tableLayout()"); pg.wait_for_timeout(200)
@@ -624,8 +624,8 @@ def main():
             check("one beat: trophies wait for the recap (and the 🏆 pile), no popup", ra == "0,true,1", ra)
             E(pg, "RCPT_MS=600"); pg.click('.quest[data-id="t2"] [data-done]'); pg.wait_for_timeout(1600)
             check("one beat: the receipt tucks itself away", E(pg, "!document.querySelector('#board .quest.receipt')&&!document.querySelector('.quest[data-id=\"t2\"]')"))
-            rc = E(pg, """(()=>{player.recap.d=addDays(today(),-1);render();const c=document.querySelector('#board .recap');const r=[!!c,c&&/Previously on The Crawl/i.test(c.textContent),player.recap.d===today(),!!player.recapShow];
-              c.querySelector('[data-recapok]').click();r.push(!document.querySelector('#board .recap'),!player.recapShow,!(player.achLater||[]).includes('first'));return r.join(',')})()""")
+            rc = E(pg, """(()=>{player.recap.d=addDays(today(),-1);render();const c=document.querySelector('#board .recap:not(.review)');const r=[!!c,c&&/Previously on The Crawl/i.test(c.textContent),player.recap.d===today(),!!player.recapShow];
+              c.querySelector('[data-recapok]').click();r.push(!document.querySelector('#board .recap:not(.review)'),!player.recapShow,!(player.achLater||[]).includes('first'));return r.join(',')})()""")
             check("recap: a new crawl day shows yesterday once at the top of the board; Got it clears it and its trophies", rc == "true,true,true,true,true,true,true", rc)
             E(pg, "prefs.showMode='big'")
             check("one beat: no page errors", not errs, "; ".join(errs[:2]))
@@ -767,6 +767,47 @@ def main():
             bad = E(pg, "__bad.join(' | ')")
             check("save shape: a simulated week changes no saved field's type", not bad, bad[:600])
             check("save shape: no page errors", not errs, "; ".join(errs[:2]))
+            pg.close()
+
+            # ---- v3.31.0: repeats, snooze, insights, review, crafting, parchment, calendar ----
+            pg, errs = page()
+            pg.evaluate(SETUP)
+            r = E(pg, """[recMatch({type:'mnth',nth:2,dow:2},'2026-12-08'),recMatch({type:'mnth',nth:2,dow:2},'2026-12-15'),
+              recMatch({type:'mnth',nth:-1,dow:4},'2026-12-31'),recMatch({type:'mnth',nth:-1,dow:4},'2026-12-24'),
+              recMatch({type:'mday',day:31},'2027-02-28'),recMatch({type:'mday',day:15},'2026-12-15'),recMatch({type:'mday',day:15},'2026-12-16'),
+              recMatch({type:'weeks',n:2,days:[1],anchor:'2026-12-14'},'2026-12-28'),recMatch({type:'weeks',n:2,days:[1],anchor:'2026-12-14'},'2026-12-21')].join()""")
+            check("repeats: month weekday, month date and every-few-weeks match the right days", r == "true,false,true,false,true,true,false,true,false", r)
+            r = E(pg, """const id=tasks.find(x=>!x.done&&!x.rec).id,T=()=>tasks.find(x=>x.id===id);snooze(id,addDays(today(),3));const a=isResting(T())&&opensOn(T())===addDays(today(),3);
+              snooze(id,null);a&&!isResting(T())""")
+            check("snooze: a snoozed quest rests until its day, then wakes", r is True, str(r))
+            r = E(pg, "tasks.slice(0,4).forEach((t,i)=>{t.done=true;t.doneAt=Date.now()-i*36e5});setTab('show');render();tasks.slice(0,4).forEach(t=>{t.done=false;delete t.doneAt});const n=document.querySelector('#insights');!!n&&n.querySelectorAll('svg').length>0")
+            check("insights: Your weeks draws its charts", r is True, str(r))
+            r = E(pg, "ui.review=true;setTab('quests');render();!!document.querySelector('#board .review')||!!document.querySelector('#board [data-rvdone]')||/Weekly review/i.test(document.querySelector('#board').textContent)")
+            check("weekly review: the card shows on the board when asked for", r is True, str(r))
+            r = E(pg, "ui.review=false;const w=weeklyPattern();!!w&&!!w.craft&&!!w.weekly&&!PATTERNS().some(i=>i.weekly)")
+            check("crafting: one weekly pattern this week, kept out of the regular patterns", r is True, str(r))
+            r = E(pg, "JSON.stringify([matsParse('mats:scrap=5,ess=2,bogus=9'),makerPieces({owned:[],equipped:{}})])")
+            check("crafting: material gifts parse and the Maker's set counts", r.startswith('[{"scrap":5,"ess":2}') , r)
+            r = E(pg, """prefs.mode='light';modeApply();document.documentElement.dataset.theme='~';renderTheme();
+              const bg=getComputedStyle(document.body).backgroundColor,ok=document.documentElement.dataset.mode==='light'&&!document.documentElement.style.getPropertyValue('--bg');
+              prefs.mode=undefined;modeApply();document.documentElement.dataset.theme='~';renderTheme();ok+'|'+bg""")
+            check("parchment: the light look turns on and floor palettes stand aside", r.startswith("true|rgb(236, 224, 196)"), r)
+            r = E(pg, "(()=>{const a=petSVG('salamander'),b=petSVG('salamander',{raw:1});return a.includes('pet-eg')&&a.replace(/pt\\d+/g,'')!==b.replace(/pt\\d+/g,'')})()")
+            check("pets: engraved and toned", r is True, str(r))
+            # Calendar sync against a pretend Google: creates the calendar once, puts each dated quest, removes finished ones
+            r = E(pg, """(async()=>{const log=[];const real=window.fetch;
+              GCAL.tok='x';GCAL.exp=Date.now()+3600e3;prefs.gcalSent=null;player.gcal=null;
+              window.fetch=async(u,o)=>{u=String(u);if(!u.includes('googleapis.com/calendar'))return real(u,o);const m=(o&&o.method)||'GET';log.push(m+' '+u.split('/v3/')[1].split('/').slice(0,3).join('/'));
+                if(m==='POST'&&/calendars$/.test(u))return new Response(JSON.stringify({id:'cal1'}),{status:200});
+                if(m==='PUT')return new Response('{}',{status:404});
+                return new Response(m==='DELETE'?null:'{}',{status:m==='DELETE'?204:200});};
+              const t=tasks.find(x=>!x.done&&!x.habit);t.due=today();
+              await gcalSync(false);const put=log.filter(x=>x.startsWith('POST calendars/cal1')).length,cal=player.gcal&&player.gcal.cal;
+              t.done=true;log.length=0;await gcalSync(false);const del=log.some(x=>x.startsWith('DELETE calendars/cal1/events'));
+              log.length=0;await gcalSync(false);const quiet=log.filter(x=>!x.startsWith('GET')).length===0;
+              window.fetch=real;t.done=false;prefs.gcalOn=false;GCAL.tok=null;return [cal,put>0,del,quiet,GCAL.err].join()})()""")
+            check("calendar: makes its calendar, adds dated quests, removes finished ones, then stays quiet", r == "cal1,true,true,true,", r)
+            check("v3.31 features: no page errors", not errs, "; ".join(errs[:2]))
             pg.close()
 
             # ---- reduced motion still completes a quest ----

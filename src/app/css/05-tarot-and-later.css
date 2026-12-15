@@ -1,0 +1,213 @@
+/* ---------- Tarot table (v3.28.0) ----------
+   The card-table pass over the older broadcast styles: Cinzel capitals, Garamond text, gold-leaf hairlines and
+   card frames (an inner gold rule set in from the edge), blood red kept for danger. Later rules win, so this block
+   sits near the end of the stylesheet. */
+h1,h2{font-weight:600;letter-spacing:.04em}
+h2{font-size:17px}
+.label{letter-spacing:.16em;font-weight:600}
+.mast h1{font-size:32px;text-shadow:none;letter-spacing:.06em}
+@media (max-width:560px){.mast h1{font-size:26px;letter-spacing:.03em}}
+.mast h1 span{color:var(--blood)}
+.live{font-family:var(--sc);letter-spacing:.18em;background:var(--blood-dk);color:var(--fg);border:1px solid var(--blood)}
+.panel{border-color:var(--line);box-shadow:inset 0 0 0 4px var(--panel),inset 0 0 0 5px rgba(212,173,85,.14),0 12px 30px rgba(0,0,0,.45)}
+.btn{font-family:var(--sc);font-weight:700;font-size:14px;letter-spacing:.08em;border-color:var(--line-2)}
+.btn.gold{box-shadow:none;background:var(--gold);border-color:var(--gold)}
+.btn.gold:hover:not(:disabled){background:#e2c27a}
+.btn.ghost{background:transparent}
+.quest{border-color:var(--line);box-shadow:inset 0 0 0 3px var(--panel),inset 0 0 0 4px rgba(212,173,85,.1);padding:10px 13px}
+.quest.isboss{background:#1d0f10;border-color:#5a1a22;box-shadow:inset 3px 0 0 var(--blood),inset 0 0 0 4px #1d0f10,inset 0 0 0 5px rgba(214,69,91,.18)}
+.qtitle{font-size:17px;font-weight:500;line-height:1.2}
+.qxp{font-family:var(--sc);font-size:14px;font-weight:700}
+.qxp small{font-family:var(--body);font-size:14px}
+.chip{font-size:14px;line-height:1.3;padding:0 7px;border-radius:3px}
+.chip.e5{background:#2a1014}
+.chip.over{background:var(--blood-dk);border-color:var(--blood);color:var(--fg)}
+.sect .label{color:var(--gold)}
+.boss .sect .label{color:var(--blood)}
+@media (max-width:560px){
+  .btn.qdone{min-width:0;width:40px;height:40px;padding:0!important;border-radius:50%;background:transparent;color:var(--gold);border:1px solid var(--gold);display:grid;place-items:center}
+  .qdone .qd-ic{font-size:17px}}
+.toast{background:#1b1611;border-color:var(--line-2);box-shadow:inset 0 0 0 3px #1b1611,inset 0 0 0 4px rgba(212,173,85,.16),0 12px 30px #000a}
+.toast.lvl{background:#1b1611;color:var(--fg);font-weight:500;box-shadow:inset 0 0 0 3px #1b1611,inset 0 0 0 4px var(--gold),0 12px 30px #000a;border-color:var(--gold)}
+.toast.lvl .big{font-size:17px;color:var(--gold);letter-spacing:.06em}
+.toast.ach .big{letter-spacing:.14em}
+/* Character card (v3.29.0) */
+.avatar{padding:24px 9px 8px;background:#1b1611;border:1px solid var(--gold);border-radius:9px;box-shadow:inset 0 0 0 4px #1b1611,inset 0 0 0 5px rgba(212,173,85,.35),0 10px 26px #000a;width:150px}
+.avatar .print{box-shadow:0 0 0 1px rgba(212,173,85,.6);border-radius:3px}
+.avatar .lvl{right:0;left:0;top:3px;bottom:auto;margin:0 auto;width:max-content;min-width:0;height:20px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--gold);font-family:var(--display);font-size:14px;font-weight:700;letter-spacing:.12em}
+.avatar .tc-name{display:block;margin-top:5px;text-align:center;font-family:var(--display);font-size:12px;line-height:1.2;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--fg)}
+.avatar .avedit{z-index:3}
+#sheet.av-lvl .avatar{animation:tcReprint .9s cubic-bezier(.3,.7,.2,1)}
+@keyframes tcReprint{0%{transform:perspective(800px) rotateY(0)}50%{transform:perspective(800px) rotateY(90deg)}100%{transform:perspective(800px) rotateY(0)}}
+@media (prefers-reduced-motion:reduce){#sheet.av-lvl .avatar{animation:none}}
+.tc-spread{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:6px 0 12px}
+.tc-mini{all:unset;box-sizing:border-box;cursor:pointer;width:104px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 6px 8px;background:#1b1611;border:1px solid var(--line-2);border-radius:7px;box-shadow:inset 0 0 0 3px #1b1611,inset 0 0 0 4px rgba(212,173,85,.22),0 8px 18px #0008;transition:transform .2s}
+.tc-mini.me{border-color:var(--gold)}
+.tc-mini:nth-child(odd){transform:rotate(-2deg)}.tc-mini:nth-child(even){transform:rotate(2deg) translateY(4px)}
+.tc-mini:hover,.tc-mini:focus-visible{transform:translateY(-4px)}
+.tc-mini:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tc-num{font-family:var(--display);font-size:14px;font-weight:700;letter-spacing:.12em;color:var(--gold)}
+.tc-art{width:88px;height:110px;line-height:0;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px rgba(212,173,85,.5)}
+.tc-art svg{width:100%;height:100%;display:block}
+.tc-nm{font-family:var(--display);font-size:14px;font-weight:700;letter-spacing:.06em;color:var(--fg);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tc-sub{font-size:14px;line-height:1.2;font-style:italic;color:var(--muted);max-width:100%;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Phone chrome (v3.30.0): one dock at the bottom (the belt row sits on top of the tab row), the ticker only when
+   there's news, and a top bar with just the bell and the gear. */
+@media (max-width:860px){
+  .mast #achInbox{display:none!important} /* sound stays in the top bar (Mat asked for it back) */
+  .ticker{top:0;bottom:auto;height:calc(32px + env(safe-area-inset-top,0px));padding-bottom:0;padding-top:env(safe-area-inset-top,0px);border-top:0;border-bottom:1px solid var(--line-2);transform:translateY(-100%);transition:transform .35s ease;z-index:12;box-shadow:0 6px 18px #0009}
+  body.tk-up .ticker{transform:none}
+  .tabbar{bottom:0;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));background:#14100c;border-top:1px solid var(--line-2)}
+  .tabbar [data-tab].on{background:none;color:var(--gold);box-shadow:inset 0 2px 0 var(--gold)}
+  .hotbar{left:0!important;right:0;transform:none!important;max-width:none!important;bottom:calc(var(--tbh,62px) - 1px);border:0;border-top:1px solid var(--line);border-radius:0;background:#14100c;box-shadow:none;padding:5px 8px;justify-content:flex-start}
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  body.has-hb{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+  body.has-hb.has-sp{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+  .toasts,body.has-hb .toasts,body.has-hb.has-sp .toasts{bottom:calc(var(--tbh,62px) + 66px + env(safe-area-inset-bottom,0px))}
+  body.tk-up .hotbar{bottom:calc(var(--tbh,62px) - 1px)}
+}
+.hist-troph{align-self:flex-start;margin:0 0 6px}
+@media (max-width:860px){.tabbar [data-tab]{font-size:11px;letter-spacing:.02em}.tabbar .tn{white-space:nowrap}}
+/* Quest cards (v3.30.0): title, one line of details, XP in gold */
+.qmeta{font-size:14px;line-height:1.35;color:var(--muted);margin-top:2px;display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
+.qmeta .chip{margin-right:2px}
+.qmeta abbr{text-decoration:none}
+.qm-soon{color:var(--gold);font-weight:600}
+.qm-e{font-weight:600;color:var(--fg)}.qm-e.e5{color:var(--blood)}
+.quest .qxp{font-size:17px}
+/* Type scale (v3.30.0): five sizes. 12 for capital labels and badges, 14 for secondary text, 17 for reading,
+   20 for headings, 26 for display. Capitals (Cinzel) are for headings, labels and numbers only. */
+.label,.sect .label,.db-rar,.tc-num,.rcp-chips{font-size:12px}
+.chip{font-family:var(--body);font-size:14px}
+
+/* Settings sections (v3.30.0) */
+.setnav{position:sticky;top:0;z-index:2;display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line-2);border-radius:var(--r);padding:10px}
+.setnav input{width:100%;box-sizing:border-box}
+.setnav .pt-seg{flex-wrap:wrap}
+.statbox .stats{margin-top:6px}
+/* The show, at the table (v3.30.0): an "On air" candle instead of a red LIVE pill, tally marks for the audience,
+   and the ticker's tag as a gold ribbon. */
+.live{background:none;border:0;color:var(--gold);padding:0;display:inline-flex;align-items:center;gap:4px;animation:none;font-size:12px;letter-spacing:.14em}
+.live .ic{width:14px;height:14px;animation:candleFlick 2.6s ease-in-out infinite;color:#f0c26a}
+@keyframes candleFlick{0%,100%{opacity:1}40%{opacity:.75}55%{opacity:.95}70%{opacity:.82}}
+body.anim-idle .live .ic{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.live .ic{animation:none}}
+.mast .onair .live{font-size:12px;padding:0}
+.viewers .ic{width:14px;height:14px;vertical-align:-.15em;color:var(--muted)}
+.tk-tag{background:var(--gold);color:var(--gold-ink);font-family:var(--sc);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:0 16px 0 12px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 50%,100% 100%,0 100%)}
+.ticker{background:#120e0b;border-top-color:var(--line-2)}
+/* Card table on wide screens (v3.30.0) */
+body.wide .wrap{max-width:1560px;grid-template-columns:minmax(0,330px) minmax(0,1fr) minmax(0,360px)}
+body.wide .tabbar,body.wide .mast{max-width:1560px}
+.col.deck{position:sticky;top:16px;display:flex;flex-direction:column;gap:16px;min-width:0;max-height:calc(100vh - 32px);overflow:auto;scrollbar-width:thin}
+.col.deck .boss-strip{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}
+.col.deck .boss-strip .hpwrap{grid-column:1 / -1;grid-row:auto}
+.col.deck .boss-strip .bname{font-size:20px;white-space:normal}
+body.wide .floorbanner{max-width:1560px}
+.col.deck .mappanel{background:#1d1711;box-shadow:inset 0 0 0 4px #1d1711,inset 0 0 0 5px rgba(212,173,85,.3),0 18px 40px #000a;transform:rotate(-.4deg)}
+/* Rarity as a card frame (v3.30.0): a hairline set in from the edge with four corner pips in the rarity's colour */
+.invcell{border:1px solid #120e08}
+.invcell::before{content:"";position:absolute;inset:3px;border:1px solid var(--rc,rgba(18,14,8,.45));border-radius:3px;pointer-events:none;z-index:2;
+  background:radial-gradient(circle at 0 0,var(--rc,transparent) 2.5px,transparent 3px),radial-gradient(circle at 100% 0,var(--rc,transparent) 2.5px,transparent 3px),radial-gradient(circle at 0 100%,var(--rc,transparent) 2.5px,transparent 3px),radial-gradient(circle at 100% 100%,var(--rc,transparent) 2.5px,transparent 3px)}
+.invcell.r-common{--rc:#8a7a5a}.invcell.r-uncommon{--rc:#3f6ea8}.invcell.r-rare{--rc:#a8862a}.invcell.r-epic{--rc:#7a4ab0;box-shadow:none}.invcell.r-legendary{--rc:#b8621a;box-shadow:none}
+.invcell.r-magical{--rc:#fff6d8}
+/* Icons (v3.30.0) */
+.ic{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;display:inline-block}
+.gearbtn .ic{width:20px;height:20px;vertical-align:middle}
+.gearbtn{display:inline-grid;place-items:center;color:var(--gold)}
+.tabbar .ti .ic{width:20px;height:20px;vertical-align:middle}
+/* Candlelight and paper (v3.29.0): a warm light that drifts very slowly over the table, and a faint grain on the
+   cards. The light sleeps with the other animations (anim-idle) and is still under reduced motion. */
+:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::after{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:radial-gradient(42% 32% at 50% 8%,rgba(255,190,100,.10),transparent 70%),radial-gradient(30% 26% at 88% 30%,rgba(255,170,80,.05),transparent 70%);animation:candle 7s ease-in-out infinite alternate}
+@keyframes candle{0%{opacity:.75;transform:translate(0,0)}35%{opacity:1;transform:translate(-1.2%,.6%)}60%{opacity:.85;transform:translate(.8%,-.4%)}100%{opacity:.95;transform:translate(-.4%,.3%)}}
+body.anim-idle::after,body.hidden-tab::after{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){body::after{animation:none}}
+.panel,.recap,.vcard,.geardlg{background-image:var(--grain)}
+/* Lite table (v3.30.0): weaker phones, or Settings → Table effects → Lite, drop the candlelight and grain. */
+body.lite::after{display:none}
+body.lite .panel,body.lite .recap,body.lite .vcard,body.lite .geardlg{background-image:none}
+/* Workbench patterns (v3.29.0) */
+.pat-group{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.pat-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);padding-bottom:4px;font-size:14px}
+.pat-head b{font-family:var(--sc);letter-spacing:.08em}
+.pat-row{grid-template-columns:auto 1fr auto}
+/* Receipts: the finished quest turns over in place */
+.quest.receipt{background:#1a1510;border-color:rgba(212,173,85,.45);gap:6px;transform-origin:50% 50%}
+.quest.receipt.rcp-new{animation:rcpFlip .42s cubic-bezier(.2,.7,.3,1)}
+@keyframes rcpFlip{from{transform:perspective(700px) rotateX(-88deg);opacity:.2}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.quest.receipt.rcp-new{animation:none}}
+.rcp-top{display:flex;gap:10px;align-items:center}
+.rcp-seal{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center}
+.rcp-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.rcp-title{font-size:17px;color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(214,69,91,.7);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rcp-chips{display:flex;flex-wrap:wrap;gap:5px 8px;font-family:var(--sc);font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.rcp-chip{color:var(--gold)}
+.rcp-chip.rcp-dmg{background:var(--blood-dk);color:var(--fg);border:1px solid var(--blood);padding:0 6px;border-radius:3px}
+.rcp-chip.rcp-lv{background:var(--gold);color:var(--gold-ink);padding:0 6px;border-radius:3px}
+.rcp-undo{flex:none;min-height:40px;text-decoration:underline;text-underline-offset:3px;border-color:transparent}
+.rcp-lines{display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.35;padding-left:42px}
+.rcp-lines:not(.open) .rcp-line>div{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rcp-line{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.rcp-line b{color:var(--gold);font-weight:600}
+.rcp-more{align-self:flex-start;margin-left:42px;font-size:14px;min-height:32px}
+/* Previously on The Crawl */
+.recap{background:#1a1510;border:1px solid rgba(212,173,85,.5);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:inset 0 0 0 4px #1a1510,inset 0 0 0 5px rgba(212,173,85,.22)}
+.rp-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.rp-head .label{color:var(--gold)}
+.rp-head .muted{font-style:italic;font-size:14px}
+.rp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px}
+.rp-stat{border:1px solid var(--line);border-radius:4px;padding:6px 4px;text-align:center;display:flex;flex-direction:column}
+.rp-stat b{font-family:var(--display);font-size:20px;color:var(--gold);font-weight:600}
+.rp-stat span{font-size:14px;color:var(--muted)}
+.rp-kill{font-size:14px}
+.rp-ach{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.rp-ach li{display:flex;flex-direction:column;font-size:14px;line-height:1.3;border-top:1px solid var(--line);padding-top:6px}
+.rp-ach li .muted{font-size:14px;font-style:italic}
+.rp-ach .rew{font-size:14px;color:var(--leaf)}
+.recap .acts{display:flex;justify-content:flex-end}
+/* Bigger tap areas without changing the layout (v3.27.0): small buttons get an invisible margin (::before) that still
+   takes the tap, so a thumb doesn't have to land on a 22-30 px target. Phones want about 44 px. Kept last in the
+   stylesheet so it wins over the buttons' own "all:unset". */
+.qdone,.menu-btn,.gearbtn,.fb-x,.bfold,.hb-fold,.bp-tab{position:relative}
+.qdone::before,.menu-btn::before,.gearbtn::before,.fb-x::before,.bfold::before,.hb-fold::before,.bp-tab::before{content:"";position:absolute;inset:-7px -4px}
+.menu-btn::before{inset:-9px -2px}
+.keepdupe input{width:20px;height:20px}
+/* Your weeks (v3.31.0) */
+#insights{display:flex;flex-direction:column;gap:14px}
+.ins-hero{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
+.ins-hero>div:not(.ins-d){display:flex;flex-direction:column}
+.ins-hero b{font-family:var(--display);font-size:26px;color:var(--gold);line-height:1}
+.ins-hero span{font-size:14px;color:var(--muted)}
+.ins-d{font-size:14px;font-style:italic}.ins-d.up{color:var(--leaf)}.ins-d.down{color:var(--muted)}
+.ins-block{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ins-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+.ins-chart{width:100%;height:auto;color:var(--gold);overflow:visible}
+.ins-chart .ins-base{stroke:var(--line-2);stroke-width:1}
+.ins-chart .ins-ticks text{font:12px var(--body);fill:var(--muted)}
+.ins-chart .ins-bar:hover path{opacity:1}
+.ins-note{font-size:14px}
+.ins-row{display:grid;grid-template-columns:minmax(0,9em) 1fr 3em;gap:8px;align-items:center;font-size:14px}
+.ins-row span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ins-row .num{text-align:right;color:var(--muted)}
+.ins-hbar{height:8px;background:var(--panel-2);border-radius:4px;overflow:hidden}.ins-hbar b{display:block;height:100%;background:var(--gold);border-radius:4px}
+.ins-tbl summary{font-size:14px;color:var(--muted);cursor:pointer}
+.ins-tbl table{border-collapse:collapse;font-size:14px;margin-top:6px}.ins-tbl td,.ins-tbl th{padding:2px 10px 2px 0;text-align:left;border-bottom:1px solid var(--line)}
+
+/* Weekly review (v3.31.0) */
+.review .rv-intro{margin:0;font-size:15px}
+.rv-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rv-list li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px}
+.rv-t{display:flex;flex-direction:column;min-width:0;flex:1 1 12em}
+.rv-t small{font-size:14px}
+.rv-acts{display:flex;gap:6px;flex-wrap:wrap}
+.rv-ahead{margin:0;font-size:14px}
+
+/* Weekly pattern, Maker's set, sending materials (v3.31.0) */
+.pat-week{border:1px solid rgba(212,173,85,.5);border-radius:6px;padding:8px 10px;background:#1d1711}
+.pat-week .pat-head b{color:var(--gold)}
+.pat-set{font-size:14px;color:var(--muted);margin-top:8px}.pat-set.on{color:var(--leaf)}.pat-set b{color:var(--fg)}
+.mats-send{display:flex;flex-direction:column;gap:8px;text-align:left}
+.mats-send label{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mats-send input{width:90px}
+body.lite .pet-eg{display:none}

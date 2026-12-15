@@ -3,6 +3,7 @@
 Usage: build.py OUTDIR [--emu]   --emu points the app at local Firebase emulators (tests only)."""
 import sys,os,shutil,json,hashlib
 SRC=os.environ.get("CRAWL_SRC") or os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","crawl.html")
+APP_DIR=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","app")
 HERE=os.path.dirname(os.path.abspath(__file__))
 FBV=os.environ.get("CRAWL_FBV","")  # firebase npm package dir; if missing, the vendor/ copies already in the output are kept
 out=sys.argv[1];emu="--emu" in sys.argv
@@ -20,8 +21,27 @@ if os.path.isdir(f"{HERE}/vo"):
         if not f.startswith("."):shutil.copy(f"{HERE}/vo/{f}",f"{out}/vo/{f}")
 if not os.path.exists(f"{out}/firebase-config.js"):
     shutil.copy(f"{HERE}/firebase-config.js",f"{out}/firebase-config.js")
-app=open(SRC).read()
+# Since v3.31.0 the app lives in parts under src/app (ORDER lists them); they are joined with newlines, in order,
+# into the one page. CRAWL_SRC (a single file) still wins when set.
+if not os.environ.get("CRAWL_SRC") and os.path.exists(os.path.join(APP_DIR,"ORDER")):
+    app="\n".join(open(os.path.join(APP_DIR,n)).read() for n in open(os.path.join(APP_DIR,"ORDER")).read().split() if n)
+else:
+    app=open(SRC).read()
 ver=hashlib.sha1(app.encode()).hexdigest()[:10]
+# Smaller download (v3.31.0): when tools/build has esbuild installed (cd tools/build && npm ci), the stylesheet and
+# the main script are minified: whitespace and syntax only, never names, so the app (and the tests' __ev) behave the
+# same. CRAWL_NOMIN=1 skips it. Without esbuild the page ships as written.
+def _minify(app):
+    import subprocess
+    esb=os.path.join(HERE,"..","..","tools","build","node_modules",".bin","esbuild")
+    if os.environ.get("CRAWL_NOMIN") or not os.path.exists(esb):return app
+    def run(code,loader):
+        r=subprocess.run([esb,f"--loader={loader}","--minify-whitespace","--minify-syntax","--charset=utf8","--log-level=error"],input=code.encode(),capture_output=True)
+        if r.returncode:raise SystemExit("minify failed: "+r.stderr.decode()[:400])
+        return r.stdout.decode().rstrip("\n")
+    a=app.index("<style>")+7;b=app.index("</style>",a);app=app[:a]+run(app[a:b],"css")+app[b:]
+    a=app.rindex("<script>")+8;b=app.rindex("</script>");return app[:a]+run(app[a:b],"js")+app[b:]
+app=_minify(app)
 import re
 m=re.search(r'const CHANGELOG=\[\s*\{v:"([^"]+)",d:"([^"]+)",t:"([^"]+)"',app)
 sfx=sorted(f for f in os.listdir(f"{out}/sfx") if f.endswith(".mp3")) if os.path.isdir(f"{out}/sfx") else []

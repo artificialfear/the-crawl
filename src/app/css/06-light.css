@@ -1,0 +1,50 @@
+/* Parchment (v3.31.0): the light look, chosen in Settings → Look. Ink on old paper; the same gold, red and blue,
+   darkened enough to read on a light page. Pictures (the hero, cards, bosses, pets) keep their own dark grounds, like
+   illustrations tipped into a book. Modal backdrops stay dark. Floor themes don't repaint the page in this mode. */
+:root[data-mode=light]{
+  --bg:#ece0c4; --panel:#f7efdb; --panel-2:#efe3c6; --line:#d8c7a0; --line-2:#b49a68;
+  --fg:#2b2116; --muted:#5f4c32; --faint:#7c6849;
+  --gold:#8f6514; --gold-ink:#fffaf0; --blood:#a3263b; --blood-dk:#e9c3c3; --mana:#2c6a80; --leaf:#47732a; --epic:#64459e;
+  --hatch:repeating-linear-gradient(0deg, rgba(60,40,10,.035) 0 1px, transparent 1px 4px);
+  color-scheme:light;
+}
+[data-mode=light] body{background-image:radial-gradient(900px 520px at 50% -12%,rgba(255,246,220,.9),transparent 64%),radial-gradient(1200px 900px at 50% 120%,rgba(120,84,30,.18),transparent 70%)}
+[data-mode=light] .panel{box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 18px rgba(80,56,20,.12)}
+[data-mode=light] h2::after{background:linear-gradient(90deg,var(--gold),rgba(143,101,20,.35) 55%,transparent)}
+[data-mode=light] .mast h1{text-shadow:none}
+/* Surfaces that were drawn in near-black: back to paper */
+[data-mode=light] :is(#inv,.invgrid,.invtip,.bp-tab,.backpack,.giftpanel,.undobar,.toast,.toast.lvl,.db-face,.db-x,.quest.receipt,.recap,.pat-week,.col.deck .mappanel,.hbopt,.cmsg.mine .cbub,.rvalert,.rvalert.psy,.mobalert){background:var(--panel-2);color:var(--fg)}
+[data-mode=light] :is(.invcell,.hb-slot,.hb-belt,.hb-belt.mp svg){background:var(--panel)}
+[data-mode=light] .invcell.invempty{background:linear-gradient(160deg,#efe3c6,#e3d4b0)}
+[data-mode=light] #inv::before{opacity:.25}
+[data-mode=light] :is(.tabbar,.hotbar,.ticker,.tbar,.tk-tts){background:#e4d5b3;color:var(--fg)}
+[data-mode=light] .tk-tts.on{background:#d8c69c}
+[data-mode=light] .quest.isboss{background:#f3dcd6}
+[data-mode=light] .chip.e5{background:#ecd0d2}
+[data-mode=light] .habit-dots i{background:#d8c9a6}
+[data-mode=light] .habit-dots .hd-o{background:#c4b28a}
+[data-mode=light] .signin{background:radial-gradient(ellipse at 50% 30%,#fff6dc 0%,var(--bg) 70%)}
+[data-mode=light] .themefx{opacity:.35}
+/* Dark islands: the hero's card and the party's cards keep the candlelit inks */
+[data-mode=light] :is(.avatar,.tc-mini,.tc-spread){--fg:#ece2cc;--muted:#b5a689;--faint:#9a8a6c;--gold:#d4ad55;--gold-ink:#120e08;--panel:#17130f;--panel-2:#211b15;--line:#3a3022;--line-2:#5a4a32;--blood:#d6455b;--mana:#8fb8c8;--leaf:#9cc27a}
+[data-mode=light] .floorbanner{box-shadow:0 0 0 1px var(--line-2),0 4px 12px rgba(80,56,20,.12)}
+[data-mode=light] .fb-n{color:var(--fg);text-shadow:none}
+[data-mode=light] .floorbanner::after{background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 45%,transparent 60%)}
+/* Bright inks that were set for a dark page, darkened for paper */
+[data-mode=light] .rar-common{color:#5a5248}
+[data-mode=light] .rar-uncommon{color:#2f55b8}
+[data-mode=light] .rar-rare{color:#8a6a00}
+[data-mode=light] .rar-epic{color:#64459e}
+[data-mode=light] .rar-legendary{color:#b0520c}
+[data-mode=light] :is(.invtot,.habitchip,.habit-top b,.stline.psn,.hb-psn,.hb-sick){color:#3d7a26}
+[data-mode=light] :is(.psnwarn,.stline.sick){color:#6a7420}
+[data-mode=light] :is(.habit-slip,.pt-hab i,.rvalert .ma-k,.db-burn){color:#a8560c}
+[data-mode=light] .rv-psy{color:var(--blood)}
+[data-mode=light] :is(.backpack>.label,.giftpanel>.label,.keepdupe,.bp-pages,.tiers,.live .ic){color:var(--gold)}
+[data-mode=light] :is(#inv .invhint,.bp-tab){color:var(--muted)}
+[data-mode=light] .invtot{text-shadow:none}
+[data-mode=light] :is(.hb-slot.sp .hb-cost,.sb-cost,.qt-on,.pt-charge){color:var(--mana)}
+[data-mode=light] .invtip .tstats li{color:#2f55b8}
+[data-mode=light] .invtip .tmagic{color:var(--epic)}
+.gcal-id{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}.gcal-id input{width:100%}
+.gcal-btns{display:flex;gap:8px;flex-wrap:wrap}

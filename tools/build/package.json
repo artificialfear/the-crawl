@@ -1,0 +1,8 @@
+{
+  "name": "crawl-build",
+  "private": true,
+  "description": "Build-time tools for The Crawl (minifier).",
+  "devDependencies": {
+    "esbuild": "0.24.0"
+  }
+}

@@ -2,7 +2,19 @@
 
 Read this first. Everything needed to keep building lives in this repo.
 
-## Latest session (2026-12-14, v3.30.0: streamlining)
+## Latest session (2026-12-14, v3.31.0: split source, planner features)
+- **Source is split.** `src/crawl.html` is gone. `src/app/ORDER` lists the parts (`head.html`, `css/01–06`, `markup.html`, `js/01–16`); `build.py` joins them with `\n`. `js/01-icons.js` is top-level; `js/02` opens the IIFE and `js/16` closes it, so the JS slices share one scope (they are not modules). `src/app/README.md` describes each part. `CRAWL_SRC=<file>` still builds from one file.
+- **Minify:** `cd tools/build && npm i` installs esbuild; `build.py` then minifies whitespace/syntax (not names) of the CSS and the app script. `CRAWL_NOMIN=1` skips it. ~10% smaller gzip. Without node_modules the build still works, unminified.
+- **Repeats:** `recMatch` types `weeks {n,days,anchor}`, `mnth {nth 1–4|-1,dow}`, `mday {day}`. Snooze: `t.snoozed` (date); `isResting`/`opensOn` honour it; `snoozeAsk(id)` from the quest ⋯ menu.
+- **Weekly review:** `reviewCard()` on the board (Sun ≥17:00, Mon, Tue <12:00) or `ui.review` via `#reviewBtn` on Show; `staleQuests()`; `player.reviewed`; achievement `review4`.
+- **Insights:** `#insights` on Show, `insData()/barChart()/insTable()/renderInsights()`.
+- **Crafting:** `makerPieces()` (+5% XP at 3 workbench pieces, +5% dmg at 5); weekly items q1–q8 (`weekly:true`), `WEEKLY()`, `weeklyPattern()` (from 2026-01-05). Material gifts: gift doc `item:"mats:scrap=5,ess=2"` (`matsParse`, `matsSendAsk`, `matsSend`); no rules change.
+- **Parchment:** `prefs.mode="light"` → `html[data-mode=light]` (`modeApply()`, `css/06-light.css`). Floor palettes skip --bg/--panel/--line in light mode. Hero/tarot cards are "dark islands" with their own tokens.
+- **Pets:** `petSVG` adds `.pet-eg` engraving (ids made unique per picture) and `toneArt`; `{raw:1}` for the hero frame, which tones itself. Hidden under `body.lite`.
+- **Google Calendar:** `js/15` end. GIS token client, scope `calendar.app.created`; `player.gcal.cal` (shared calendar id), `prefs.gcalSent` (per-device signatures); event id `gcalEvId(taskId)` = "cr"+hex; PUT, 404 → POST with id; finished/undated → DELETE. `gcalSoon()` from `render()` while the hour's token lives. `GCAL_CLIENT_ID` constant (empty until Mat creates the OAuth client; Settings shows a paste box meanwhile).
+- **Next (item 1 with Mat):** real-phone shakedown; update tour + Field guide cards for the v3.30 layout; move the floor intro and sponsor popups into the recap/bell; remind Mat to paste `firestore.rules`.
+
+## Previous session (2026-12-14, v3.30.0: streamlining)
 - **State:** v3.30.0 live, smoke 154/0, one release + one changelog entry.
 - **Icons:** top-level (outside the IIFE) `IC`, `ic(name)`, `EMO_IC`, `emo2ic()`. `Element.prototype.innerHTML` and `insertAdjacentHTML` are wrapped so mapped emoji in TEXT (never inside a tag) become icons; a boot TreeWalker swaps the page's static markup. Chat reactions are not mapped. Tests should look for `svg.ic-<name>`, not emoji text.
 - **Phone chrome:** ≤860px: hotbar is a full-width row above the tab bar (`bottom: var(--tbh)`), ticker is a top ribbon hidden until `tickerWake()` (sayText) adds `body.tk-up` for 15 s (not in the first 12 s after load); `#sndBtn`/`#achInbox` hidden, bell badge counts history + achLater, history panel has a trophies button (`data-hxach`).
@@ -14,7 +26,7 @@ Read this first. Everything needed to keep building lives in this repo.
 - **Art:** `toneArt()/toneHex()` tone every avatar colour (desaturate ~34%, warm 8%; near-black kept). `iconFrame(svg,id)` measures each item drawing once (`ICON_BOX`) and scales/centres to 74 units. `.invcell::before` card frame with `--rc` rarity pips. k8 tint fixed.
 - **Effects:** `prefs.fx` auto/full/lite, `fxProbe()` (deviceMemory/cores, else 150-frame sample after 4 s) sets `prefs.fxAuto`; `body.lite` drops candle + grain. Grain now only on panels/recap/vcard/settings.
 
-## Previous session (2026-12-14, v3.29.0: art overhaul + workbench patterns)
+## Earlier session (2026-12-14, v3.29.0: art overhaul + workbench patterns)
 - **State:** v3.29.0 live, smoke 146/0. Shipped as one release (Mat's choice).
 - **Loot boxes:** `crateSVG`/`cogSVG`/`crateMech`/`CRATE` are gone. `BOX_ART` + `boxArtSVG(tier,ico)` draw the vessels (engraved, wax seal `.tb-seal`); `boxIconSVG` = `boxArtSVG(t,true)`; `cardBackSVG(tier)`; `RAR_EDGE` rarity edge colours. `showBoxOpen(tier,res,item,dupe,quip,extras)` stages `.drawstage` classes s1 (seal cracks, 950 ms), s2 (vessel sinks, card rises, 1300), s3 (card turns, ~2050); tap skips. Extras from `openBox` are drawn on the reveal (`.db-x`), no toast.
 - **Engraving:** `woodDefs` patterns a/b are now hatch lines; PAPER/RAYC/INK/BONE/RED are parchment/ink; `RAR_BG` tinted parchment; comicize stroke ×1.25. Mobs: `ENGRAVE_DEFS` + `engraveOver()` in `mobArtImg` (hatch masked by the drawing's darkness; once per kind). Pet den and consumable tiles re-coloured. Item art was already woodcut-style, so this is a restyle, not a redraw; mobs/pets keep their drawings.
@@ -42,7 +54,7 @@ Read this first. Everything needed to keep building lives in this repo.
   4. Note: the selection booth lives on the Hero tab on phones.
 
 ## Layout
-- `src/crawl.html`: the single source for the whole app (HTML, CSS, JS in one file). **Edit this, never `index.html`.**
+- `src/app/`: the app source in parts, joined in `ORDER` (see its README). **Edit these, never `index.html`.**
 - `src/site-build/build.py`: builds the site into the repo root (`index.html`, `version.json`, copies assets).
   `python3 src/site-build/build.py .` from the repo root. Firebase SDK files are already in `vendor/` (set `CRAWL_FBV` to an npm `firebase` dir to refresh them).
 - `sfx/`: recorded sound effects, played with `clip(name, gain)`. New sounds go here (trim/normalise with ffmpeg first).
@@ -50,7 +62,7 @@ Read this first. Everything needed to keep building lives in this repo.
 - `firestore.rules`: Mat pastes these into the Firebase console by hand (project `the-crawl-4a1d6`).
 
 ## Deploy
-Edit `src/crawl.html`, then from the repo root:
+Edit the parts in `src/app/`, then from the repo root:
 `python3 src/site-build/build.py . && git add -A && git commit -m "..." && git push origin HEAD:main`
 GitHub Pages serves https://artificialfear.github.io/the-crawl/ . Open clients see an "update ready" bar via `version.json`.
 
@@ -60,15 +72,15 @@ GitHub Pages serves https://artificialfear.github.io/the-crawl/ . Open clients s
 - Export the line list from the running app: `voScript()` (see `tools/vo/voexport.js`, a Playwright script) → `tools/vo/script.json`.
 - `python3 tools/vo/gen_vo.py [voice ...]` regenerates only changed clips into `vo/`.
 - Voices: System announcer = `am_fenrir` + heavy PA filter; Chet = `am_michael`, Marla = `af_bella`, Dex = `am_puck`, Coach Brick = `am_onyx` (TV filter).
-- Lines with fill-ins ({name}, {boss}…) need a spoken version in `VO_ALT` in crawl.html. The announcer always says "crawler", never the player's name.
+- Lines with fill-ins ({name}, {boss}…) need a spoken version in `VO_ALT` in src/app. The announcer always says "crawler", never the player's name.
 
 ## Mat's standing rules
-- **Ask before every change whether it goes in the changelog** (small cosmetic or sound tweaks usually don't). Changelog lives in `CHANGELOG` in crawl.html, versions major.minor.patch, newest first.
+- **Ask before every change whether it goes in the changelog** (small cosmetic or sound tweaks usually don't). Changelog lives in `CHANGELOG` in src/app, versions major.minor.patch, newest first.
 - IP: nothing from Dungeon Crawler Carl by name (no named characters, book text or cover art). Original names only.
 - Prefers fuller explanations, bullets, honest critique, flagging issues; ask clarifying questions on ambiguous requests; confirm only before big tasks.
 - Test changes in a real browser (Playwright, `window.__ev` eval hook injected in test builds) before deploying.
 
-## Systems worth knowing (search crawl.html for these)
+## Systems worth knowing (search src/app for these)
 - Floors/bosses: `ensureBoss`, `TIERS`; from the week of Oct 12, 2026 floors use **lairs** (`makeLairs`, `engageLair`, `lairPrompt`, `retreatLair`): 3-6 bosses in side rooms, optional, Charge stored while exploring, roaming bosses.
 - Quest completion presentation is a queue: `beat(fn,gap)` / `beatHold` / `SHOWQ`. New effects after a quest should be beats, not raw timers.
   Since v3.2.0 the first beat opens the quest report (`openReport`); while it's open, `toast()` calls become report lines (`repLine`), achievements wait in `REP.ach` and then show one at a time (`achToast`/`ACHQ`). Every toast/report/achievement also goes to the 🔔 history (`histAdd`, localStorage `crawl.hist.v1`). `toast()` escapes text for kinds other than lvl/ach/quest; use `toastH()` for markup.
@@ -281,7 +293,7 @@ GitHub Pages serves https://artificialfear.github.io/the-crawl/ . Open clients s
 - Rivals (v3.21.1): `rvRace(name)` seeds a race (about 20% human), looks only, no stats; `rvRaceName` shows it before "the <class>" on the rival panel and close-ups; `rvAvatar` passes it to the ink card.
 
 ## The day ends at 3 a.m. (v3.22.0)
-- `DAY_END_H=3` / `DAY_END_TXT` in crawl.html, and `DAY_END_H` in tools/push/send.mjs (keep them equal). `today()` = `dayOf(Date.now())`, so every `today()` caller (due dates, isLate, streaks, routines, dailyTick, bounties, shelter, kitchen, weekStart floors, raids, party days) follows it. `habitDay()` is now just `today()` (habits used to roll at 4 a.m.).
+- `DAY_END_H=3` / `DAY_END_TXT` in src/app, and `DAY_END_H` in tools/push/send.mjs (keep them equal). `today()` = `dayOf(Date.now())`, so every `today()` caller (due dates, isLate, streaks, routines, dailyTick, bounties, shelter, kitchen, weekStart floors, raids, party days) follows it. `habitDay()` is now just `today()` (habits used to roll at 4 a.m.).
 - For a stored timestamp use `dayOf(ms)`, never `iso(new Date(ms))`. For when a crawl day begins use `dayStartMs(d)` (stairwellEnd, weekFrac, recap timings, partyBuffCalc), never `d+"T00:00:00"`.
 - Clock-hour features stay on the real clock on purpose (night achievement, Hollow/Monk/owl perks, ticker). Buzzer Beater is the last 10 minutes before DAY_END_H.
 - Push: `crawlDate(tz)` is the crawl date; `dayMin` compares clock times on the crawl day's clock (1 a.m. comes after 11 p.m.) for the evening and habit reminders.
